@@ -10,7 +10,7 @@ const footerLinks = [
   { href: "/education", label: "Education" },
   { href: "/skills", label: "Skills" },
   { href: "/blog", label: "Blogs" },
-  { href: profile.terrascope, label: "Terrascope", external: true },
+  { href: "/terrascope", label: "TerraScope" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -55,24 +55,12 @@ export default function Footer() {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-1">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  {link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-ink-200 transition-colors hover:text-resilience-300"
-                    >
-                      {link.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      className="text-sm text-ink-200 transition-colors hover:text-resilience-300"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
+                  <Link
+                    href={link.href}
+                    className="text-sm text-ink-200 transition-colors hover:text-resilience-300"
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>

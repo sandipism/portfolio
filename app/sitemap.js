@@ -12,6 +12,7 @@ const staticRoutes = [
   "/education",
   "/skills",
   "/blog",
+  "/terrascope",
   "/contact",
 ];
 
