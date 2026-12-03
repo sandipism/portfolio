@@ -10,6 +10,7 @@ const footerLinks = [
   { href: "/education", label: "Education" },
   { href: "/skills", label: "Skills" },
   { href: "/blog", label: "Blogs" },
+  { href: "/terrascope", label: "TerraScope" },
   { href: "/contact", label: "Contact" },
 ];
 

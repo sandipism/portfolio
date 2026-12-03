@@ -14,6 +14,7 @@ const navItems = [
   { href: "/education", label: "Education" },
   { href: "/skills", label: "Skills" },
   { href: "/blog", label: "Blogs" },
+  { href: "/terrascope", label: "TerraScope" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -48,14 +49,14 @@ export default function Header() {
           <span className="flex h-9 w-9 items-center justify-center rounded border border-resilience-500/50 bg-resilience-500/10 text-resilience-400 transition-colors group-hover:bg-resilience-500/20">
             SA
           </span>
-          <span className="text-ink-50">
+          <span className="whitespace-nowrap text-ink-50">
             Sandip{" "}
             <span className="text-resilience-400">Acharya</span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
@@ -106,7 +107,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded border border-ink-800 text-ink-100 lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded border border-ink-800 text-ink-100 xl:hidden"
         >
           <svg
             className="h-6 w-6"
@@ -135,7 +136,7 @@ export default function Header() {
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`lg:hidden ${open ? "block" : "hidden"}`}
+        className={`xl:hidden ${open ? "block" : "hidden"}`}
       >
         <ul className="border-t border-ink-800 bg-ink-950 px-5 py-4 space-y-1">
           {navItems.map((item) => {

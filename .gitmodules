@@ -1,0 +1,3 @@
+[submodule "public/terrascope"]
+	path = public/terrascope
+	url = https://github.com/sandipism/terrascope.git
