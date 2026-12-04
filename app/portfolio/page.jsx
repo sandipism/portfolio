@@ -1,61 +1,60 @@
+import Link from "next/link";
 import PageIntro from "@/components/layout/PageIntro";
-import { Section, Label, MetaList, ArrowLink } from "@/components/ui/primitives";
-import { projects } from "@/data/projects";
+import ProjectMap from "@/components/maps/ProjectMap";
+import { Section, SectionHeader, Label } from "@/components/ui/primitives";
+import { mapEntries, orderedProjects } from "@/lib/portfolio";
 
 export const metadata = {
-  title: "Portfolio — Flood Risk, Reconstruction & Seismic Assessment Projects",
+  title: "Portfolio — Flood Risk, Reconstruction & Seismic Assessment Case Studies",
   description:
-    "Selected engineering and disaster risk assignments in Nepal: river basin flood control planning, post-earthquake housing reconstruction, seismic vulnerability assessment of schools and health posts, and independent programme evaluation.",
+    "Case studies from engineering and disaster risk work in Nepal: river basin flood control planning, post-earthquake housing reconstruction in Nuwakot, seismic vulnerability assessment of schools and health posts, and independent programme evaluation.",
   alternates: { canonical: "/portfolio" },
 };
 
 export default function PortfolioPage() {
-  const ordered = [...projects].sort((a, b) => (a.featured || 99) - (b.featured || 99));
+  const projects = orderedProjects();
   return (
     <>
       <PageIntro
         label="Portfolio"
         title="Work across the disaster risk cycle."
-        lead="Flood hazard analysis before events, safer buildings in between, reconstruction after, and independent evaluation of what worked."
+        lead="Flood hazard analysis before events, safer buildings in between, reconstruction after, and independent evaluation of what worked. Each case study sets out the problem, my contribution and the methods used."
       />
-      <Section>
-        <ol className="border-b border-line">
-          {ordered.map((p, i) => (
-            <li key={p.slug} id={p.slug} className="scroll-mt-28 border-t border-forest-900">
-              <article className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-12 lg:py-14">
-                <div className="lg:col-span-4">
+
+      <Section labelledBy="cases-title">
+        <SectionHeader index="01" label="Case studies" id="cases-title" title={`${projects.length} assignments and research projects`} />
+        <ol className="mt-10 border-b border-line">
+          {projects.map((p, i) => (
+            <li key={p.slug} id={p.slug} className="scroll-mt-28 border-t border-line">
+              <Link href={`/portfolio/${p.slug}`} className="group grid gap-4 py-8 lg:grid-cols-12 lg:gap-12 lg:py-10">
+                <div className="lg:col-span-3">
                   <Label className="text-earth-700">{String(i + 1).padStart(2, "0")} · {p.category}</Label>
-                  <h2 className="mt-4 text-2xl font-semibold leading-snug text-forest-900 sm:text-[1.75rem]">{p.title}</h2>
+                  <p className="label mt-2 text-forest-500">{p.period}</p>
                 </div>
-                <div className="lg:col-span-5">
-                  <p className="text-[1.0625rem] leading-relaxed text-forest-700">{p.description}</p>
-                  {p.scope && (
-                    <p className="mt-4 text-[0.9375rem] text-forest-700">
-                      <span className="label mr-2 text-forest-500">Scope</span>
-                      {p.scope}
-                    </p>
-                  )}
-                  {p.methods && (
-                    <p className="mt-4 font-mono text-[0.8125rem] leading-relaxed text-forest-500">{p.methods.join("  ·  ")}</p>
-                  )}
+                <div className="lg:col-span-6">
+                  <h3 className="text-xl font-semibold leading-snug text-forest-900 group-hover:text-teal-700 sm:text-2xl">{p.title}</h3>
+                  <p className="mt-3 leading-relaxed text-forest-700">{p.significance}</p>
                 </div>
-                <MetaList
-                  className="lg:col-span-3"
-                  items={[
-                    { term: "Role", value: p.role },
-                    { term: "Period", value: p.period },
-                    { term: "Location", value: p.location },
-                    { term: "Context", value: p.partner },
-                  ]}
-                />
-              </article>
+                <div className="flex flex-col justify-between gap-4 lg:col-span-3">
+                  <p className="text-[0.9375rem] text-forest-700">
+                    {p.shortRole}
+                    <span className="block text-forest-500">{p.location}</span>
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-teal-600 underline decoration-teal-600/40 underline-offset-[0.22em] group-hover:text-teal-700">
+                    Read case study <span className="arrow no-underline" aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </Link>
             </li>
           ))}
         </ol>
-        <p className="mt-10 text-forest-700">
-          Detailed case studies are being prepared. The complete employment history is on{" "}
-          <ArrowLink href="/experience">Experience</ArrowLink>
-        </p>
+      </Section>
+
+      <Section tone="alt" labelledBy="map-title">
+        <SectionHeader index="02" label="Geography" id="map-title" title="Where the work happened" lead="Most mapped work sits in the hills and valleys around Kathmandu and the Trishuli corridor to the Nepal–China border." />
+        <div className="mt-10">
+          <ProjectMap entries={mapEntries()} />
+        </div>
       </Section>
     </>
   );

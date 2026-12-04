@@ -256,7 +256,7 @@ export default function HomePage() {
                 ]}
               />
               <div className="mt-auto pt-6">
-                <ArrowLink href={`/portfolio#${p.slug}`}>
+                <ArrowLink href={`/portfolio/${p.slug}`}>
                   View project<span className="sr-only">: {p.title}</span>
                 </ArrowLink>
               </div>

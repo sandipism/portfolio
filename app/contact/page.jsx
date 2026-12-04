@@ -1,102 +1,69 @@
-import Reveal from "@/components/Reveal";
-import { SectionWrapper, SectionHeading } from "@/components/Section";
+import PageIntro from "@/components/layout/PageIntro";
 import ContactForm from "@/components/ContactForm";
+import { Section, Label } from "@/components/ui/primitives";
 import { profile } from "@/data/profile";
+import { enquiryTypes } from "@/data/contact";
 
 export const metadata = {
-  title: "Contact",
+  title: "Contact — Consulting, Research Collaboration & Assignments",
   description:
-    "Get in touch with Sandip Acharya, Disaster Risk & Resilience Specialist based in Kathmandu, Nepal.",
+    "Contact Sandip Acharya in Kathmandu about flood and disaster risk consulting, research collaboration, geospatial tool development, international development assignments or professional opportunities.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <SectionWrapper id="contact">
-      <SectionHeading
-        eyebrow="Contact"
-        title="Get in Touch"
-        description="For consulting, collaboration, or professional enquiries, please reach out."
+    <>
+      <PageIntro
+        label="Contact"
+        title="Let’s talk about risk, resilience and evidence."
+        lead="Tell me about the problem, the place and the decision it needs to support. I read every message."
       />
+      <Section>
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h2 className="label text-teal-600">What I can help with</h2>
+            <dl className="mt-5 border-b border-line">
+              {enquiryTypes.filter((t) => t.detail).map((t) => (
+                <div key={t.id} className="border-t border-line py-5">
+                  <dt className="font-display text-lg font-semibold text-forest-900">{t.label}</dt>
+                  <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-forest-700">
+                    {t.detail}
+                    <span className="mt-1.5 block text-forest-500">Helpful to include: {t.include}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-      <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:grid-cols-[1fr_1.2fr]">
-        <Reveal>
-          <div>
-            <h3 className="text-lg font-semibold text-ink-50">
-              {profile.name}
-            </h3>
-            <p className="mt-1 text-resilience-300">
-              {profile.professionalTitle}
-            </p>
-
-            <ul className="mt-6 space-y-4">
+            <h2 className="label mt-10 text-teal-600">Direct</h2>
+            <ul className="mt-4 space-y-3 text-[0.9375rem]">
               <li>
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">
-                  Location
-                </p>
-                <p className="mt-1 text-ink-100">{profile.location}</p>
+                <span className="label mr-3 inline-block w-20 text-forest-500">Email</span>
+                <a href={`mailto:${profile.email}`} className="link break-all">{profile.email}</a>
               </li>
               <li>
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">
-                  Phone
-                </p>
-                <a
-                  href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}
-                  className="mt-1 block text-ink-100 transition-colors hover:text-resilience-300"
-                >
-                  {profile.phone}
+                <span className="label mr-3 inline-block w-20 text-forest-500">Phone</span>
+                <a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`} className="link">{profile.phone}</a>
+              </li>
+              <li>
+                <span className="label mr-3 inline-block w-20 text-forest-500">LinkedIn</span>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+                  Profile<span className="sr-only"> (opens in a new tab)</span> ↗
                 </a>
               </li>
               <li>
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">
-                  Email
-                </p>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="mt-1 block break-all text-ink-100 transition-colors hover:text-resilience-300"
-                >
-                  {profile.email}
-                </a>
-              </li>
-              <li>
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">
-                  Registration
-                </p>
-                <p className="mt-1 text-sm text-ink-300">
-                  {profile.necRegistration.council} ·{" "}
-                  {profile.necRegistration.title} ·{" "}
-                  {profile.necRegistration.number}
-                </p>
+                <span className="label mr-3 inline-block w-20 text-forest-500">Based</span>
+                <span className="text-forest-900">{profile.location} · UTC+05:45</span>
               </li>
             </ul>
-
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded border border-resilience-500/40 bg-resilience-500/10 px-5 py-3 text-sm font-semibold text-resilience-300 transition-colors hover:bg-resilience-500/20"
-            >
-              <svg
-                className="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-              LinkedIn
-            </a>
           </div>
-        </Reveal>
 
-        <Reveal delay={120}>
-          <ContactForm />
-        </Reveal>
-      </div>
-    </SectionWrapper>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Label as="h2" className="mb-4 text-teal-600">Send a message</Label>
+            <ContactForm />
+          </div>
+        </div>
+      </Section>
+    </>
   );
 }

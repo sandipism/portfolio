@@ -8,7 +8,7 @@
   `claude/kind-cori-jijui9`). Production branch `main` is untouched.
 - **Production deploy:** GitHub Actions → GitHub Pages on push to `main` only
   (`.github/workflows/deploy.yml`). Nothing is deployed until the owner merges.
-- **Last updated:** 2026-12-04 — Phase 1 complete; Phase 2 next (see §11).
+- **Last updated:** 2026-12-04 — Phases 1–2 complete; Phase 3 next (see §11).
 
 ---
 
@@ -160,21 +160,23 @@ working until their content is fully consolidated.
 - [x] Build + lint pass; screenshots at 375/768/1280/1680; console check
 
 ### Phase 2 — Professional portfolio
-- [ ] About: narrative bio (engineer → reconstruction → DRR → flood/GIS)
-- [ ] Career timeline + experience (outcome-focused, past tense where ended)
-- [ ] Education, NEC registration, capabilities (grouped, no bars), languages
-- [ ] Remove nationality/phone from About; keep email via Contact
-- [ ] `data/projects.js` → case-study schema; `/portfolio/[slug]` template
-- [ ] Case studies: Flood control master plan, Independent evaluation (SWC),
-      Post-earthquake housing reconstruction (Nuwakot), Seismic vulnerability
-      (NRSEP), Dharahara peer review, Lattice institutional projects
-- [ ] Static Nepal project map (Natural Earth outline, verified locations only)
-- [ ] Redirect stubs: `/experience`, `/education`, `/skills`, `/projects`
-- [ ] Contact page redesign (enquiry types, keep `mailto:` flow, honeypot field,
+- [x] About: narrative bio (engineer → reconstruction → DRR → flood/GIS)
+- [x] Career timeline + experience (outcome-focused, past tense where ended)
+- [x] Education, NEC registration, capabilities (grouped, no bars), languages
+- [x] Removed nationality, phone and email from About (phone kept on Contact only)
+- [x] `data/projects.js` → case-study schema; `/portfolio/[slug]` template
+- [x] 7 case studies: flood control masterplan, SWC evaluation, Nuwakot
+      reconstruction, NRSEP seismic assessment (incl. Dharahara peer review),
+      Dakchinkali MSc research, Lattice institutional delivery, independent consulting
+- [x] Nepal locator + central-Nepal contour map with numbered, verified locations
+      (`components/maps/ProjectMap.jsx`, `scripts/generate_nepal_outline.py`)
+- [x] Redirect stubs: `/experience`, `/education`, `/skills`, `/projects`
+- [x] Contact page redesign (enquiry types, keep `mailto:` flow, honeypot field,
       better feedback; phone shown only if owner confirms, see §14.6)
-- [ ] Restyle legacy components still on the bridge tokens (`ExperienceItem`,
-      `ProjectCard`, `PublicationCard`, `BlogList`, pill badges) or delete them
-      once their pages are replaced
+- [x] Deleted `ExperienceItem`, `ProjectCard` (unused). `PublicationCard`, `BlogList`,
+      `Section` remain until Phase 3 replaces `/publications` and `/blog`
+
+- [ ] Training & certifications section — **no data in repo**; add when provided (§14)
 
 ### Phase 3 — Research & Insights
 - [ ] `/research` index: publications vs articles, theme filter
@@ -245,7 +247,29 @@ working until their content is fully consolidated.
 
 ## 10. Files
 
-### Created
+### Created (Phase 2)
+- `app/portfolio/[slug]/page.jsx` (case-study template, CreativeWork JSON-LD)
+- `components/about/CareerTimeline.jsx`, `components/maps/ProjectMap.jsx`,
+  `components/maps/nepal-outline.json`, `components/layout/RedirectStub.jsx`
+- `data/contact.js` (enquiry types), `lib/portfolio.js` (map entries, ordering)
+- `scripts/generate_nepal_outline.py`
+
+### Modified (Phase 2)
+- `app/about/page.jsx` (rewritten: narrative, timeline, experience, education,
+  registration, capabilities), `app/portfolio/page.jsx` (index + map),
+  `app/contact/page.jsx`, `components/ContactForm.jsx` (enquiry type,
+  organisation, honeypot, min length, live status), `app/sitemap.js`
+- `app/experience|education|skills|projects/page.jsx` → redirect stubs
+  (`/about#experience`, `/about#education`, `/about#capabilities`, `/portfolio`)
+- `data/projects.js` (case-study schema: problem, contribution, methods,
+  deliverables, outcomes, stakeholders, locations, related), `data/experience.js`
+  (start/end, caseStudy link; SWC bullets → past tense), `data/expertise.js`,
+  `components/home/HeroContours.jsx` (custom/numbered places)
+- Deleted: `components/ExperienceItem.jsx`, `components/ProjectCard.jsx`
+- Unused but kept pending owner review: `data/about.js`, `data/competencies.js`
+  (original wording, superseded by the About narrative and `data/expertise.js`)
+
+### Created (Phase 1)
 - `REDESIGN_PLAN.md`
 - `components/ui/primitives.jsx` (Container, Section, SectionHeader, Label, ButtonLink, ArrowLink, Figure, MetaList)
 - `components/layout/PageIntro.jsx`
@@ -257,7 +281,7 @@ working until their content is fully consolidated.
 - `public/images/geolab/terrascope-preview.jpg`, `terrascope-preview-960.jpg`
 - `public/images/blog/thumbs/*.jpg` (800 px thumbnails of existing article images)
 
-### Modified
+### Modified (Phase 1)
 - `app/globals.css`, `app/layout.jsx`, `app/page.jsx`, `app/sitemap.js`
 - `components/Header.jsx`, `components/Footer.jsx`, `components/Reveal.jsx`,
   `components/ContactForm.jsx` (contrast only), `components/BlogList.jsx` (contrast only)
@@ -268,10 +292,12 @@ working until their content is fully consolidated.
 
 ## 11. Completed and pending
 
-- **Completed:** Phase 1 (all items in §6).
-- **Pending / next:** Phase 2. Start with the About page (`app/about/page.jsx`,
-  `data/about.js`, `data/experience.js`, `data/education.js`, `data/skills.js`),
-  then the Contact page, then case studies.
+- **Completed:** Phase 1, Phase 2 (all items in §6 except training/certifications,
+  which needs owner data).
+- **Pending / next:** Phase 3 — Research & Insights. Start with `/research`
+  index (themes, publications vs articles), then the article template
+  `app/blog/[slug]/page.jsx` (TOC, figures, references, related), then redirect
+  stubs for `/publications` and `/blog` using `components/layout/RedirectStub.jsx`.
 
 ## 12. Testing results
 
@@ -300,6 +326,27 @@ See the Phase 1 entry below; append one entry per phase.
   Mobile LCP (text paragraph, render delay after web-font swap) is still
   above 2.5 s under simulation; real-network field data not available.
 
+**Phase 2 — 2026-12-04**
+- `npm run build` pass (28 static pages); `npm run lint` pass, 0 warnings.
+- Redirect stubs verified in Chromium: `/experience` → `/about#experience`,
+  `/education` → `/about#education`, `/skills` → `/about#capabilities`,
+  `/projects` → `/portfolio`; stubs carry `noindex` and canonical to the target.
+- Contact form (Playwright, 390 px): empty submit → 5 errors, summary in live
+  region, focus on first field; invalid email and short message messages shown;
+  valid submit builds `mailto:` with `[Enquiry type] Subject` and organisation.
+- No horizontal overflow at 320/375/768 px on About, Portfolio, a case study,
+  Contact, GeoLab, Research, Home. No console errors.
+- Lighthouse 12 (local, gzip, simulated):
+
+| Page | Mobile perf / LCP / TBT | Desktop perf | A11y · BP · SEO (both) |
+|---|---|---|---|
+| `/about` | 90 / 2.8 s / 280 ms | 100 | 100 · 100 · 100 |
+| `/portfolio` | 98 / 2.3 s / 90 ms | 100 | 100 · 100 · 100 |
+| `/portfolio/river-basin-…` | 96 / 2.7 s / 110 ms | 100 | 100 · 100 · 100 |
+| `/contact` | 95 / 2.7 s / 130 ms | 100 | 100 · 100 · 100 |
+
+  CLS 0 on all pages.
+
 ## 13. Known issues
 
 - Mobile LCP 2.6–3.0 s (simulated). Phase 5: trim font weights/subsets,
@@ -321,6 +368,24 @@ See the Phase 1 entry below; append one entry per phase.
   (e.g. Formspree with honeypot) would need the owner's account.
 
 ## 14. Content requiring owner verification
+
+**Added in Phase 2**
+9. **Case-study "Context & problem" paragraphs** are framing written from the
+   role descriptions (and, for reconstruction/NRSEP, the public fact of the 2015
+   Gorkha earthquake). Please check each reads accurately.
+10. **Tools per project** — specific software (HEC-HMS/HEC-RAS/ETABS…) is *not*
+    attributed to individual projects because the records do not say which was
+    used where. Confirm to add.
+11. **Outcomes** — only the Dakchinkali research has a stated outcome. Add any
+    verified outcomes (e.g. maps adopted, buildings retrofitted, people trained).
+12. **Map locations** — Nuwakot and Dakchinkali are approximate centroids;
+    Lattice projects are mapped at Kathmandu (employer location). Confirm.
+13. **Training & certifications** — none in the repo; provide to add a section.
+14. **Biography** (`/about`) — new narrative wording; please review tone and facts.
+15. **Phone number** is shown on `/contact` only (kept as an existing contact
+    mechanism); confirm or remove (`app/contact/page.jsx`).
+
+**From Phase 1**
 
 1. **Years of experience** — site says "8 years"; career data starts Oct 2017
    (≈ 9 years by Dec 2026). New homepage says "since 2017" instead of a number.

@@ -8,7 +8,7 @@ const y = (lat) => ((B.north - lat) / (B.north - B.south)) * B.height;
 
 // Verified locations from the site's own content. District/municipality
 // points are approximate centroids.
-const PLACES = [
+export const DEFAULT_PLACES = [
   { name: "Kathmandu", note: "Base", lon: 85.324, lat: 27.7172, kind: "base" },
   { name: "Rasuwagadhi", note: "2026 flood · reconstruction", lon: 85.3777, lat: 28.2794, kind: "research", anchor: "end" },
   { name: "Collapse source", note: null, lon: 85.5146, lat: 28.2913, kind: "research" },
@@ -19,7 +19,9 @@ const PLACES = [
 // 1° of longitude at ~28° N ≈ 98.3 km → 20 km in SVG units
 const KM20 = (20 / (98.3 * (B.east - B.west))) * B.width;
 
-export default function HeroContours({ className = "", showPlaces = true, title }) {
+export const CONTOUR_BOUNDS = B;
+
+export default function HeroContours({ className = "", showPlaces = true, places = DEFAULT_PLACES, title }) {
   return (
     <div className={`relative overflow-hidden bg-ivory-100 ${className}`}>
       <img
@@ -55,14 +57,22 @@ export default function HeroContours({ className = "", showPlaces = true, title 
         </text>
 
         {showPlaces &&
-          PLACES.map((p) => {
+          places.map((p) => {
             const px = x(p.lon);
             const py = y(p.lat);
             const end = p.anchor === "end";
-            const tx = end ? px - 20 : px + 20;
+            const off = p.number ? 26 : 20;
+            const tx = end ? px - off : px + off;
             return (
               <g key={p.name}>
-                {p.kind === "base" ? (
+                {p.number ? (
+                  <>
+                    <circle cx={px} cy={py} r="17" fill="#C78A46" stroke="#102A30" strokeWidth="2" />
+                    <text x={px} y={py + 6} textAnchor="middle" fontSize="17" fontWeight="600" fill="#102A30" fontFamily="var(--font-plex-mono)">
+                      {p.number}
+                    </text>
+                  </>
+                ) : p.kind === "base" ? (
                   <rect x={px - 9} y={py - 9} width="18" height="18" fill="#102A30" />
                 ) : (
                   <>
