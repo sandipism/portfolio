@@ -93,12 +93,12 @@ export default async function BlogPostPage({ params }) {
             </span>
           )}
           {post.featured && (
-            <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-0.5 font-semibold text-amber-300">
+            <span className="rounded-full border border-earth-700/50 bg-earth-500/10 px-3 py-0.5 font-semibold text-earth-700">
               Featured
             </span>
           )}
         </div>
-        <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-ink-50 sm:text-4xl">
           {post.title}
         </h1>
         {post.excerpt && (

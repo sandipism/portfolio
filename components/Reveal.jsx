@@ -2,12 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
+// Subtle fade-up when an element scrolls into view. Content stays visible
+// without JavaScript and under prefers-reduced-motion (see globals.css).
 export default function Reveal({ children, className = "", delay = 0, as: Tag = "div" }) {
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      el?.classList.add("reveal");
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -26,7 +31,7 @@ export default function Reveal({ children, className = "", delay = 0, as: Tag = 
   return (
     <Tag
       ref={ref}
-      className={`opacity-0 ${className}`}
+      className={`reveal-init ${className}`}
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
     >
       {children}

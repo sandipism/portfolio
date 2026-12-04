@@ -86,7 +86,7 @@ export default function BlogList({ posts }) {
                     {post.category}
                   </span>
                   {post.featured && (
-                    <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-semibold text-amber-300">
+                    <span className="rounded-full border border-earth-700/50 bg-earth-500/10 px-2.5 py-0.5 font-semibold text-earth-700">
                       Featured
                     </span>
                   )}

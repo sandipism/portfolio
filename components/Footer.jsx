@@ -1,107 +1,89 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { primaryNav, baseCoordinates } from "@/lib/site";
 
-const footerLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "Experience" },
-  { href: "/projects", label: "Projects" },
-  { href: "/publications", label: "Publications" },
-  { href: "/education", label: "Education" },
-  { href: "/skills", label: "Skills" },
-  { href: "/blog", label: "Blogs" },
+const explore = [
   { href: "/terrascope", label: "TerraScope" },
-  { href: "/contact", label: "Contact" },
+  { href: "/event_layout/", label: "Rasuwa 2026 event map" },
+  { href: "/research", label: "Publications & articles" },
 ];
 
 export default function Footer() {
+  const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-ink-800 bg-ink-950">
-      <div className="mx-auto max-w-6xl px-5 py-12">
-        <div className="grid gap-10 md:grid-cols-3">
-          <div>
-            <p className="text-lg font-bold text-ink-50">
-              Sandip{" "}
-              <span className="text-resilience-400">Acharya</span>
+    <footer className="on-dark bg-forest-900 text-ivory-50">
+      <div className="mx-auto max-w-site px-5 pt-16 pb-10 sm:px-8 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="font-display text-2xl font-semibold tracking-tight">{profile.name}</p>
+            <p className="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-forest-300">
+              Civil engineer working on disaster risk, flood risk and geospatial
+              analysis for safer infrastructure and better-informed decisions.
             </p>
-            <p className="mt-1 text-sm text-resilience-300">
-              {profile.professionalTitle}
+            <p className="label mt-6 text-sage-300">
+              {baseCoordinates.lat.toFixed(2)}° N · {baseCoordinates.lon.toFixed(2)}° E — {profile.location}
             </p>
-            <p className="mt-3 text-sm text-ink-300">{profile.location}</p>
-            <div className="mt-4 space-y-1 text-sm">
-              <p>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="text-ink-200 transition-colors hover:text-resilience-300"
-                >
-                  {profile.email}
-                </a>
-              </p>
-              <p>
-                <a
-                  href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}
-                  className="text-ink-200 transition-colors hover:text-resilience-300"
-                >
-                  {profile.phone}
-                </a>
-              </p>
-            </div>
           </div>
 
-          <nav aria-label="Footer navigation" className="md:justify-self-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-400">
-              Navigate
-            </p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-1">
-              {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-ink-200 transition-colors hover:text-resilience-300"
-                  >
-                    {link.label}
+          <nav aria-label="Footer" className="lg:col-span-2">
+            <p className="label text-forest-300">Site</p>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
+              {primaryNav.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-ivory-50/90 hover:text-sage-300">
+                    {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-400">
-              Connect
-            </p>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-ink-200 transition-colors hover:text-resilience-300"
-            >
-              <svg
-                className="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-              LinkedIn
-            </a>
+          <div className="lg:col-span-2">
+            <p className="label text-forest-300">GeoLab</p>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
+              {explore.map((l) => {
+                const Tag = l.href.startsWith("/event_layout") ? "a" : Link;
+                return (
+                  <li key={l.href}>
+                    <Tag href={l.href} className="text-ivory-50/90 hover:text-sage-300">
+                      {l.label}
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <p className="label text-forest-300">Contact</p>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
+              <li>
+                <a href={`mailto:${profile.email}`} className="break-all text-ivory-50/90 hover:text-sage-300">
+                  {profile.email}
+                </a>
+              </li>
+              <li>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-ivory-50/90 hover:text-sage-300">
+                  LinkedIn <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              {profile.cvUrl && (
+                <li>
+                  <a href={profile.cvUrl} download className="text-ivory-50/90 hover:text-sage-300">
+                    Download CV <span aria-hidden="true">↓</span>
+                  </a>
+                </li>
+              )}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-ink-800 pt-6 text-center sm:flex-row sm:text-left">
-          <p className="text-sm text-ink-400">
-            © {new Date().getFullYear()} Sandip Acharya. All rights reserved.
-          </p>
-          <p className="text-xs text-ink-500">
-            Civil Engineering · Post-Disaster Recovery · Resilient
-            Infrastructure · Disaster Risk Reduction · Flood Risk &amp;
-            Hydrological Analysis · GIS &amp; Evidence-Based Risk Assessment
+        <div className="mt-14 flex flex-col gap-3 border-t border-forest-700 pt-6 text-sm text-forest-300 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} {profile.name}</p>
+          <p>
+            {profile.necRegistration.council} · Registration No.{" "}
+            {profile.necRegistration.number.replace(/\D/g, "")}
           </p>
         </div>
       </div>

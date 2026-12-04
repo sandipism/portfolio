@@ -1,0 +1,13 @@
+{
+  "west": 84.95,
+  "east": 85.8,
+  "south": 27.55,
+  "north": 28.4,
+  "width": 1000,
+  "height": 1132,
+  "interval": 250,
+  "index": 1000,
+  "minElevation": 417,
+  "maxElevation": 7749,
+  "source": "Terrain Tiles, AWS Open Data (SRTM-derived), zoom 9"
+}

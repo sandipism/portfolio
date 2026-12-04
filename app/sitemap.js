@@ -6,6 +6,9 @@ export const dynamic = "force-static";
 const staticRoutes = [
   "",
   "/about",
+  "/portfolio",
+  "/research",
+  "/geolab",
   "/experience",
   "/projects",
   "/publications",

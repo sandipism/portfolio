@@ -8,7 +8,7 @@
   `claude/kind-cori-jijui9`). Production branch `main` is untouched.
 - **Production deploy:** GitHub Actions → GitHub Pages on push to `main` only
   (`.github/workflows/deploy.yml`). Nothing is deployed until the owner merges.
-- **Last updated:** 2026-12-04 — Phase 1 in progress.
+- **Last updated:** 2026-12-04 — Phase 1 complete; Phase 2 next (see §11).
 
 ---
 
@@ -71,8 +71,8 @@ and captions like a journal, monospace metadata like map marginalia.
 |---|---|---|---|
 | `forest-900` | `#102A30` | Primary text, dark bands, footer | 13.9:1 |
 | `forest-700` | `#2C4A4F` | Secondary text | 8.6:1 |
-| `forest-500` | `#5A7175` | Muted text / metadata (≥ 14 px) | 4.7:1 |
-| `teal-600` | `#27766D` | Links, accents, primary buttons | 5.0:1 |
+| `forest-500` | `#4F6569` | Muted text / metadata (darkened from `#5A7175` for AA on `ivory-100`) | 5.6:1 |
+| `teal-600` | `#236B63` | Links, accents, primary buttons (darkened from `#27766D` for AA on `ivory-100/200`) | 5.6:1 |
 | `teal-700` | `#1F5F58` | Link hover | 6.9:1 |
 | `sage-300` | `#B5C9A5` | Decorative lines, map fills, on-dark accents | decorative |
 | `ivory-50` | `#F5F3ED` | Page background | — |
@@ -144,20 +144,20 @@ working until their content is fully consolidated.
 
 ### Phase 1 — Foundation & homepage
 - [x] Create `REDESIGN_PLAN.md`; create `website-redesign` branch
-- [ ] Design tokens + fonts (`app/globals.css`, `app/layout.jsx`)
-- [ ] Legacy-page bridge: remap old `ink-*`/`resilience-*` tokens to the light
+- [x] Design tokens + fonts (`app/globals.css`, `app/layout.jsx`)
+- [x] Legacy-page bridge: remap old `ink-*`/`resilience-*` tokens to the light
       palette so un-redesigned pages remain legible until their phase
-- [ ] Layout primitives (`components/ui/*`: Container, Section, SectionHeader,
+- [x] Layout primitives (`components/ui/*`: Container, Section, SectionHeader,
       Label, ButtonLink, Figure)
-- [ ] Header (6 items, CV action, accessible mobile menu with Esc/route close)
-- [ ] Footer (no phone number; email + LinkedIn; IA links)
-- [ ] Hero contour figure generated from Terrain Tiles (`scripts/`, `public/images/`)
-- [ ] Homepage: hero, credentials, 4 expertise pillars, selected work,
+- [x] Header (6 items, CV action, accessible mobile menu with Esc/route close)
+- [x] Footer (no phone number; email + LinkedIn; IA links)
+- [x] Hero contour figure generated from Terrain Tiles (`scripts/`, `public/images/`)
+- [x] Homepage: hero, credentials, 4 expertise pillars, selected work,
       TerraScope feature, research & insights, closing CTA
-- [ ] Interim `/portfolio`, `/research`, `/geolab` pages in the new design
-- [ ] TerraScope + Rasuwa map preview screenshots for GeoLab/home
-- [ ] Reveal: visible without JS, respects reduced motion
-- [ ] Build + lint pass; screenshots at 375/768/1280/1680; console check
+- [x] Interim `/portfolio`, `/research`, `/geolab` pages in the new design
+- [x] TerraScope preview screenshot (Rasuwa map previewed with the generated corridor figure instead: its Google basemap tiles cannot be captured here)
+- [x] Reveal: visible without JS, respects reduced motion
+- [x] Build + lint pass; screenshots at 375/768/1280/1680; console check
 
 ### Phase 2 — Professional portfolio
 - [ ] About: narrative bio (engineer → reconstruction → DRR → flood/GIS)
@@ -170,6 +170,11 @@ working until their content is fully consolidated.
       (NRSEP), Dharahara peer review, Lattice institutional projects
 - [ ] Static Nepal project map (Natural Earth outline, verified locations only)
 - [ ] Redirect stubs: `/experience`, `/education`, `/skills`, `/projects`
+- [ ] Contact page redesign (enquiry types, keep `mailto:` flow, honeypot field,
+      better feedback; phone shown only if owner confirms, see §14.6)
+- [ ] Restyle legacy components still on the bridge tokens (`ExperienceItem`,
+      `ProjectCard`, `PublicationCard`, `BlogList`, pill badges) or delete them
+      once their pages are replaced
 
 ### Phase 3 — Research & Insights
 - [ ] `/research` index: publications vs articles, theme filter
@@ -242,37 +247,69 @@ working until their content is fully consolidated.
 
 ### Created
 - `REDESIGN_PLAN.md`
-- `components/ui/primitives.jsx` (Container, Section, SectionHeader, Label, ButtonLink, Figure, MetaList)
-- `components/home/HeroContours.jsx`
-- `data/expertise.js`, `data/geolab.js`, `lib/site.js`
+- `components/ui/primitives.jsx` (Container, Section, SectionHeader, Label, ButtonLink, ArrowLink, Figure, MetaList)
+- `components/layout/PageIntro.jsx`
+- `components/home/HeroContours.jsx`, `components/home/central-nepal-rivers.json`
+- `data/expertise.js`, `data/geolab.js`, `lib/site.js`, `lib/images.js`
 - `app/portfolio/page.jsx`, `app/research/page.jsx`, `app/geolab/page.jsx`
-- `scripts/generate_contours.py`, `scripts/README.md`
-- `public/images/topo/central-nepal-contours.svg`
-- `public/images/geolab/terrascope-preview.jpg`, `public/images/geolab/rasuwa-map-preview.jpg`
+- `scripts/generate_contours.py` (needs numpy, pillow, matplotlib; tooling only)
+- `public/images/topo/central-nepal-contours.svg` + `.json` (projection metadata)
+- `public/images/geolab/terrascope-preview.jpg`, `terrascope-preview-960.jpg`
+- `public/images/blog/thumbs/*.jpg` (800 px thumbnails of existing article images)
 
 ### Modified
 - `app/globals.css`, `app/layout.jsx`, `app/page.jsx`, `app/sitemap.js`
 - `components/Header.jsx`, `components/Footer.jsx`, `components/Reveal.jsx`,
-  `components/ContactForm.jsx` (contrast only), `components/Section.jsx`
-- `data/profile.js` (`cvUrl`, positioning), `data/projects.js` (slugs, metadata)
-- `lib/metadata.js` (homepage title/description)
-- Legacy pages: `text-white` → token classes for legibility on light theme
+  `components/ContactForm.jsx` (contrast only), `components/BlogList.jsx` (contrast only)
+- `data/profile.js` (`cvUrl`, `positioning`, `practiceSince`), `data/projects.js`
+  (slugs, period, partner, category, significance, methods; SWC entry → past tense)
+- `lib/metadata.js` (site title/description), `lib/blog/posts.js` (exposes `coverImageAlt`, `coverImageCaption`)
+- `app/blog/[slug]/page.jsx` (heading/badge colours only)
 
 ## 11. Completed and pending
 
-- **Completed:** plan + branch.
-- **Pending / next:** Phase 1 implementation.
+- **Completed:** Phase 1 (all items in §6).
+- **Pending / next:** Phase 2. Start with the About page (`app/about/page.jsx`,
+  `data/about.js`, `data/experience.js`, `data/education.js`, `data/skills.js`),
+  then the Contact page, then case studies.
 
 ## 12. Testing results
 
 See the Phase 1 entry below; append one entry per phase.
 
 **Phase 1 — 2026-12-04**
-- `npm run build`: see commit log entry / summary (recorded below after run).
-- `npm run lint`: see below.
+- `npm run build`: pass (21 static pages). `npm run lint`: pass, 0 warnings.
+- Screenshots (Playwright, served `out/` with clean URLs + gzip like GitHub Pages):
+  home at 375/768/1280/1440/1680; About, Portfolio, Research, GeoLab, Contact,
+  Experience, TerraScope, one article at 1280. No horizontal overflow at
+  320/375/768/1680. No console errors on the new pages.
+- Mobile menu: opens with `aria-expanded`, Esc closes and returns focus to the
+  toggle, closes after navigation; active section marked with `aria-current`.
+- Lighthouse 12 (local, simulated throttling; mobile = Moto G Power / slow 4G):
+
+| Page | Device | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` | mobile | 93 | 100 | 100 | 100 | 3.0 s | 0 | 140 ms |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 | 10 ms |
+| `/portfolio` | mobile | 96 | 100 | 100 | 100 | 2.6 s | 0 | 90 ms |
+| `/research` | mobile | 94 | 100 | 100 | 100 | 3.0 s | 0 | 110 ms |
+| `/geolab` | mobile | 95 | 100 | 100 | 100 | 2.9 s | 0 | 80 ms |
+| `/portfolio`, `/research`, `/geolab` | desktop | 100 | 100 | 100 | 100 | ≤ 0.7 s | 0 | ≤ 10 ms |
+
+  Baseline before the token fix: mobile `/` accessibility 96 (colour contrast).
+  Mobile LCP (text paragraph, render delay after web-font swap) is still
+  above 2.5 s under simulation; real-network field data not available.
 
 ## 13. Known issues
 
+- Mobile LCP 2.6–3.0 s (simulated). Phase 5: trim font weights/subsets,
+  consider `display: optional` for Manrope, reduce client JS (Header is the only
+  client component on most pages; Reveal could become CSS-only).
+- Rasuwa map requests two missing files (`css/L.Control.Layers.Tree.css`,
+  `js/L.Control.Layers.Tree.min.js` → 404); pre-existing in the export.
+- Legacy pages (About, Experience, Education, Skills, Projects, Publications,
+  Blog, Contact, TerraScope) are legible on the new palette via bridge tokens
+  but still use the old card/pill layouts until their phase.
 - Rasuwa map (`/event_layout/`) loads ~18 MB of world-country GeoJSON; not
   changed (external qgis2web export) — proposed fix in Phase 5, needs approval.
 - OG image is SVG (`public/og-image.svg`); most social platforms require PNG/JPG —
@@ -307,7 +344,9 @@ See the Phase 1 entry below; append one entry per phase.
    (or the session branch `claude/kind-cori-jijui9`).
 2. `git submodule update --init` (TerraScope), `npm ci`.
 3. Read §6 and start at the first unchecked task; read only files for that task.
-4. Verify with `npm run build && npm run lint`; screenshot with Playwright
-   (`npx next start` is not used — serve `out/` with any static server, e.g.
-   `npx serve out` or `python3 -m http.server -d out`).
+4. Verify with `npm run build && npm run lint`. `next start` does not work with
+   `output: "export"`; serve `out/` with a static server that maps `/about` →
+   `about.html` (e.g. `npx serve out`), then screenshot with Playwright. Use
+   mouse-wheel scrolling before full-page captures: `scroll-behavior: smooth`
+   turns `window.scrollTo` into an animation, leaving reveal blocks unrevealed.
 5. Update §6, §10–§14 and commit at each milestone.

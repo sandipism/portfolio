@@ -1,243 +1,452 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { SectionWrapper, SectionHeading } from "@/components/Section";
+import HeroContours from "@/components/home/HeroContours";
+import {
+  Container,
+  Section,
+  SectionHeader,
+  Label,
+  ButtonLink,
+  ArrowLink,
+  MetaList,
+  Figure,
+} from "@/components/ui/primitives";
 import { profile } from "@/data/profile";
-import { aboutSummary } from "@/data/about";
-import { coreCompetencies } from "@/data/competencies";
-import { experience } from "@/data/experience";
+import { expertise } from "@/data/expertise";
 import { projects } from "@/data/projects";
+import { publications } from "@/data/publications";
 import { education } from "@/data/education";
-import { skillGroups } from "@/data/skills";
+import { geolabApps } from "@/data/geolab";
+import { getAllBlogPosts } from "@/lib/blog/posts";
+import { thumbFor, imageSize } from "@/lib/images";
+import { siteUrl } from "@/lib/metadata";
 
-const COMPETENCY_ICONS = {
-  shield: (
-    <>
-      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z" />
-    </>
-  ),
-  globe: (
-    <>
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-      <path d="M2 12h20" />
-    </>
-  ),
-  droplets: (
-    <>
-      <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
-      <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
-    </>
-  ),
-  map: (
-    <>
-      <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
-      <path d="M15 5.764v15" />
-      <path d="M9 3.236v15" />
-    </>
-  ),
-  "clipboard-list": (
-    <>
-      <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
-      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-      <path d="M12 11h4" />
-      <path d="M12 16h4" />
-      <path d="M8 11h.01" />
-      <path d="M8 16h.01" />
-    </>
-  ),
-  "bar-chart": (
-    <>
-      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <path d="M18 17V9" />
-      <path d="M13 17V5" />
-      <path d="M8 17v-3" />
-    </>
-  ),
-  briefcase: (
-    <>
-      <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-    </>
-  ),
-  users: (
-    <>
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-    </>
-  ),
-  presentation: (
-    <>
-      <path d="M2 3h20" />
-      <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
-      <path d="m7 21 5-5 5 5" />
-    </>
-  ),
-  "file-text": (
-    <>
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
-      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-      <path d="M10 9H8" />
-      <path d="M16 13H8" />
-      <path d="M16 17H8" />
-    </>
-  ),
+export const metadata = {
+  title: { absolute: "Sandip Acharya | Disaster Risk, Flood Risk & GIS Specialist – Nepal" },
+  description:
+    "Civil engineer in Kathmandu working on disaster risk reduction, flood risk and hydrological modelling, GIS and remote sensing, and resilient infrastructure. Case studies, research on Himalayan hazards, and the TerraScope site-screening tool.",
+  alternates: { canonical: "/" },
 };
 
+// Links into static files (not Next routes) must be plain anchors.
+const isStaticFile = (href) => href.startsWith("/event_layout") || href.endsWith(".html");
+
+function SmartLink({ href, className, children }) {
+  return isStaticFile(href) ? (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
+function formatMonthYear(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+}
+
 export default function HomePage() {
+  const posts = getAllBlogPosts();
+  const [lead, ...restPosts] = posts;
+  const selected = [...projects].filter((p) => p.featured).sort((a, b) => a.featured - b.featured).slice(0, 4);
+  const terrascope = geolabApps.find((a) => a.slug === "terrascope");
+  const rasuwaMap = geolabApps.find((a) => a.slug === "rasuwa-2026-event-map");
+  const msc = education[0];
+  const pub = publications[0];
+  const leadSize = lead?.coverImage ? imageSize(thumbFor(lead.coverImage)) : null;
+
+  const personLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    url: siteUrl,
+    jobTitle: "Civil Engineer — Disaster Risk & Flood Risk Specialist",
+    address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
+    sameAs: [profile.linkedin],
+    alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution })),
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Professional registration",
+      name: `${profile.necRegistration.title}, ${profile.necRegistration.council}`,
+    },
+    knowsAbout: [
+      "Disaster risk reduction",
+      "Flood risk assessment",
+      "Hydrological modelling",
+      "Geographic information systems",
+      "Remote sensing",
+      "Seismic vulnerability assessment",
+      "Post-disaster reconstruction",
+      "Climate resilience",
+    ],
+  };
+
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="grid-pattern absolute inset-0" aria-hidden="true" />
-        <div
-          className="contour-lines absolute inset-0"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl flex-col justify-center px-5 py-20">
-          <Reveal>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-resilience-500/30 bg-resilience-500/10 px-4 py-1.5 text-sm font-medium text-resilience-300">
-              <span className="h-2 w-2 rounded-full bg-resilience-400" />
-              {profile.location}
-            </p>
-          </Reveal>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+      />
 
-          <Reveal delay={80}>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
-              {profile.name.split(" ")[0]}{" "}
-              <span className="text-resilience-400">
-                {profile.name.split(" ")[1]}
-              </span>
+      {/* ───────────────────────── HERO ───────────────────────── */}
+      <section aria-labelledby="hero-title" className="border-b border-line">
+        <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+          <div className="flex flex-col justify-center lg:col-span-7">
+            <Label className="text-teal-600">{profile.positioning}</Label>
+            <h1
+              id="hero-title"
+              className="mt-6 max-w-[16ch] text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.025em] text-forest-900 sm:text-[3.25rem] lg:text-[3.75rem]"
+            >
+              Engineering resilience in a changing world.
             </h1>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <h2 className="mt-4 text-xl font-semibold text-ink-100 sm:text-2xl lg:text-3xl">
-              {profile.professionalTitle}
-            </h2>
-          </Reveal>
-
-          <Reveal delay={240}>
-            <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-resilience-300 sm:text-base">
-              {profile.tagline}
+            <p className="mt-7 max-w-[38rem] text-lg leading-relaxed text-forest-700 sm:text-xl sm:leading-relaxed">
+              I work at the intersection of engineering, disaster risk, hydrology and
+              geospatial science to support safer infrastructure, resilient communities
+              and evidence-based decision-making.
             </p>
-          </Reveal>
-
-          <Reveal delay={320}>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-300">
-              {aboutSummary.shortIntro}
-            </p>
-          </Reveal>
-
-          <Reveal delay={400}>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 rounded bg-resilience-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-resilience-500"
-              >
-                View My Work
-              </Link>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-resilience-500/40 bg-resilience-500/10 px-6 py-3 text-sm font-semibold text-resilience-300 transition-colors hover:bg-resilience-500/20"
-              >
-                <svg
-                  className="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect width="4" height="12" x="2" y="9" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-                LinkedIn
-              </a>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href="/portfolio">Explore my work</ButtonLink>
+              {profile.cvUrl ? (
+                <ButtonLink href={profile.cvUrl} variant="secondary" download>
+                  Download CV
+                </ButtonLink>
+              ) : (
+                <ButtonLink href="/about" variant="secondary">
+                  Professional profile
+                </ButtonLink>
+              )}
             </div>
-          </Reveal>
-        </div>
+            <p className="mt-10 text-[0.9375rem] text-forest-500">
+              {profile.name} · Civil Engineer · {profile.location}
+            </p>
+          </div>
 
-        {/* Bottom motif */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-resilience-500/40 to-transparent"
-          aria-hidden="true"
-        />
+          <div className="lg:col-span-5">
+            <Figure
+              number="01"
+              caption="Central Nepal, Kathmandu Valley to the Nepal–China border: places where I have worked and researched. Contours every 250 m."
+              source="Terrain Tiles, AWS Open Data (SRTM-derived); river lines from the Rasuwa event map."
+            >
+              <HeroContours className="aspect-[1000/1132] w-full border border-line" />
+            </Figure>
+          </div>
+        </Container>
       </section>
 
-      {/* CORE COMPETENCIES */}
-      <SectionWrapper id="competencies" className="border-t border-ink-800/60">
-        <SectionHeading
-          eyebrow="Core Competencies"
-          title="What I Do"
-          description="A focused set of capabilities spanning disaster risk reduction, flood risk management, and resilient engineering."
+      {/* ───────────────────────── CREDENTIALS ───────────────────────── */}
+      <section aria-label="Professional credentials" className="border-b border-line bg-ivory-50">
+        <Container>
+          <dl className="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {[
+              {
+                term: "Registration",
+                value: `${profile.necRegistration.title.replace("Registered ", "")}`,
+                detail: `${profile.necRegistration.council} · No. ${profile.necRegistration.number.replace(/\D/g, "")}`,
+              },
+              {
+                term: "Education",
+                value: msc.degree,
+                detail: "Institute of Engineering, Pulchowk Campus, Tribhuvan University",
+              },
+              {
+                term: "Practice",
+                value: `Engineering practice since ${profile.practiceSince}`,
+                detail: "Structural design → reconstruction → disaster & flood risk",
+              },
+              {
+                term: "Research",
+                value: `${publications.length} conference paper · ${posts.length} technical articles`,
+                detail: "Seismic vulnerability, floods, Himalayan cascading hazards",
+              },
+            ].map((c, i) => (
+              <div
+                key={c.term}
+                className={`py-7 sm:py-9 lg:px-7 ${i === 0 ? "lg:pl-0" : ""} ${i % 2 === 1 ? "sm:pl-7 lg:pl-7" : ""} ${i < 2 ? "sm:border-b sm:border-line lg:border-b-0" : ""}`}
+              >
+                <dt className="label text-forest-500">{c.term}</dt>
+                <dd className="mt-3">
+                  <span className="block font-display text-[1.0625rem] font-semibold leading-snug text-forest-900">
+                    {c.value}
+                  </span>
+                  <span className="mt-1.5 block text-sm leading-snug text-forest-500">{c.detail}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="border-t border-line py-5 text-sm text-forest-500">
+            <span className="label mr-3 text-forest-700">Programme contexts</span>
+            JICA · USAID (NRSEP) · UNOPS · Government of India reconstruction programme · Social Welfare Council of Nepal
+          </p>
+        </Container>
+      </section>
+
+      {/* ───────────────────────── EXPERTISE ───────────────────────── */}
+      <Section id="expertise" labelledBy="expertise-title">
+        <SectionHeader
+          index="01"
+          label="Expertise"
+          id="expertise-title"
+          title="Four areas where engineering meets risk."
+          lead="Each area connects field engineering with data and analysis — and with work you can read or use on this site."
         />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {coreCompetencies.map((c, i) => (
-            <Reveal key={c.title} delay={i * 40}>
-              <div className="group h-full rounded-lg border border-ink-800 bg-ink-900/60 p-5 transition-colors hover:border-resilience-500/50 hover:bg-ink-900">
-                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-md border border-resilience-500/30 bg-resilience-500/10 text-resilience-400">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    {COMPETENCY_ICONS[c.icon]}
-                  </svg>
+        <ol className="mt-12 border-b border-line lg:mt-16">
+          {expertise.map((area, i) => (
+            <li key={area.id} id={area.id} className="border-t border-line">
+              <Reveal className="grid gap-5 py-9 lg:grid-cols-12 lg:gap-12 lg:py-11">
+                <div className="flex items-baseline gap-4 lg:col-span-3 lg:block">
+                  <span className="label text-earth-700">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="text-[1.375rem] font-semibold leading-tight text-forest-900 lg:mt-3 lg:text-2xl">
+                    {area.title}
+                  </h3>
                 </div>
-                <h3 className="text-base font-semibold text-ink-50">
-                  {c.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-300">
-                  {c.description}
-                </p>
+                <div className="lg:col-span-5">
+                  <p className="text-[1.0625rem] leading-relaxed text-forest-700">{area.summary}</p>
+                  <p className="mt-4 font-mono text-[0.8125rem] leading-relaxed text-forest-500">
+                    {area.capabilities.join("  ·  ")}
+                  </p>
+                </div>
+                <div className="lg:col-span-4">
+                  <p className="label text-forest-500">Related</p>
+                  <ul className="mt-3 space-y-2.5">
+                    {area.related.map((r) => (
+                      <li key={r.href}>
+                        <SmartLink href={r.href} className="group inline-flex items-baseline gap-2 text-[0.9375rem] text-teal-600 hover:text-teal-700">
+                          <span className="arrow text-forest-500" aria-hidden="true">→</span>
+                          <span className="underline decoration-teal-600/30 underline-offset-[0.22em] group-hover:decoration-teal-700">{r.label}</span>
+                        </SmartLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* ───────────────────────── SELECTED WORK ───────────────────────── */}
+      <Section id="selected-work" tone="alt" labelledBy="work-title">
+        <SectionHeader
+          index="02"
+          label="Selected work"
+          id="work-title"
+          title="From flood control planning to post-earthquake recovery."
+          action={<ArrowLink href="/portfolio">All work</ArrowLink>}
+        />
+        <div className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2 lg:mt-16">
+          {selected.map((p, i) => (
+            <Reveal as="article" key={p.slug} delay={(i % 2) * 80} className="flex flex-col border-t border-forest-900 pt-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <Label className="text-teal-600">{p.category}</Label>
+                <span className="label text-forest-500">{p.period}</span>
+              </div>
+              <h3 className="mt-5 text-[1.375rem] font-semibold leading-snug text-forest-900 sm:text-2xl">
+                {p.title}
+              </h3>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-forest-700">{p.significance}</p>
+              <MetaList
+                className="mt-6 grid-cols-2"
+                items={[
+                  { term: "Role", value: p.role.split("–")[0].trim() },
+                  { term: "Location", value: p.location },
+                  { term: "Context", value: p.partner },
+                ]}
+              />
+              <div className="mt-auto pt-6">
+                <ArrowLink href={`/portfolio#${p.slug}`}>
+                  View project<span className="sr-only">: {p.title}</span>
+                </ArrowLink>
               </div>
             </Reveal>
           ))}
         </div>
-      </SectionWrapper>
+      </Section>
 
-      {/* RASUWA EVENT MAP */}
-      <SectionWrapper
-        id="rasuwa-event-map"
-        className="border-t border-ink-800/60"
-      >
-        <SectionHeading
-          title="Rasuwa Event, Interactive GIS Map"
-          description="Interactive GIS visualization of the 2026 Rasuwa event and its surrounding landscape."
-        />
-        <Reveal delay={120}>
-          <div className="mx-auto mt-12 max-w-5xl">
-            <div className="overflow-hidden rounded-lg border border-ink-800 bg-ink-900/60">
-              <iframe
-                src="/event_layout/"
-                title="Rasuwa event interactive GIS map"
-                loading="lazy"
-                className="h-[480px] w-full sm:h-[560px]"
-              />
+      {/* ───────────────────────── FEATURED INNOVATION ───────────────────────── */}
+      <section aria-labelledby="terrascope-title" className="on-dark relative overflow-hidden bg-forest-900 text-ivory-50">
+        <div className="topo-texture pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-screen" aria-hidden="true" />
+        <Container className="relative py-16 sm:py-20 lg:py-24">
+          <SectionHeader
+            dark
+            index="03"
+            label="Featured innovation · GeoLab"
+            id="terrascope-title"
+            title="TerraScope: understand the land before you commit."
+          />
+          <div className="mt-12 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className="text-lg leading-relaxed text-ivory-50/90">{terrascope.description}</p>
+              <p className="label mt-8 text-sage-300">What it screens</p>
+              <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.9375rem] text-ivory-50/85">
+                {["Terrain & slope", "Drainage position", "Waterways & flood context", "Road access", "Health & schools", "Emergency services", "Recorded hazard events", "Soil context"].map((s) => (
+                  <li key={s} className="flex gap-2">
+                    <span className="text-earth-500" aria-hidden="true">—</span>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <ButtonLink href={terrascope.launchHref} variant="light" external>
+                  Launch TerraScope
+                </ButtonLink>
+                <ButtonLink href={terrascope.href} variant="ghostLight">
+                  How it works
+                </ButtonLink>
+              </div>
+              <p className="mt-8 border-l-2 border-earth-500 pl-4 text-sm leading-relaxed text-forest-300">
+                Preliminary screening from public data. It does not replace site visits,
+                surveys, geotechnical investigation or professional engineering judgement.
+              </p>
             </div>
-            <div className="mt-4 text-center">
-              <Link
-                href="/event_layout/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-resilience-500/40 bg-resilience-500/10 px-5 py-3 text-sm font-semibold text-resilience-300 transition-colors hover:bg-resilience-500/20"
+            <div className="lg:col-span-7">
+              <Figure
+                dark
+                number="02"
+                caption="TerraScope's guided workflow: location and intended use, optional parcel boundary, review, report. Shown in demo mode."
               >
-                Open Full Map
-              </Link>
+                <picture>
+                  <source media="(max-width: 960px)" srcSet={terrascope.imageSmall} />
+                  <img
+                    src={terrascope.image}
+                    alt={terrascope.imageAlt}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full border border-forest-700"
+                  />
+                </picture>
+              </Figure>
+              <div className="mt-8 flex flex-col gap-2 border-t border-forest-700 pt-5 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="text-[0.9375rem] text-ivory-50/85">
+                  <span className="label mr-3 text-sage-300">Also in GeoLab</span>
+                  {rasuwaMap.name}
+                </p>
+                <ArrowLink href="/geolab" dark>
+                  Explore GeoLab
+                </ArrowLink>
+              </div>
             </div>
           </div>
-        </Reveal>
-      </SectionWrapper>
+        </Container>
+      </section>
+
+      {/* ───────────────────────── RESEARCH & INSIGHTS ───────────────────────── */}
+      <Section id="research" labelledBy="research-title">
+        <SectionHeader
+          index="04"
+          label="Research & insights"
+          id="research-title"
+          title="Evidence on Himalayan hazards, floods and safer buildings."
+          action={<ArrowLink href="/research">All research</ArrowLink>}
+        />
+        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12">
+          {lead && (
+            <article className="lg:col-span-7">
+              <Link href={`/blog/${lead.slug}`} className="group block">
+                {lead.coverImage && (
+                   
+                  <img
+                    src={thumbFor(lead.coverImage)}
+                    alt={lead.coverImageAlt || ""}
+                    width={leadSize.width}
+                    height={leadSize.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/9] w-full object-cover grayscale-[15%] transition duration-300 group-hover:grayscale-0"
+                  />
+                )}
+                <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <Label className="text-teal-600">Article · {lead.category}</Label>
+                  <time dateTime={lead.date} className="label text-forest-500">
+                    {lead.formattedDate}
+                  </time>
+                </div>
+                <h3 className="mt-3 text-2xl font-semibold leading-snug text-forest-900 group-hover:text-teal-700 sm:text-[1.75rem]">
+                  {lead.title}
+                </h3>
+                <p className="mt-4 line-clamp-3 text-[1.0625rem] leading-relaxed text-forest-700">{lead.excerpt}</p>
+                <p className="label mt-4 text-forest-500">{lead.readingTime}</p>
+              </Link>
+            </article>
+          )}
+
+          <div className="lg:col-span-5">
+            <ul className="border-b border-line">
+              {restPosts.map((post) => (
+                <li key={post.slug} className="border-t border-line">
+                  <Link href={`/blog/${post.slug}`} className="group block py-6">
+                    <div className="flex flex-wrap items-baseline gap-x-4">
+                      <Label className="text-teal-600">Article</Label>
+                      <time dateTime={post.date} className="label text-forest-500">
+                        {formatMonthYear(post.date)}
+                      </time>
+                    </div>
+                    <h3 className="mt-2 text-lg font-semibold leading-snug text-forest-900 group-hover:text-teal-700">
+                      {post.title}
+                    </h3>
+                    <p className="label mt-2 text-forest-500">{post.readingTime}</p>
+                  </Link>
+                </li>
+              ))}
+              {pub && (
+                <li className="border-t border-line">
+                  <a href={pub.url} target="_blank" rel="noopener noreferrer" className="group block py-6">
+                    <div className="flex flex-wrap items-baseline gap-x-4">
+                      <Label className="text-earth-700">Conference paper</Label>
+                      <span className="label text-forest-500">{pub.year}</span>
+                    </div>
+                    <h3 className="mt-2 text-lg font-semibold leading-snug text-forest-900 group-hover:text-teal-700">
+                      {pub.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-snug text-forest-500">
+                      {pub.authors.join(", ")} · <cite className="not-italic">{pub.venue}</cite>, pp. {pub.pages}
+                      <span aria-hidden="true"> ↗</span>
+                      <span className="sr-only"> (PDF, opens in a new tab)</span>
+                    </p>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* ───────────────────────── CLOSING CTA ───────────────────────── */}
+      <Section id="collaborate" tone="alt" labelledBy="collab-title">
+        <div className="grid gap-12 border-t border-forest-900 pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <Label className="text-teal-600">
+              <span aria-hidden="true">05 — </span>Work together
+            </Label>
+            <h2 id="collab-title" className="mt-5 text-[1.75rem] font-semibold leading-[1.15] text-forest-900 sm:text-4xl">
+              Have a risk question that needs engineering and evidence?
+            </h2>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/contact">Start a conversation</ButtonLink>
+              <ButtonLink href={profile.linkedin} variant="secondary" external>
+                LinkedIn
+              </ButtonLink>
+            </div>
+          </div>
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7">
+            {[
+              ["Technical consulting", "Flood hazard and risk assessment, hydrological analysis, seismic vulnerability and resilient design input."],
+              ["Research collaboration", "Himalayan cascading hazards, flood risk, school and infrastructure safety, open geospatial methods."],
+              ["Geospatial development", "Site-screening tools and interactive hazard maps built on open data."],
+              ["Development assignments", "Evaluation, DRR planning and recovery programmes with government and international partners."],
+            ].map(([t, d]) => (
+              <li key={t} className="border-t border-line pt-5">
+                <h3 className="text-lg font-semibold text-forest-900">{t}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-forest-700">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
     </>
   );
 }

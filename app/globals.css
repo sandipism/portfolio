@@ -1,67 +1,163 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Design tokens — see REDESIGN_PLAN.md §3
+   ========================================================================== */
 @theme {
-  --color-ink-50: #f5f6f8;
-  --color-ink-100: #e6e9ee;
-  --color-ink-200: #c8cfda;
-  --color-ink-300: #9aa6b8;
-  --color-ink-400: #6b7a91;
-  --color-ink-500: #4d5a70;
-  --color-ink-600: #3a465a;
-  --color-ink-700: #2c3545;
-  --color-ink-800: #1e2531;
-  --color-ink-900: #151a24;
-  --color-ink-950: #0c1017;
+  /* Brand palette */
+  --color-forest-900: #102a30;
+  --color-forest-800: #1a363c;
+  --color-forest-700: #2c4a4f;
+  --color-forest-500: #4f6569;
+  --color-forest-300: #9fb0b0;
+  --color-teal-700: #1f5f58;
+  --color-teal-600: #236b63;
+  --color-teal-500: #3a8c82;
+  --color-sage-300: #b5c9a5;
+  --color-sage-100: #e3eadb;
+  --color-ivory-50: #f5f3ed;
+  --color-ivory-100: #ece8de;
+  --color-ivory-200: #e2ddd0;
+  --color-line: #d9d3c5;
+  --color-earth-500: #c78a46;
+  --color-earth-700: #8f5e26;
 
-  --color-resilience-300: #7fd4c7;
-  --color-resilience-400: #45b8a8;
-  --color-resilience-500: #2b9d8f;
-  --color-resilience-600: #1f7d72;
-  --color-resilience-700: #1a645c;
+  /* Legacy tokens remapped onto the new palette (bridge for pages not yet
+     redesigned — the old dark "ink" scale is inverted). Remove once every
+     page uses the brand tokens directly. */
+  --color-ink-50: #102a30;
+  --color-ink-100: #1a363c;
+  --color-ink-200: #2c4a4f;
+  --color-ink-300: #435d61;
+  --color-ink-400: #4f6569;
+  --color-ink-500: #7a8c8e;
+  --color-ink-600: #b9b3a5;
+  --color-ink-700: #d9d3c5;
+  --color-ink-800: #e2ddd0;
+  --color-ink-900: #ece8de;
+  --color-ink-950: #f5f3ed;
+  --color-resilience-300: #1f5f58;
+  --color-resilience-400: #236b63;
+  --color-resilience-500: #236b63;
+  --color-resilience-600: #236b63;
+  --color-resilience-700: #1f5f58;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Typography (variables injected by next/font in app/layout.jsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --container-site: 75rem;
 }
 
+/* ==========================================================================
+   Base
+   ========================================================================== */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  @apply bg-ink-950 text-ink-100 antialiased;
+  background-color: var(--color-ivory-50);
+  color: var(--color-forest-900);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
-  background-color: var(--color-resilience-500);
-  color: #fff;
+  background-color: var(--color-sage-300);
+  color: var(--color-forest-900);
 }
 
-/* Focus visibility for accessibility */
 :focus-visible {
-  outline: 3px solid var(--color-resilience-400);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: 2px solid var(--color-teal-600);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-sage-300);
 }
 
-/* Custom subtle GIS/topographic grid background */
+/* ==========================================================================
+   Components (non-utility)
+   ========================================================================== */
+
+/* Mono metadata label */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Text link with understated underline */
+.link {
+  color: var(--color-teal-600);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.link:hover {
+  color: var(--color-teal-700);
+  text-decoration-color: currentColor;
+}
+
+/* Arrow that nudges on hover of its parent .group */
+.arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.group:hover .arrow,
+.group:focus-visible .arrow {
+  transform: translateX(3px);
+}
+
+/* Faint topographic texture for dark bands (generated contours) */
+.topo-texture {
+  background-image: url("/images/topo/central-nepal-contours.svg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Legacy helpers kept for pages not yet redesigned */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(16, 42, 48, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 42, 48, 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
 }
-
-/* Contour-line motif */
 .contour-lines {
-  background-image: repeating-radial-gradient(
-    circle at 50% 50%,
-    transparent 0px,
-    rgba(43, 157, 143, 0.05) 40px,
-    transparent 80px
-  );
+  background: none;
 }
 
 /* Long-form typography for blog articles */
@@ -70,7 +166,7 @@ body {
   font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: #fff;
+  color: var(--color-forest-900);
   line-height: 1.3;
 }
 .prose-article h3 {
@@ -78,50 +174,50 @@ body {
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: #e6e9ee;
+  color: var(--color-forest-900);
 }
 .prose-article h4 {
   font-weight: 600;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
-  color: #e6e9ee;
+  color: var(--color-forest-900);
 }
 .prose-article p {
   margin-bottom: 1.1rem;
   line-height: 1.8;
-  color: #c8cfda;
+  color: var(--color-forest-700);
 }
 .prose-article a {
-  color: var(--color-resilience-400);
+  color: var(--color-teal-600);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .prose-article a:hover {
-  color: var(--color-resilience-300);
+  color: var(--color-teal-700);
 }
 .prose-article ul {
   list-style: disc;
   margin: 0 0 1.1rem 1.25rem;
   line-height: 1.8;
-  color: #c8cfda;
+  color: var(--color-forest-700);
 }
 .prose-article ol {
   list-style: decimal;
   margin: 0 0 1.1rem 1.25rem;
   line-height: 1.8;
-  color: #c8cfda;
+  color: var(--color-forest-700);
 }
 .prose-article li {
   margin-bottom: 0.4rem;
 }
 .prose-article blockquote {
-  border-left: 4px solid var(--color-resilience-500);
+  border-left: 3px solid var(--color-teal-600);
   padding: 0.6rem 1rem;
   margin: 1.25rem 0;
-  background: rgba(43, 157, 143, 0.08);
-  color: #e6e9ee;
+  background: var(--color-ivory-100);
+  color: var(--color-forest-900);
   font-style: italic;
-  border-radius: 0 0.5rem 0.5rem 0;
+  border-radius: 0;
 }
 .prose-article table {
   width: 100%;
@@ -130,29 +226,29 @@ body {
   font-size: 0.9rem;
 }
 .prose-article th {
-  background: var(--color-ink-800);
-  color: #fff;
+  background: var(--color-ivory-100);
+  color: var(--color-forest-900);
   font-weight: 600;
   text-align: left;
   padding: 0.6rem 0.75rem;
-  border: 1px solid var(--color-ink-700);
+  border: 1px solid var(--color-line);
 }
 .prose-article td {
   padding: 0.6rem 0.75rem;
-  border: 1px solid var(--color-ink-700);
-  color: #c8cfda;
+  border: 1px solid var(--color-line);
+  color: var(--color-forest-700);
 }
 .prose-article code {
-  background: var(--color-ink-800);
+  background: var(--color-ivory-100);
   padding: 0.15rem 0.4rem;
   border-radius: 0.25rem;
   font-size: 0.85em;
 }
 .prose-article pre {
-  background: var(--color-ink-900);
-  border: 1px solid var(--color-ink-700);
+  background: var(--color-ivory-100);
+  border: 1px solid var(--color-line);
   padding: 1rem;
-  border-radius: 0.5rem;
+  border-radius: 2px;
   overflow-x: auto;
   margin: 1.25rem 0;
 }
@@ -161,29 +257,41 @@ body {
   padding: 0;
 }
 .prose-article img {
-  border-radius: 0.5rem;
+  border-radius: 2px;
   margin: 1.25rem 0;
 }
 .prose-article figcaption,
 .prose-article .caption {
   font-size: 0.85rem;
-  color: #9aa6b8;
+  color: var(--color-forest-500);
   text-align: center;
   margin-top: -0.75rem;
   margin-bottom: 1.25rem;
 }
 
-/* Scroll reveal animation (subtle) */
+/* Restrained reveal. Content is visible without JS: the hidden state only
+   applies once <html> has the .js class (set inline in layout). */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-.reveal {
-  animation: fadeUp 0.6s ease-out both;
+.js .reveal-init {
+  opacity: 0;
+}
+.js .reveal-init.reveal {
+  animation: fadeUp 0.55s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-init {
+    opacity: 1;
+  }
+  .js .reveal-init.reveal {
+    animation: none;
+  }
 }

@@ -8,6 +8,11 @@ export const profile = {
   email: "sandip.acharya888@gmail.com",
   linkedin: "https://www.linkedin.com/in/sandip-acharya-528940143/",
   location: "Kathmandu, Nepal",
+  // Set to a file in /public (e.g. "/cv/sandip-acharya-cv.pdf") to show the
+  // "Download CV" actions across the site. Left empty until a current CV exists.
+  cvUrl: null,
+  positioning: "Civil Engineering · Disaster Risk · Geospatial Intelligence",
+  practiceSince: 2017,
   nationality: "Nepali",
   necRegistration: {
     council: "Nepal Engineering Council",

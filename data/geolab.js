@@ -1,0 +1,43 @@
+// GeoLab registry. Add an entry here to list a new application; pages read
+// from this file, so no layout changes are needed.
+// status: "live" | "beta" | "experimental" | "archive"
+// validation: "experimental" (not validated for engineering use) | "reference"
+export const geolabApps = [
+  {
+    slug: "terrascope",
+    name: "TerraScope",
+    tagline: "Preliminary site screening for land in Nepal from public data.",
+    description:
+      "Enter a location and intended use, optionally trace a parcel, and get a structured screening report: terrain and slope, drainage position, waterways, road access, nearby services, recorded hazard events and soil context.",
+    audience: "Prospective land buyers, architects, engineers and planners doing early due diligence.",
+    status: "beta",
+    validation: "experimental",
+    href: "/terrascope",
+    launchHref: "/terrascope/index.html",
+    image: "/images/geolab/terrascope-preview.jpg",
+    imageSmall: "/images/geolab/terrascope-preview-960.jpg",
+    imageAlt: "TerraScope interface showing a site location form beside a satellite map",
+    tags: ["Site screening", "Terrain", "OpenStreetMap", "BIPAD"],
+    dataSources: [
+      "Terrain Tiles (AWS Open Data, SRTM-derived, ~30 m)",
+      "OpenStreetMap",
+      "BIPAD portal incident records",
+      "ISRIC SoilGrids 2.0 (250 m)",
+    ],
+  },
+  {
+    slug: "rasuwa-2026-event-map",
+    name: "Rasuwa 2026 Event Map",
+    tagline: "Interactive map of the 26 August 2026 Rasuwa–Bhote Koshi–Trishuli flood.",
+    description:
+      "Reference map for the event reconstruction: collapse source, damming point, river corridor and monitoring stations from the Nepal–China border to Devghat.",
+    audience: "Researchers, journalists and practitioners following the Rasuwa event.",
+    status: "live",
+    validation: "reference",
+    href: "/event_layout/",
+    launchHref: "/event_layout/",
+    image: null, // previewed with the generated corridor figure (HeroContours)
+    tags: ["Event reconstruction", "Leaflet", "Cascading hazards"],
+    dataSources: ["Author's compilation for the Rasuwa reconstruction", "Natural Earth"],
+  },
+];

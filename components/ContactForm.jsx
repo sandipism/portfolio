@@ -125,13 +125,13 @@ export default function ContactForm() {
           required
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "message-error" : undefined}
-          className={`w-full rounded border bg-ink-950/60 px-4 py-3 text-ink-100 placeholder-ink-500 transition-colors focus:border-resilience-500 focus:outline-none ${
-            errors.message ? "border-amber-500/60" : "border-ink-700"
+          className={`w-full rounded border bg-white px-4 py-3 text-ink-100 placeholder-ink-500 transition-colors focus:border-resilience-500 focus:outline-none ${
+            errors.message ? "border-earth-700" : "border-ink-700"
           }`}
           placeholder="How can I help?"
         />
         {errors.message && (
-          <p id="message-error" className="mt-1.5 text-xs text-amber-300">
+          <p id="message-error" className="mt-1.5 text-xs text-earth-700">
             {errors.message}
           </p>
         )}
@@ -152,7 +152,7 @@ export default function ContactForm() {
           className={`mt-4 rounded border px-4 py-3 text-sm leading-relaxed ${
             status.type === "success"
               ? "border-resilience-500/40 bg-resilience-500/10 text-resilience-300"
-              : "border-amber-500/40 bg-amber-500/10 text-amber-300"
+              : "border-earth-700/50 bg-earth-500/10 text-earth-700"
           }`}
         >
           <p>{status.message}</p>
@@ -195,12 +195,12 @@ function Field({ id, label, error, ...props }) {
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         {...props}
-        className={`w-full rounded border bg-ink-950/60 px-4 py-3 text-ink-100 placeholder-ink-500 transition-colors focus:border-resilience-500 focus:outline-none ${
-          error ? "border-amber-500/60" : "border-ink-700"
+        className={`w-full rounded border bg-white px-4 py-3 text-ink-100 placeholder-ink-500 transition-colors focus:border-resilience-500 focus:outline-none ${
+          error ? "border-earth-700" : "border-ink-700"
         }`}
       />
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-amber-300">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-earth-700">
           {error}
         </p>
       )}
