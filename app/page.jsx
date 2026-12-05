@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import HeroContours from "@/components/home/HeroContours";
 import {
   Container,
   Section,
@@ -124,22 +123,36 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <Figure
-              number="01"
-              caption={
-                <>
-                  Terrain of central Nepal, from the Kathmandu Valley to the Nepal–China border, with the
-                  Trishuli and Bhote Koshi rivers. Contours every 250 m.{" "}
-                  <Link href="/portfolio#project-map" className="link">Explore the project map</Link>
-                </>
-              }
-              source="Terrain Tiles, AWS Open Data (SRTM-derived); river lines from the author's Rasuwa event dataset."
-            >
-              <HeroContours
-                className="aspect-[1000/1132] w-full border border-line"
-                places={[{ name: "Kathmandu", note: "Professional base", lon: 85.324, lat: 27.7172, kind: "base" }]}
-              />
-            </Figure>
+            <figure className="mx-auto max-w-[26rem] lg:ml-auto lg:mr-0 lg:max-w-none">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-3 -right-3 h-full w-full border border-earth-500/40 sm:-bottom-4 sm:-right-4"
+                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet="/images/profile/sandip-480.webp 480w, /images/profile/sandip-800.webp 800w, /images/profile/sandip-1200.webp 1200w"
+                    sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 90vw"
+                  />
+                  <img
+                    src="/images/profile/sandip-800.jpg"
+                    srcSet="/images/profile/sandip-480.jpg 480w, /images/profile/sandip-800.jpg 800w, /images/profile/sandip-1200.jpg 1200w"
+                    sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 90vw"
+                    width={1200}
+                    height={1500}
+                    alt={`${profile.name} on a construction site, wearing a safety helmet and high-visibility vest`}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="relative aspect-[4/5] w-full border border-line bg-ivory-100 object-cover"
+                  />
+                </picture>
+              </div>
+              <figcaption className="mt-7 text-[0.875rem] text-forest-500">
+                On site.{" "}
+                <Link href="/portfolio#project-map" className="link">Explore the project map</Link>
+              </figcaption>
+            </figure>
           </div>
         </Container>
       </section>
