@@ -1,12 +1,14 @@
 // Professional assignments and research, written up as case studies.
+// MRB and Associates is the correct firm name (owner correction, Dec 2026).
 //
 // SOURCE RULE: every statement here is drawn from data/experience.js,
 // data/education.js or data/publications.js. Do not add outcomes, figures,
 // client names or locations that are not verified (see REDESIGN_PLAN.md §14).
 // Leave a field out rather than guessing — the template hides empty sections.
 //
-// featured: homepage order (1–4). locations: only published, verifiable places;
-// `approx: true` marks a district or municipality centroid.
+// featured: homepage order (1–4). locationIds: keys of data/locations.js —
+// general locations only (owner-verified, Dec 2026). category: a label from
+// data/mapCategories.js. organization / developmentPartner: shown in map popups.
 
 export const projects = [
   {
@@ -16,11 +18,14 @@ export const projects = [
     shortRole: "Assistant Project Engineer – Flood Control and DRR",
     client: "YEC / JICA",
     partner: "Yachiyo Engineering Co., Ltd. · JICA-funded",
+    organization: "Yachiyo Engineering Co., Ltd.",
+    developmentPartner: "JICA",
     year: "2023–Present",
     period: "Nov 2023 – present",
     status: "Ongoing",
-    location: "Nepal",
-    category: "Flood & Climate Risk",
+    location: "Biratnagar, Nepal",
+    locationIds: ["biratnagar"],
+    category: "Flood Risk & Hydrology",
     featured: 1,
     description:
       "Hydrological analyses, rainfall-runoff modelling, flood frequency analysis, and flood inundation mapping using hydrodynamic models and GIS tools to inform flood risk assessment and control planning for a major river basin.",
@@ -47,9 +52,8 @@ export const projects = [
       "Department of Hydrology and Meteorology (DHM)",
     ],
     confidentialityNote:
-      "The basin and project name are not published here. Outputs belong to the client and are not reproduced.",
-    locations: [],
-    related: ["seismic-vulnerability-public-schools-dakchinkali", "independent-engineering-drr-consulting"],
+      "The full project title and basin are not published here. Outputs belong to the client and are not reproduced. The map marks Biratnagar as the general project location.",
+    related: ["solid-waste-management-yachiyo", "independent-evaluation-donor-funded-projects"],
   },
   {
     slug: "independent-evaluation-donor-funded-projects",
@@ -58,11 +62,13 @@ export const projects = [
     shortRole: "Team Leader",
     client: "Social Welfare Council",
     partner: "Social Welfare Council (SWC)",
+    organization: "Social Welfare Council (SWC)",
     year: "2026",
     period: "May – Jul 2026",
     status: "Completed",
-    location: "Multiple districts, Nepal",
-    category: "Disaster Preparedness & Recovery",
+    location: "Pokhara and Kawasoti, Nepal",
+    locationIds: ["pokhara", "kawasoti"],
+    category: "Monitoring & Evaluation",
     featured: 4,
     scope: "Disaster recovery, agricultural livelihood, disability inclusion and flood response projects",
     description:
@@ -80,7 +86,6 @@ export const projects = [
     deliverables: ["Evaluation findings and recommendations per SWC guidelines and Terms of Reference"],
     confidentialityNote:
       "The evaluated projects, implementing organisations and findings are not published here.",
-    locations: [],
     related: ["post-earthquake-housing-reconstruction", "river-basin-flood-control-master-plan"],
   },
   {
@@ -91,11 +96,14 @@ export const projects = [
     client: "UNOPS / Government of India",
     partner: "Rolling Plans Pvt. Ltd – UNOPS · Government of India-funded reconstruction",
     programme: "Socio-Technical Facilitation Consultation (STFC) Project",
+    organization: "Rolling Plans Pvt. Ltd",
+    developmentPartner: "UNOPS · Government of India",
     year: "2020",
     period: "Feb 2020 – Jan 2021",
     status: "Completed",
     location: "Nuwakot, Nepal",
-    category: "Disaster Preparedness & Recovery",
+    locationIds: ["nuwakot"],
+    category: "Disaster Recovery",
     featured: 2,
     description:
       "Field-level technical guidance on earthquake-resistant construction under a government-funded post-disaster recovery programme, including on-the-job training, NRA tranche support, and community awareness-raising on seismic risk.",
@@ -114,38 +122,41 @@ export const projects = [
       "On-the-job training and skills assessments for construction labour",
       "Household support for NRA tranche, documentation and permit processes",
     ],
-    locations: [{ name: "Nuwakot", lon: 85.16, lat: 27.9, approx: true }],
     related: ["seismic-vulnerability-schools-health-posts", "independent-evaluation-donor-funded-projects"],
   },
   {
     slug: "seismic-vulnerability-schools-health-posts",
-    title: "Seismic Vulnerability Assessment and Design of Schools and Health Posts",
+    title: "Seismic Vulnerability Assessment and Retrofit Design of Schools and Health Posts",
     role: "Civil Engineer",
     shortRole: "Civil Engineer",
     client: "USAID",
-    partner: "MRB & Associates · USAID NRSEP",
+    partner: "MRB and Associates · USAID NRSEP",
+    organization: "MRB and Associates",
+    developmentPartner: "USAID",
     programme: "Nepal Reconstruction Engineering Services Project (NRSEP)",
     year: "2017–2019",
     period: "Oct 2017 – Oct 2019",
     status: "Completed",
     location: "Nepal",
-    category: "Resilient Infrastructure",
+    locationIds: [],
+    category: "Disaster Risk Assessment",
     featured: 3,
     description:
-      "Seismic vulnerability assessments and retrofit designs for public institutions including a UNDP field office and multiple schools and health posts under USAID's Nepal Reconstruction Engineering Services Project (NRSEP).",
+      "Seismic vulnerability assessments and retrofit designs for schools and health posts under USAID's Nepal Reconstruction Engineering Services Project (NRSEP), alongside structural design and peer review at MRB and Associates.",
     significance:
-      "Seismic vulnerability assessment and retrofit design for schools, health posts and a UNDP field office, alongside structural peer review of the Dharahara tower reconstruction.",
+      "Seismic vulnerability assessment and retrofit design for schools and health posts, alongside structural peer review of the Dharahara tower reconstruction.",
     problem:
       "After the 2015 earthquake, public buildings that communities depend on in emergencies — schools, health posts, government offices — needed to be assessed for seismic vulnerability and, where required, retrofitted.",
     contribution: [
-      "Seismic vulnerability assessments and retrofit designs for public institutions including a UNDP field office and multiple schools and health posts under USAID's NRSEP.",
+      "Seismic vulnerability assessments and retrofit designs for schools and health posts under USAID's NRSEP.",
       "Structural peer review of the historic Dharahara tower reconstruction.",
       "Structural analysis and design of RC and steel buildings to Nepali and international codes, including the Supreme Court of Nepal, Holiday Inn Kathmandu and Kalika Tower.",
     ],
     methods: ["Seismic vulnerability assessment", "Retrofit design", "Structural analysis and design (RC and steel)", "Structural peer review"],
     deliverables: ["Seismic vulnerability assessments", "Retrofit designs", "Structural peer review input (Dharahara)"],
-    locations: [],
-    related: ["seismic-vulnerability-public-schools-dakchinkali", "post-earthquake-housing-reconstruction"],
+    confidentialityNote:
+      "Individual school and health-post sites are not published, so this assignment is not shown on the project map.",
+    related: ["seismic-assessment-undp-field-office-surkhet", "seismic-vulnerability-public-schools-dakchinkali"],
   },
   {
     slug: "seismic-vulnerability-public-schools-dakchinkali",
@@ -154,11 +165,13 @@ export const projects = [
     shortRole: "Researcher",
     client: "Institute of Engineering, Pulchowk Campus",
     partner: "MSc thesis · IOE, Tribhuvan University",
+    organization: "Institute of Engineering, Pulchowk Campus (Tribhuvan University)",
     year: "2022–2024",
     period: "MSc 2022–2024 · published 2023",
     status: "Published",
     location: "Dakchinkali Municipality, Kathmandu",
-    category: "Resilient Infrastructure",
+    locationIds: ["dakchinkali"],
+    category: "Research",
     description:
       "A multi-criteria framework for assessing the seismic vulnerability of public school buildings in Dakchinkali Municipality, integrating structural, geotechnical, social and systemic factors.",
     significance:
@@ -176,7 +189,6 @@ export const projects = [
       "Combined quantitative vulnerability indicators with field survey data to produce risk rankings for evidence-based municipal disaster risk reduction planning.",
     ],
     publication: true,
-    locations: [{ name: "Dakchinkali", lon: 85.265, lat: 27.62, approx: true }],
     related: ["seismic-vulnerability-schools-health-posts"],
   },
   {
@@ -186,11 +198,13 @@ export const projects = [
     shortRole: "Project Engineer",
     client: "Lattice Design and Developers",
     partner: "Lattice Design and Developers",
+    organization: "Lattice Design and Developers",
     year: "2021–2023",
     period: "Aug 2021 – Sep 2023",
     status: "Completed",
-    location: "Kathmandu, Nepal",
-    category: "Resilient Infrastructure",
+    location: "Pharping and Chandragiri, Kathmandu Valley",
+    locationIds: ["pharping", "chandragiri"],
+    category: "Infrastructure Engineering",
     description:
       "Planning, design coordination, procurement and construction supervision of institutional infrastructure, including facilities for Koshish – National Mental Health Self-Help Organization.",
     significance:
@@ -203,8 +217,7 @@ export const projects = [
       "Identified and mitigated technical, operational and construction risks, including on facilities for Koshish – National Mental Health Self-Help Organization.",
     ],
     methods: ["Project planning and scheduling", "Construction supervision", "Risk management", "Stakeholder coordination"],
-    locations: [{ name: "Kathmandu", lon: 85.324, lat: 27.7172 }],
-    related: ["independent-engineering-drr-consulting"],
+    related: ["independent-engineering-drr-consulting", "solid-waste-management-yachiyo"],
   },
   {
     slug: "independent-engineering-drr-consulting",
@@ -213,11 +226,13 @@ export const projects = [
     shortRole: "Independent Consultant",
     client: "Private and municipal clients",
     partner: "Self-employed",
+    organization: "Independent practice",
     year: "2019–Present",
     period: "Jul 2019 – present",
     status: "Ongoing",
     location: "Kathmandu, Nepal",
-    category: "Disaster Preparedness & Recovery",
+    locationIds: [],
+    category: "Infrastructure Engineering",
     description:
       "Technical consulting for residential, institutional and industrial projects, and technical inputs to municipal Local Disaster and Climate Resilience Plans and Disaster Preparedness and Response Plans.",
     significance:
@@ -230,8 +245,59 @@ export const projects = [
       "Technical inputs to municipal Local Disaster and Climate Resilience Plans (LDCRP) and Disaster Preparedness and Response Plans (DPRP).",
     ],
     methods: ["Risk-informed design", "Nepal Building Code compliance", "Geotechnical risk assessment", "LDCRP / DPRP inputs"],
-    locations: [],
     related: ["institutional-infrastructure-delivery", "river-basin-flood-control-master-plan"],
+  },
+  {
+    slug: "solid-waste-management-yachiyo",
+    title: "Solid Waste Management Project",
+    role: "", // to be confirmed
+    shortRole: "Yachiyo Engineering",
+    client: "Yachiyo Engineering Co., Ltd.",
+    partner: "Yachiyo Engineering Co., Ltd.",
+    organization: "Yachiyo Engineering Co., Ltd.",
+    // developmentPartner: not yet verified — see REDESIGN_PLAN.md §14
+    year: "2023",
+    period: "Before the flood control project (dates to be confirmed)",
+    status: "Completed",
+    location: "Kathmandu, Bhaktapur, Lalitpur and Pokhara",
+    locationIds: ["kathmandu", "bhaktapur", "lalitpur", "pokhara"],
+    category: "Solid Waste Management",
+    description:
+      "Solid waste management assignment with Yachiyo Engineering covering Kathmandu, Bhaktapur, Lalitpur and Pokhara, carried out immediately before joining the JICA-funded flood control project.",
+    significance:
+      "Municipal solid waste management work across Kathmandu, Bhaktapur, Lalitpur and Pokhara with Yachiyo Engineering, immediately before the flood control project.",
+    pendingNote:
+      "The project title, development partner, my role, dates and responsibilities are being verified and will be added. Only the organisation and locations are confirmed.",
+    related: ["river-basin-flood-control-master-plan", "institutional-infrastructure-delivery"],
+  },
+  {
+    slug: "seismic-assessment-undp-field-office-surkhet",
+    title: "Seismic Vulnerability Assessment and Retrofit Design — UNDP Field Office, Surkhet",
+    role: "Civil Engineer",
+    shortRole: "Civil Engineer",
+    client: "UNDP",
+    partner: "MRB and Associates · UNDP",
+    organization: "MRB and Associates",
+    developmentPartner: "UNDP",
+    year: "2017–2019",
+    period: "Within Oct 2017 – Oct 2019 (exact dates to be confirmed)",
+    status: "Completed",
+    location: "Surkhet, Nepal",
+    locationIds: ["surkhet"],
+    category: "Disaster Risk Assessment",
+    description:
+      "Seismic vulnerability assessment and retrofit design for a UNDP field office in Surkhet, carried out with MRB and Associates.",
+    significance:
+      "Seismic vulnerability assessment and retrofit design for a UNDP field office in Surkhet, western Nepal.",
+    problem:
+      "Offices used by development partners in western Nepal need to remain safe and functional in earthquakes; existing buildings must be assessed against current codes and retrofitted where they fall short.",
+    contribution: [
+      "Seismic vulnerability assessment of the UNDP field office building.",
+      "Retrofit design for the building, as part of MRB and Associates' structural engineering work.",
+    ],
+    methods: ["Seismic vulnerability assessment", "Retrofit design", "Structural analysis"],
+    deliverables: ["Seismic vulnerability assessment", "Retrofit design"],
+    related: ["seismic-vulnerability-schools-health-posts", "seismic-vulnerability-public-schools-dakchinkali"],
   },
 ];
 

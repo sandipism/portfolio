@@ -8,6 +8,7 @@ import { education } from "@/data/education";
 import { skillGroups, languages } from "@/data/skills";
 import { expertise } from "@/data/expertise";
 import { publications } from "@/data/publications";
+import { getProject } from "@/data/projects";
 
 export const metadata = {
   title: "About — Civil Engineer, Disaster Risk & Flood Risk Specialist",
@@ -15,6 +16,19 @@ export const metadata = {
     "Sandip Acharya is a Kathmandu-based civil engineer (Nepal Engineering Council Class 'A') with an MSc in Disaster Risk Management, working on flood risk, seismic vulnerability, post-earthquake reconstruction and geospatial analysis since 2017.",
   alternates: { canonical: "/about" },
 };
+
+// Fields of practice evidenced in data/experience.js and data/projects.js.
+const breadth = [
+  "Civil & structural engineering",
+  "Infrastructure development",
+  "Solid waste management",
+  "Post-earthquake reconstruction",
+  "Flood control master planning",
+  "Disaster risk reduction",
+  "Monitoring & evaluation",
+  "GIS & remote sensing",
+  "Technical research",
+];
 
 // Analytical methods evidenced in the experience, project and publication data.
 const methods = [
@@ -35,8 +49,8 @@ export default function AboutPage() {
     <>
       <PageIntro
         label="About"
-        title="From structural design to disaster risk."
-        lead="A civil engineer who started in seismic assessment after the 2015 earthquake, moved into field reconstruction, and now works on flood risk, hydrological modelling and geospatial analysis."
+        title="An engineer across the infrastructure and risk cycle."
+        lead="Civil and structural engineering, infrastructure delivery, solid waste management, post-earthquake reconstruction, flood control planning, disaster risk reduction, evaluation, GIS and research — one practice, built project by project since 2017."
       />
 
       {/* Biography */}
@@ -46,17 +60,18 @@ export default function AboutPage() {
             <h2 id="bio-title" className="sr-only">Biography</h2>
             <div className="space-y-6 text-[1.125rem] leading-[1.75] text-forest-700">
               <p className="text-xl leading-relaxed text-forest-900 sm:text-[1.375rem]">
-                I am a civil engineer based in Kathmandu. My work sits where structural
-                engineering, disaster risk and data meet: understanding how floods and
-                earthquakes affect infrastructure and communities, and turning that evidence
-                into decisions people can act on.
+                I am a civil engineer based in Kathmandu. My work spans the life of
+                infrastructure — designing and building it, keeping it safe from earthquakes
+                and floods, rebuilding after disasters and checking whether programmes
+                delivered — with geospatial analysis and research running through all of it.
               </p>
               <p>
-                I began in 2017 at MRB &amp; Associates, two years after the Gorkha earthquake.
-                Under USAID&rsquo;s Nepal Reconstruction Engineering Services Project I carried
-                out seismic vulnerability assessments and retrofit designs for schools, health
-                posts and a UNDP field office, and took part in the structural peer review of the
-                Dharahara tower reconstruction.
+                I began in 2017 at MRB and Associates, two years after the Gorkha earthquake, in
+                structural analysis and design. I carried out seismic vulnerability assessments
+                and retrofit designs for schools and health posts under USAID&rsquo;s Nepal
+                Reconstruction Engineering Services Project and for a UNDP field office in
+                Surkhet, and took part in the structural peer review of the Dharahara tower
+                reconstruction.
               </p>
               <p>
                 In 2020 I moved from the design office to the field. As a Technical Support and
@@ -64,8 +79,9 @@ export default function AboutPage() {
                 reconstruction programme in Nuwakot, I guided households and builders through earthquake-resistant
                 rebuilding, on-the-job training and the National Reconstruction Authority&rsquo;s
                 grant process. From 2021 to 2023 I managed the delivery of institutional buildings
-                as a project engineer, and since 2019 I have consulted independently on risk-informed
-                design and municipal disaster and climate resilience plans.
+                in Pharping and Chandragiri as a project engineer, and since 2019 I have consulted
+                independently on risk-informed design and municipal disaster and climate resilience
+                plans.
               </p>
               <p>
                 I then completed an MSc in Disaster Risk Management at the Institute of Engineering,
@@ -74,11 +90,12 @@ export default function AboutPage() {
                 geotechnical, social and systemic factors.
               </p>
               <p>
-                Since November 2023 I have worked on flood control and disaster risk reduction with
-                Yachiyo Engineering on a JICA-funded river basin project: hydrological analysis,
-                rainfall-runoff and flood frequency modelling, and flood inundation mapping reviewed
-                with DWRI, NDRRMA and DHM. In 2026 I led an independent evaluation of six
-                donor-funded projects for the Social Welfare Council.
+                At Yachiyo Engineering I worked on a solid waste management project covering
+                Kathmandu, Bhaktapur, Lalitpur and Pokhara, then joined the JICA-funded flood control
+                project based in Biratnagar: hydrological analysis, rainfall-runoff and flood
+                frequency modelling, and flood inundation mapping reviewed with DWRI, NDRRMA and DHM. In 2026 I led an independent evaluation of six
+                donor-funded projects for the Social Welfare Council, with fieldwork in Pokhara and
+                Kawasoti.
               </p>
               <p>
                 Alongside client work I publish independent analysis of Himalayan hazards, including
@@ -120,6 +137,9 @@ export default function AboutPage() {
       {/* Specialisations */}
       <Section tone="alt" labelledBy="spec-title">
         <SectionHeader index="01" label="Specialisations" id="spec-title" title="Four connected areas of practice" />
+        <p className="mt-8 max-w-4xl font-mono text-[0.8125rem] leading-relaxed text-forest-700">
+          {breadth.join("  ·  ")}
+        </p>
         <ul className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {expertise.map((a, i) => (
             <li key={a.id} className="border-t border-forest-900 pt-5">
@@ -139,7 +159,7 @@ export default function AboutPage() {
         </div>
         <ol className="mt-14 border-b border-line">
           {experience.map((r) => (
-            <li key={r.title} id={`role-${r.start}`} className="scroll-mt-28 border-t border-line">
+            <li key={r.title} id={`role-${r.start || r.caseStudy}`} className="scroll-mt-28 border-t border-line">
               <article className="grid gap-5 py-9 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-3">
                   <p className="label text-forest-900">{r.period}</p>
@@ -151,7 +171,7 @@ export default function AboutPage() {
                     {r.employer}
                     {r.project && <span className="font-normal text-forest-700"> · {r.project}</span>}
                   </p>
-                  <ul className="mt-5 max-w-[46rem] space-y-2.5">
+                  <ul className={`max-w-[46rem] space-y-2.5 ${r.bullets.length ? "mt-5" : ""}`}>
                     {r.bullets.map((b) => (
                       <li key={b} className="flex gap-3 leading-relaxed text-forest-700">
                         <span className="mt-[0.75em] h-px w-4 shrink-0 bg-earth-500" aria-hidden="true" />
@@ -159,11 +179,15 @@ export default function AboutPage() {
                       </li>
                     ))}
                   </ul>
-                  {r.caseStudy && (
-                    <p className="mt-5">
-                      <ArrowLink href={`/portfolio/${r.caseStudy}`}>
-                        Case study<span className="sr-only">: {r.title}</span>
-                      </ArrowLink>
+                  {r.pending && <p className="mt-4 text-[0.9375rem] text-forest-500">{r.pending}</p>}
+                  {(r.caseStudies || (r.caseStudy ? [r.caseStudy] : [])).length > 0 && (
+                    <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                      {(r.caseStudies || [r.caseStudy]).map((slug) => (
+                        <ArrowLink key={slug} href={`/portfolio/${slug}`}>
+                          {r.caseStudies?.length > 1 ? getProject(slug)?.title : "Case study"}
+                          {!(r.caseStudies?.length > 1) && <span className="sr-only">: {getProject(slug)?.title}</span>}
+                        </ArrowLink>
+                      ))}
                     </p>
                   )}
                 </div>

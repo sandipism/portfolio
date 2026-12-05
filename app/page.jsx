@@ -53,7 +53,6 @@ export default function HomePage() {
   const [lead, ...restPosts] = posts;
   const selected = [...projects].filter((p) => p.featured).sort((a, b) => a.featured - b.featured).slice(0, 4);
   const terrascope = geolabApps.find((a) => a.slug === "terrascope");
-  const rasuwaMap = geolabApps.find((a) => a.slug === "rasuwa-2026-event-map");
   const msc = education[0];
   const pub = publications[0];
   const leadSize = lead?.coverImage ? imageSize(thumbFor(lead.coverImage)) : null;
@@ -127,10 +126,19 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <Figure
               number="01"
-              caption="Central Nepal, Kathmandu Valley to the Nepal–China border: places where I have worked and researched. Contours every 250 m."
-              source="Terrain Tiles, AWS Open Data (SRTM-derived); river lines from the Rasuwa event map."
+              caption={
+                <>
+                  Terrain of central Nepal, from the Kathmandu Valley to the Nepal–China border, with the
+                  Trishuli and Bhote Koshi rivers. Contours every 250 m.{" "}
+                  <Link href="/portfolio#project-map" className="link">Explore the project map</Link>
+                </>
+              }
+              source="Terrain Tiles, AWS Open Data (SRTM-derived); river lines from the author's Rasuwa event dataset."
             >
-              <HeroContours className="aspect-[1000/1132] w-full border border-line" />
+              <HeroContours
+                className="aspect-[1000/1132] w-full border border-line"
+                places={[{ name: "Kathmandu", note: "Professional base", lon: 85.324, lat: 27.7172, kind: "base" }]}
+              />
             </Figure>
           </div>
         </Container>
@@ -154,7 +162,7 @@ export default function HomePage() {
               {
                 term: "Practice",
                 value: `Engineering practice since ${profile.practiceSince}`,
-                detail: "Structural design → reconstruction → disaster & flood risk",
+                detail: "Structural design, infrastructure, solid waste, reconstruction, flood risk, evaluation",
               },
               {
                 term: "Research",
@@ -178,7 +186,7 @@ export default function HomePage() {
           </dl>
           <p className="border-t border-line py-5 text-sm text-forest-500">
             <span className="label mr-3 text-forest-700">Programme contexts</span>
-            JICA · USAID (NRSEP) · UNOPS · Government of India reconstruction programme · Social Welfare Council of Nepal
+            JICA · UNDP · USAID (NRSEP) · UNOPS · Government of India reconstruction programme · Social Welfare Council of Nepal
           </p>
         </Container>
       </section>
@@ -322,8 +330,8 @@ export default function HomePage() {
               </Figure>
               <div className="mt-8 flex flex-col gap-2 border-t border-forest-700 pt-5 sm:flex-row sm:items-baseline sm:justify-between">
                 <p className="text-[0.9375rem] text-ivory-50/85">
-                  <span className="label mr-3 text-sage-300">Also in GeoLab</span>
-                  {rasuwaMap.name}
+                  <span className="label mr-3 text-sage-300">GeoLab</span>
+                  Independent geospatial tools, with more in development
                 </p>
                 <ArrowLink href="/geolab" dark>
                   Explore GeoLab

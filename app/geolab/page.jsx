@@ -31,7 +31,7 @@ export default function GeoLabPage() {
       />
       <Section>
         <ol className="border-b border-line">
-          {geolabApps.map((app, i) => (
+          {geolabApps.filter((a) => a.public !== false).map((app, i) => (
             <li key={app.slug} id={app.slug} className="scroll-mt-28 border-t border-forest-900">
               <article className="grid gap-10 py-10 lg:grid-cols-12 lg:gap-12 lg:py-14">
                 <div className="lg:col-span-5">

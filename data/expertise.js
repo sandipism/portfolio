@@ -20,7 +20,7 @@ export const expertise = [
     capabilities: ["QGIS / ArcGIS", "Google Earth Engine", "SAR processing (SNAP)", "Python"],
     related: [
       { label: "TerraScope site screening", href: "/terrascope" },
-      { label: "Rasuwa 2026 event map", href: "/event_layout/" },
+      { label: "Interactive project map of Nepal", href: "/portfolio#project-map" },
     ],
   },
   {

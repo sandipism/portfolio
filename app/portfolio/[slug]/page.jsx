@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import HeroContours, { CONTOUR_BOUNDS as B } from "@/components/home/HeroContours";
-import { Container, Section, Label, MetaList, ButtonLink, Figure } from "@/components/ui/primitives";
+import ProjectMap from "@/components/maps/ProjectMap";
+import { Container, Section, Label, MetaList, ButtonLink } from "@/components/ui/primitives";
 import { projects, getProject } from "@/data/projects";
 import { publications } from "@/data/publications";
-import { orderedProjects } from "@/lib/portfolio";
+import { orderedProjects, buildMapData } from "@/lib/portfolio";
+import { locations, PRECISION_NOTE } from "@/data/locations";
 import { siteUrl } from "@/lib/metadata";
 import { profile } from "@/data/profile";
 
@@ -48,7 +49,6 @@ function List({ items }) {
   );
 }
 
-const inBounds = (l) => l.lon >= B.west && l.lon <= B.east && l.lat >= B.south && l.lat <= B.north;
 
 export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
@@ -60,7 +60,8 @@ export default async function CaseStudyPage({ params }) {
   const next = all[(idx + 1) % all.length];
   const related = (p.related || []).map(getProject).filter(Boolean);
   const pub = p.publication ? publications[0] : null;
-  const mapped = (p.locations || []).filter(inBounds);
+  const mapped = (p.locationIds || []).map((id) => locations[id]).filter(Boolean);
+  const mapData = mapped.length ? buildMapData([p.slug]) : null;
 
   const ld = {
     "@context": "https://schema.org",
@@ -97,7 +98,8 @@ export default async function CaseStudyPage({ params }) {
                 { term: "My role", value: p.role },
                 { term: "Period", value: p.period },
                 { term: "Location", value: p.location },
-                { term: "Client / partner", value: p.partner },
+                { term: "Organisation", value: p.organization || p.partner },
+                { term: "Development partner", value: p.developmentPartner },
                 { term: "Programme", value: p.programme },
                 { term: "Status", value: p.status },
               ]}
@@ -151,15 +153,22 @@ export default async function CaseStudyPage({ params }) {
             </p>
           </Block>
         )}
-        {mapped.length > 0 && (
-          <Block label="Location">
-            <Figure caption={`${mapped.map((l) => l.name).join(", ")}${mapped.some((l) => l.approx) ? " (approximate centroid)" : ""} in central Nepal.`} source="Terrain Tiles (SRTM-derived) contours; river lines from the Rasuwa event map.">
-              <HeroContours
-                className="aspect-[4/3] w-full border border-line"
-                places={mapped.map((l) => ({ name: l.name, lon: l.lon, lat: l.lat, kind: "work" }))}
-                title={`Contour map of central Nepal marking ${mapped.map((l) => l.name).join(", ")}.`}
-              />
-            </Figure>
+        {p.pendingNote && (
+          <Block label="Details">
+            <p className="text-[1.0625rem] leading-relaxed text-forest-700">{p.description}</p>
+            <p className="mt-4 border-l-2 border-earth-500 pl-4 text-[0.9375rem] leading-relaxed text-forest-500">{p.pendingNote}</p>
+          </Block>
+        )}
+        {mapData && (
+          <Block label={mapped.length > 1 ? "Locations" : "Location"}>
+            <p className="mb-4 text-[0.9375rem] text-forest-700">
+              {mapped.map((l) => l.name).join(", ")} — {PRECISION_NOTE[mapped[0].precision].toLowerCase()}
+              {mapped.length > 1 ? " and similar" : ""}; not the exact project site.
+            </p>
+            <ProjectMap data={mapData} mode="single" />
+            <p className="mt-3 text-sm">
+              <Link href={`/portfolio?project=${p.slug}#project-map`} className="link">See all projects on the map</Link>
+            </p>
           </Block>
         )}
         {p.confidentialityNote && (

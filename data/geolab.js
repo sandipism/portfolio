@@ -27,12 +27,16 @@ export const geolabApps = [
   },
   {
     slug: "rasuwa-2026-event-map",
+    // Hidden (Dec 2026): the qgis2web export at /event_layout/ does not open
+    // reliably. It will be rebuilt as an independent app and added as a git
+    // submodule (like TerraScope). Files and data are kept in public/event_layout.
+    public: false,
     name: "Rasuwa 2026 Event Map",
     tagline: "Interactive map of the 26 August 2026 Rasuwa–Bhote Koshi–Trishuli flood.",
     description:
       "Reference map for the event reconstruction: collapse source, damming point, river corridor and monitoring stations from the Nepal–China border to Devghat.",
     audience: "Researchers, journalists and practitioners following the Rasuwa event.",
-    status: "live",
+    status: "planned",
     validation: "reference",
     href: "/event_layout/",
     launchHref: "/event_layout/",

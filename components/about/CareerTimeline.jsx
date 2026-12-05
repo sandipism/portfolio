@@ -6,7 +6,9 @@ const toMonths = (ym) => {
   return y * 12 + (m - 1);
 };
 
-export default function CareerTimeline({ items, now = "2026-12" }) {
+export default function CareerTimeline({ items: all, now = "2026-12" }) {
+  const items = all.filter((i) => i.start);
+  const undated = all.filter((i) => !i.start);
   const startYear = Math.min(...items.map((i) => Number(i.start.slice(0, 4))));
   const endYear = Number(now.slice(0, 4)) + 1;
   const min = startYear * 12;
@@ -65,6 +67,16 @@ export default function CareerTimeline({ items, now = "2026-12" }) {
           <span className="flex items-center gap-2"><span className="h-3 w-5 bg-sage-300/70" aria-hidden="true" /> Completed</span>
           <span className="flex items-center gap-2"><span className="h-3 w-5 bg-teal-600/30" aria-hidden="true" /> Ongoing</span>
         </p>
+        {undated.length > 0 && (
+          <p className="mt-3 text-sm text-forest-500">
+            Not yet placed on the timeline (dates being verified):{" "}
+            {undated.map((u, i) => (
+              <a key={u.title} href={`#role-${u.caseStudy || i}`} className="link">
+                {u.title}, {u.employer.replace(/\s*\(.*\)/, "")}
+              </a>
+            ))}
+          </p>
+        )}
       </div>
     </div>
   );

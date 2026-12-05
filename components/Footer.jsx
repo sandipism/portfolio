@@ -4,7 +4,7 @@ import { primaryNav, baseCoordinates } from "@/lib/site";
 
 const explore = [
   { href: "/terrascope", label: "TerraScope" },
-  { href: "/event_layout/", label: "Rasuwa 2026 event map" },
+  { href: "/portfolio#project-map", label: "Project map" },
   { href: "/research", label: "Publications & articles" },
 ];
 

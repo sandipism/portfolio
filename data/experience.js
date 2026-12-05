@@ -7,7 +7,7 @@ export const experience = [
     caseStudy: "river-basin-flood-control-master-plan",
     employer: "Yachiyo Engineering Co., Ltd. (YEC)",
     project: "JICA-funded River Basin Project",
-    location: "Kathmandu, Nepal",
+    location: "Biratnagar, Nepal",
     bullets: [
       "Conduct hydrological analyses, rainfall-runoff modelling and flood frequency analysis, to inform flood risk assessment and control planning for a major river basin, directly supporting hazard mapping and flood risk reduction objectives.",
       "Prepare and quality-review flood inundation maps using hydrodynamic models and GIS tools, translating technical risk data into planning-ready outputs for government and donor stakeholders.",
@@ -18,6 +18,20 @@ export const experience = [
     ],
   },
   {
+    // Owner-provided (Dec 2026): Yachiyo Engineering, immediately before the
+    // flood control project. Title, role, dates, partner and duties pending.
+    title: "Solid Waste Management Project",
+    period: "Dates to be confirmed",
+    start: null,
+    end: null,
+    caseStudy: "solid-waste-management-yachiyo",
+    employer: "Yachiyo Engineering Co., Ltd. (YEC)",
+    project: null,
+    location: "Kathmandu, Bhaktapur, Lalitpur and Pokhara",
+    bullets: [],
+    pending: "Role, dates, development partner and responsibilities are being verified.",
+  },
+  {
     title: "Team Leader – Independent Project Evaluation",
     period: "May 2026 – Jul 2026",
     start: "2026-05",
@@ -25,7 +39,7 @@ export const experience = [
     caseStudy: "independent-evaluation-donor-funded-projects",
     employer: "Social Welfare Council (SWC)",
     project: null,
-    location: "Kathmandu, Nepal",
+    location: "Pokhara and Kawasoti (fieldwork)",
     bullets: [
       "Led evaluation design, field assessments, stakeholder consultations, beneficiary interviews, and project performance reviews across multiple districts.",
       "Assessed project relevance, effectiveness, efficiency, sustainability, participation, and impact through document review, field verification, and evidence-based analysis.",
@@ -40,7 +54,7 @@ export const experience = [
     caseStudy: "institutional-infrastructure-delivery",
     employer: "Lattice Design and Developers",
     project: null,
-    location: "Kathmandu, Nepal",
+    location: "Pharping and Chandragiri, Kathmandu Valley",
     bullets: [
       "Coordinated planning, design, procurement, and construction supervision of institutional infrastructure projects, working directly with architects, engineers, contractors, clients, and local authorities.",
       "Managed project schedules, budgets, and contractor performance to ensure timely, cost-effective, and quality-compliant delivery.",
@@ -83,12 +97,12 @@ export const experience = [
     period: "Oct 2017 – Oct 2019",
     start: "2017-10",
     end: "2019-10",
-    caseStudy: "seismic-vulnerability-schools-health-posts",
-    employer: "MRB & Associates",
+    caseStudies: ["seismic-vulnerability-schools-health-posts", "seismic-assessment-undp-field-office-surkhet"],
+    employer: "MRB and Associates",
     project: null,
     location: "Kathmandu, Nepal",
     bullets: [
-      "Conducted seismic vulnerability assessments and retrofit designs for public institutions including a UNDP field office and multiple schools and health posts under USAID's Nepal Reconstruction Engineering Services Project (NRSEP).",
+      "Conducted seismic vulnerability assessments and retrofit designs for public institutions including a UNDP field office in Surkhet and multiple schools and health posts under USAID's Nepal Reconstruction Engineering Services Project (NRSEP).",
       "Participated in structural peer review of the historic Dharahara tower reconstruction, contributing technical rigor to one of Nepal's most prominent post-earthquake heritage recovery efforts.",
       "Performed structural analysis and design of RC and steel buildings to Nepali and international codes for institutional and high-profile projects including Supreme Court of Nepal, Holiday Inn Kathmandu, and Kalika Tower.",
     ],
