@@ -8,7 +8,7 @@
   `claude/kind-cori-jijui9`). Production branch `main` is untouched.
 - **Production deploy:** GitHub Actions → GitHub Pages on push to `main` only
   (`.github/workflows/deploy.yml`). Nothing is deployed until the owner merges.
-- **Last updated:** 2026-12-04 — Phases 1–2 complete + Phase 2 refinement (§16); awaiting owner review before Phase 3.
+- **Last updated:** 2026-12-04 — Phases 1–3 complete (Phase 2 refinement §16, Phase 3 §17); awaiting owner review before Phase 4.
 
 ---
 
@@ -186,11 +186,12 @@ working until their content is fully consolidated.
 - [x] Rasuwa event map hidden from public pages; files kept for future submodule
 
 ### Phase 3 — Research & Insights
-- [ ] `/research` index: publications vs articles, theme filter
-- [ ] Article template: TOC (long articles), figure captions, references,
+- [x] `/research` index: publications vs articles, theme filter (§17)
+- [x] Article template: TOC (long articles), figure captions, references,
       related articles, reading width 68ch
-- [ ] Publication page: full citation, link, abstract, method, findings
-- [ ] Redirect stubs: `/publications`, `/blog`
+- [x] Publication page: citation (APA + BibTeX), link, summary, method,
+      contribution — abstract/findings not copied (paper unreachable, §17.3)
+- [x] Redirect stubs: `/publications`, `/blog`
 
 ### Phase 4 — GeoLab & TerraScope
 - [ ] Keep the Rasuwa app excluded until its submodule exists (§16.4)
@@ -533,6 +534,47 @@ consulting.
   horizontal overflow at 375 px; no console errors (OSM tiles are blocked by
   this sandbox's proxy only).
 - No Lighthouse re-run (map is lazy-loaded below the fold; re-audit in Phase 5).
+
+## 17. Phase 3 — Research & Insights (2026-12-05)
+
+### 17.1 Changes
+- `/research` (`components/research/ResearchIndex.jsx`): theme filter
+  (aria-pressed chips with counts, live-region summary) over publications and
+  articles; works without JS (all items rendered). Themes are derived from
+  existing tags in `lib/research.js#THEMES` — no new claims.
+- `/research/publications/[slug]`: header, PDF link, summary, method and
+  contribution (from the Dakchinkali case study), keywords, APA + BibTeX with
+  copy buttons, Google Scholar `citation_*` meta tags, ScholarlyArticle JSON-LD.
+  `data/publications.js` gained `slug`, `type`, `caseStudy`.
+- `/blog/[slug]` article template rebuilt in the new design: breadcrumb,
+  "not peer reviewed" note, 68ch measure, sticky TOC for long articles
+  (≥1200 words and ≥4 sections; collapsible on mobile), heading anchors,
+  figures with captions (italic "Figure N:" lines become figcaptions, else the
+  alt text), scrollable tables, external links open in a new tab, styled
+  source lists, topics, author box, related articles by shared tags, Article
+  JSON-LD, canonical URL. Article URLs unchanged.
+- Images: `public/images/blog/large/` (≤1400 px, metadata stripped; only where
+  ≥15% smaller) + existing 800 px thumbs via `srcset` (`lib/images#largeFor`).
+  Largest article images drop from 1.5–1.7 MB to ~260–320 KB.
+- `/blog` and `/publications` are redirect stubs to `/research#…`.
+- Removed unused `components/BlogList.jsx`, `components/PublicationCard.jsx`.
+- Sitemap: publication page added; retired routes removed.
+
+### 17.2 Tests
+- Build (31 pages) and lint pass.
+- Playwright: theme filter counts correct (e.g. Seismic → 1 publication,
+  0 articles with empty-state message); APA copy writes the expected citation;
+  TOC links all resolve (14 / 6 / none for the short Kathmandu article); no
+  duplicate ids; 5 "Figure N" captions on the Misnamed article, no stray
+  caption paragraphs; all article images return 200; `/blog` and
+  `/publications` redirect; no horizontal overflow at 375 px; no console errors.
+
+### 17.3 Not done / needs owner input
+- The paper PDF (conference.ioe.edu.np) is not reachable from this
+  environment, so the publication page does not quote the abstract or numeric
+  findings. Owner can supply the abstract and 2–3 key findings (e.g. criterion
+  weights, ranking) to add.
+- Articles' own content (claims, sources) was not edited.
 
 ## 15. Resuming in a new session
 

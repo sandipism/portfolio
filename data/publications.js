@@ -1,5 +1,11 @@
+// Peer-reviewed / conference publications. Only facts from the published
+// record and the author's own summary — see REDESIGN_PLAN.md §14 before
+// adding abstracts or findings.
 export const publications = [
   {
+    slug: "multi-criteria-seismic-vulnerability-public-schools",
+    type: "Conference paper",
+    caseStudy: "seismic-vulnerability-public-schools-dakchinkali",
     title:
       "Multi-Criteria Assessment of Seismic Vulnerability of Public School Buildings",
     authors: [
@@ -24,3 +30,7 @@ export const publications = [
     ],
   },
 ];
+
+export function getPublication(slug) {
+  return publications.find((p) => p.slug === slug) || null;
+}

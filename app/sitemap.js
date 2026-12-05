@@ -1,5 +1,6 @@
 import { getAllBlogPosts } from "@/lib/blog/posts";
 import { projects } from "@/data/projects";
+import { publications } from "@/data/publications";
 import { siteUrl } from "@/lib/metadata";
 
 export const dynamic = "force-static";
@@ -10,8 +11,6 @@ const staticRoutes = [
   "/portfolio",
   "/research",
   "/geolab",
-  "/publications",
-  "/blog",
   "/terrascope",
   "/contact",
 ];
@@ -24,6 +23,12 @@ export default async function sitemap() {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: route === "" ? 1 : 0.7,
+    })),
+    ...publications.map((p) => ({
+      url: `${siteUrl}/research/publications/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.7,
     })),
     ...projects.map((p) => ({
       url: `${siteUrl}/portfolio/${p.slug}`,
