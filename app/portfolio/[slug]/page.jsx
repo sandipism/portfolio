@@ -6,7 +6,7 @@ import { projects, getProject } from "@/data/projects";
 import { publications } from "@/data/publications";
 import { orderedProjects, buildMapData } from "@/lib/portfolio";
 import { locations, PRECISION_NOTE } from "@/data/locations";
-import { siteUrl } from "@/lib/metadata";
+import { siteUrl, ogImage } from "@/lib/metadata";
 import { profile } from "@/data/profile";
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
     title: `${p.title} — Case Study`,
     description: p.significance,
     alternates: { canonical: `/portfolio/${p.slug}` },
-    openGraph: { title: p.title, description: p.significance, url: `${siteUrl}/portfolio/${p.slug}`, type: "article" },
+    openGraph: { images: [ogImage], title: p.title, description: p.significance, url: `${siteUrl}/portfolio/${p.slug}`, type: "article" },
   };
 }
 

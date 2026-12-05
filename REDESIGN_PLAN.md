@@ -203,15 +203,21 @@ working until their content is fully consolidated.
 - Rasuwa map entry deferred (hidden, §16.4)
 - [ ] TerraScope app UI improvements → **separate repo**, needs owner approval
 
-### Phase 5 — Technical optimisation
-- [ ] Canonical URLs per page; unique titles/descriptions
-- [ ] OG images as PNG (1200×630) per section
-- [ ] JSON-LD: Person, WebSite, Article, ScholarlyArticle, SoftwareApplication
-- [ ] Sitemap updated for new routes; robots
-- [ ] Image optimisation (responsive sizes, WebP), font subsetting
-- [ ] Rasuwa map: replace 2 × 9 MB world GeoJSON with clipped layer (needs approval
-      — changes the map export)
-- [ ] Accessibility audit (axe), contrast, keyboard, reduced motion
+### Phase 5 — Technical optimisation (done 2026-12-05)
+- [x] Canonical URLs per page; unique titles/descriptions (scan: no duplicates
+      or missing values across 28 pages; one h1 per page)
+- [x] OG image as JPEG 1200×630 in the new identity (`public/og-image.jpg`,
+      replaces the SVG that social networks ignore); added to case-study and
+      publication pages and Twitter card
+- [x] JSON-LD: Person (home), Article, ScholarlyArticle, SoftwareApplication
+- [x] Sitemap (20 URLs, all 200) and robots verified
+- [x] Images: responsive sizes/WebP (Phases 2–3), fonts self-hosted Latin subsets
+- [x] axe-core (WCAG 2 A/AA + best practice) on 13 representative pages: 0
+      violations after fixes (focusable scroll regions, unique table labels)
+- [x] No horizontal overflow at 360 px on any sitemap URL; no broken internal
+      links or image sources
+- Deferred: Rasuwa GeoJSON clipping (app hidden); per-section OG images;
+  Lighthouse re-run (not available offline here)
 
 ### Phase 6 — Final QA
 - [ ] Build/lint, link checker, Lighthouse (mobile+desktop), screenshots,

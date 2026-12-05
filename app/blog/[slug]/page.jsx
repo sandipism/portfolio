@@ -69,6 +69,7 @@ function textOf(children) {
 
 function markdownComponents() {
   const slug = createSlugger();
+  let tables = 0;
   const heading = (Tag) =>
     function Heading({ children }) {
       const id = slug(textOf(children));
@@ -82,6 +83,7 @@ function markdownComponents() {
       );
     };
   return {
+    h1: heading("h2"), // the page title is the only h1
     h2: heading("h2"),
     h3: heading("h3"),
     // A paragraph holding only an image becomes a figure; the image title
@@ -104,9 +106,13 @@ function markdownComponents() {
     img({ src, alt }) {
       return <ArticleImage src={src} alt={alt} className="my-6" />;
     },
+    pre({ children }) {
+      return <pre tabIndex={0}>{children}</pre>;
+    },
     table({ children }) {
+      tables += 1;
       return (
-        <div className="table-wrap" role="region" aria-label="Table" tabIndex={0}>
+        <div className="table-wrap" role="region" aria-label={`Table ${tables}`} tabIndex={0}>
           <table>{children}</table>
         </div>
       );

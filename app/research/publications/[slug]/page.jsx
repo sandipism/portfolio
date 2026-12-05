@@ -4,7 +4,7 @@ import { Container, Label, MetaList, ArrowLink } from "@/components/ui/primitive
 import CopyButton from "@/components/research/CopyButton";
 import { publications, getPublication } from "@/data/publications";
 import { getProject } from "@/data/projects";
-import { siteUrl } from "@/lib/metadata";
+import { siteUrl, ogImage } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
     title: p.title,
     description: p.description,
     alternates: { canonical: `/research/publications/${p.slug}` },
-    openGraph: { title: p.title, description: p.description, type: "article", url: `${siteUrl}/research/publications/${p.slug}` },
+    openGraph: { images: [ogImage], title: p.title, description: p.description, type: "article", url: `${siteUrl}/research/publications/${p.slug}` },
     other: {
       citation_title: p.title,
       citation_author: p.authors,
@@ -181,7 +181,7 @@ export default async function PublicationPage({ params }) {
                 <p className="label text-forest-500">BibTeX</p>
                 <CopyButton text={bib} label="Copy BibTeX" />
               </div>
-              <pre className="mt-3 overflow-x-auto border border-line bg-ivory-100 p-4 font-mono text-[0.8125rem] leading-relaxed text-forest-900">{bib}</pre>
+              <pre tabIndex={0} aria-label="BibTeX citation" className="mt-3 overflow-x-auto border border-line bg-ivory-100 p-4 font-mono text-[0.8125rem] leading-relaxed text-forest-900">{bib}</pre>
             </div>
           </section>
 
