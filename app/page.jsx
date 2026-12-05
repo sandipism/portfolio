@@ -295,38 +295,29 @@ export default function HomePage() {
             index="03"
             label="Featured innovation · GeoLab"
             id="terrascope-title"
-            title="TerraScope: understand the land before you commit."
+            title="TerraScope: what is this land suitable for, and why?"
           />
           <div className="mt-12 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="text-lg leading-relaxed text-ivory-50/90">{terrascope.description}</p>
-              <p className="label mt-8 text-sage-300">What it screens</p>
-              <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.9375rem] text-ivory-50/85">
-                {["Terrain & slope", "Drainage position", "Waterways & flood context", "Road access", "Health & schools", "Emergency services", "Recorded hazard events", "Soil context"].map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <span className="text-earth-500" aria-hidden="true">—</span>
-                    {s}
-                  </li>
-                ))}
-              </ul>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink href={terrascope.launchHref} variant="light" external>
                   Launch TerraScope
                 </ButtonLink>
                 <ButtonLink href={terrascope.href} variant="ghostLight">
-                  How it works
+                  About TerraScope
                 </ButtonLink>
               </div>
               <p className="mt-8 border-l-2 border-earth-500 pl-4 text-sm leading-relaxed text-forest-300">
-                Preliminary screening from public data. It does not replace site visits,
-                surveys, geotechnical investigation or professional engineering judgement.
+                Preliminary screening from public data, not engineering certification or
+                regulatory approval.
               </p>
             </div>
             <div className="lg:col-span-7">
               <Figure
                 dark
                 number="02"
-                caption="TerraScope's guided workflow: location and intended use, optional parcel boundary, review, report. Shown in demo mode."
+                caption="TerraScope 2.0: pick a site on satellite imagery and get residential, commercial and agricultural suitability scores with reasons and confidence."
               >
                 <picture>
                   <source media="(max-width: 960px)" srcSet={terrascope.imageSmall} />
