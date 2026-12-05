@@ -15,7 +15,7 @@ export const projects = [
     slug: "river-basin-flood-control-master-plan",
     title: "River Basin Flood Control Masterplan",
     role: "Hydrological Analysis, Flood Inundation Mapping and Flood Risk Assessment",
-    shortRole: "Assistant Project Engineer – Flood Control and DRR",
+    shortRole: "Engineer – Flood Control and DRR",
     client: "YEC / JICA",
     partner: "Yachiyo Engineering Co., Ltd. · JICA-funded",
     organization: "Yachiyo Engineering Co., Ltd.",
@@ -193,7 +193,7 @@ export const projects = [
   },
   {
     slug: "institutional-infrastructure-delivery",
-    title: "Institutional Infrastructure Delivery",
+    title: "Institutional and Residential Building Delivery",
     role: "Project Engineer",
     shortRole: "Project Engineer",
     client: "Lattice Design and Developers",
@@ -206,15 +206,15 @@ export const projects = [
     locationIds: ["pharping", "chandragiri"],
     category: "Infrastructure Engineering",
     description:
-      "Planning, design coordination, procurement and construction supervision of institutional infrastructure, including facilities for Koshish – National Mental Health Self-Help Organization.",
+      "Planning, design coordination, procurement and construction supervision of building projects: a facility for Koshish – National Mental Health Self-Help Organization in Pharping, and residential and other projects in Chandragiri and elsewhere.",
     significance:
-      "Delivery of institutional buildings from design to construction, with technical and construction risks managed alongside a civil-society client serving a vulnerable population.",
+      "Delivery of institutional, residential and other buildings from design to construction, with technical and construction risks managed alongside a civil-society client serving a vulnerable population.",
     problem:
       "Institutional buildings must be delivered safely, on time and within budget, while coordinating architects, engineers, contractors, clients and local authorities — and, for facilities serving vulnerable people, the client organisation itself.",
     contribution: [
       "Coordinated planning, design, procurement and construction supervision with architects, engineers, contractors, clients and local authorities.",
       "Managed schedules, budgets and contractor performance for timely, cost-effective, quality-compliant delivery.",
-      "Identified and mitigated technical, operational and construction risks, including on facilities for Koshish – National Mental Health Self-Help Organization.",
+      "Identified and mitigated technical, operational and construction risks, including on the Koshish – National Mental Health Self-Help Organization facility in Pharping.",
     ],
     methods: ["Project planning and scheduling", "Construction supervision", "Risk management", "Stakeholder coordination"],
     related: ["independent-engineering-drr-consulting", "solid-waste-management-yachiyo"],
@@ -250,24 +250,24 @@ export const projects = [
   {
     slug: "solid-waste-management-yachiyo",
     title: "Solid Waste Management Project",
-    role: "", // to be confirmed
-    shortRole: "Yachiyo Engineering",
+    role: "Engineer", // formal title: Local SWM Expert (owner, Dec 2026)
+    shortRole: "Engineer",
     client: "Yachiyo Engineering Co., Ltd.",
     partner: "Yachiyo Engineering Co., Ltd.",
     organization: "Yachiyo Engineering Co., Ltd.",
     // developmentPartner: not yet verified — see REDESIGN_PLAN.md §14
     year: "2023",
-    period: "Before the flood control project (dates to be confirmed)",
+    period: "From Nov 2023 (end date to be confirmed)",
     status: "Completed",
     location: "Kathmandu, Bhaktapur, Lalitpur and Pokhara",
     locationIds: ["kathmandu", "bhaktapur", "lalitpur", "pokhara"],
     category: "Solid Waste Management",
     description:
-      "Solid waste management assignment with Yachiyo Engineering covering Kathmandu, Bhaktapur, Lalitpur and Pokhara, carried out immediately before joining the JICA-funded flood control project.",
+      "Solid waste management assignment with Yachiyo Engineering covering Kathmandu, Bhaktapur, Lalitpur and Pokhara, my first assignment at Yachiyo (from November 2023), overlapping the JICA-funded flood control project for about three months.",
     significance:
-      "Municipal solid waste management work across Kathmandu, Bhaktapur, Lalitpur and Pokhara with Yachiyo Engineering, immediately before the flood control project.",
+      "Municipal solid waste management work across Kathmandu, Bhaktapur, Lalitpur and Pokhara with Yachiyo Engineering, leading into the flood control project.",
     pendingNote:
-      "The project title, development partner, my role, dates and responsibilities are being verified and will be added. Only the organisation and locations are confirmed.",
+      "The development partner, end date and detailed responsibilities are being confirmed and will be added. The organisation, role, start date and locations are confirmed.",
     related: ["river-basin-flood-control-master-plan", "institutional-infrastructure-delivery"],
   },
   {
@@ -281,6 +281,7 @@ export const projects = [
     developmentPartner: "UNDP",
     year: "2017–2019",
     period: "Within Oct 2017 – Oct 2019 (exact dates to be confirmed)",
+    // Separate MRB and Associates assignment, not part of NRSEP (owner, Dec 2026),
     status: "Completed",
     location: "Surkhet, Nepal",
     locationIds: ["surkhet"],

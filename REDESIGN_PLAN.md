@@ -378,6 +378,14 @@ See the Phase 1 entry below; append one entry per phase.
 ## 14. Content requiring owner verification
 
 **Added in Phase 2 refinement (Dec 2026)**
+*Owner answers (2026-12-05):* SWM role shown as "Engineer" (formal title Local
+SWM Expert); joined YEC Nov 2023 on SWM, overlapping the flood project for about
+three months; flood role shown as "Engineer" (formal title Flood Control
+Masterplan Expert, owner asked to omit); UNDP Surkhet was a separate MRB
+assignment; Lattice: Koshish mental-health facility in Pharping, residential and
+other projects in Chandragiri and elsewhere. Still open: SWM end date, partner and
+duties; flood project start month (timeline still shows YEC from Nov 2023);
+UNDP Surkhet dates; LinkedIn cross-check.
 16. **Solid Waste Management project (YEC)** — need: exact project title, your
     designation, dates, development partner, responsibilities, deliverables.
     Shown publicly as "dates to be confirmed"; no role/duties stated.

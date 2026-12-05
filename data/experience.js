@@ -1,6 +1,6 @@
 export const experience = [
   {
-    title: "Assistant Project Engineer – Flood Control and DRR",
+    title: "Engineer – Flood Control and DRR",
     period: "Nov 2023 – Present",
     start: "2023-11",
     end: null,
@@ -18,10 +18,11 @@ export const experience = [
     ],
   },
   {
-    // Owner-provided (Dec 2026): Yachiyo Engineering, immediately before the
-    // flood control project. Title, role, dates, partner and duties pending.
-    title: "Solid Waste Management Project",
-    period: "Dates to be confirmed",
+    // Owner-provided (Dec 2026): joined YEC Nov 2023 on this project; it
+    // overlapped the flood control project for about three months. End date,
+    // partner and duties pending. (Formal title: Local SWM Expert.)
+    title: "Engineer – Solid Waste Management",
+    period: "From Nov 2023 (about three months alongside the flood control project)",
     start: null,
     end: null,
     caseStudy: "solid-waste-management-yachiyo",
@@ -29,7 +30,7 @@ export const experience = [
     project: null,
     location: "Kathmandu, Bhaktapur, Lalitpur and Pokhara",
     bullets: [],
-    pending: "Role, dates, development partner and responsibilities are being verified.",
+    pending: "End date, development partner and responsibilities are being verified.",
   },
   {
     title: "Team Leader – Independent Project Evaluation",
@@ -56,9 +57,9 @@ export const experience = [
     project: null,
     location: "Pharping and Chandragiri, Kathmandu Valley",
     bullets: [
-      "Coordinated planning, design, procurement, and construction supervision of institutional infrastructure projects, working directly with architects, engineers, contractors, clients, and local authorities.",
+      "Coordinated planning, design, procurement, and construction supervision of institutional, residential and other building projects in Pharping and Chandragiri, working directly with architects, engineers, contractors, clients, and local authorities.",
       "Managed project schedules, budgets, and contractor performance to ensure timely, cost-effective, and quality-compliant delivery.",
-      "Identified and mitigated technical, operational, and construction-related risks in the delivery of safe, resilient infrastructure, including facilities for Koshish – National Mental Health Self-Help Organization, requiring close coordination with a civil-society partner serving a vulnerable population.",
+      "Identified and mitigated technical, operational, and construction-related risks in the delivery of safe, resilient infrastructure, including a facility in Pharping for Koshish – National Mental Health Self-Help Organization, requiring close coordination with a civil-society partner serving a vulnerable population.",
     ],
   },
   {
@@ -102,7 +103,7 @@ export const experience = [
     project: null,
     location: "Kathmandu, Nepal",
     bullets: [
-      "Conducted seismic vulnerability assessments and retrofit designs for public institutions including a UNDP field office in Surkhet and multiple schools and health posts under USAID's Nepal Reconstruction Engineering Services Project (NRSEP).",
+      "Conducted seismic vulnerability assessments and retrofit designs for public institutions including a UNDP field office in Surkhet (a separate assignment) and multiple schools and health posts under USAID's Nepal Reconstruction Engineering Services Project (NRSEP).",
       "Participated in structural peer review of the historic Dharahara tower reconstruction, contributing technical rigor to one of Nepal's most prominent post-earthquake heritage recovery efforts.",
       "Performed structural analysis and design of RC and steel buildings to Nepali and international codes for institutional and high-profile projects including Supreme Court of Nepal, Holiday Inn Kathmandu, and Kalika Tower.",
     ],

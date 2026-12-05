@@ -78,8 +78,9 @@ export default function AboutPage() {
                 Coordination agent with Rolling Plans under UNOPS, on a Government of India-funded
                 reconstruction programme in Nuwakot, I guided households and builders through earthquake-resistant
                 rebuilding, on-the-job training and the National Reconstruction Authority&rsquo;s
-                grant process. From 2021 to 2023 I managed the delivery of institutional buildings
-                in Pharping and Chandragiri as a project engineer, and since 2019 I have consulted
+                grant process. From 2021 to 2023 I managed building delivery as a project engineer:
+                a mental health facility for Koshish in Pharping, and residential and other projects
+                in Chandragiri, and since 2019 I have consulted
                 independently on risk-informed design and municipal disaster and climate resilience
                 plans.
               </p>
@@ -90,9 +91,9 @@ export default function AboutPage() {
                 geotechnical, social and systemic factors.
               </p>
               <p>
-                At Yachiyo Engineering I worked on a solid waste management project covering
-                Kathmandu, Bhaktapur, Lalitpur and Pokhara, then joined the JICA-funded flood control
-                project based in Biratnagar: hydrological analysis, rainfall-runoff and flood
+                I joined Yachiyo Engineering in November 2023 on a solid waste management project
+                covering Kathmandu, Bhaktapur, Lalitpur and Pokhara, and moved onto the JICA-funded
+                flood control project based in Biratnagar, working on both for about three months: hydrological analysis, rainfall-runoff and flood
                 frequency modelling, and flood inundation mapping reviewed with DWRI, NDRRMA and DHM. In 2026 I led an independent evaluation of six
                 donor-funded projects for the Social Welfare Council, with fieldwork in Pokhara and
                 Kawasoti.
