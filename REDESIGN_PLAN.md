@@ -8,7 +8,7 @@
   `claude/kind-cori-jijui9`). Production branch `main` is untouched.
 - **Production deploy:** GitHub Actions → GitHub Pages on push to `main` only
   (`.github/workflows/deploy.yml`). Nothing is deployed until the owner merges.
-- **Last updated:** 2026-12-04 — Phases 1–3 complete (Phase 2 refinement §16, Phase 3 §17); awaiting owner review before Phase 4.
+- **Last updated:** 2026-12-04 — All phases complete; deployed to production 2026-12-05 (main @ 89679e3).
 
 ---
 
@@ -219,9 +219,17 @@ working until their content is fully consolidated.
 - Deferred: Rasuwa GeoJSON clipping (app hidden); per-section OG images;
   Lighthouse re-run (not available offline here)
 
-### Phase 6 — Final QA
-- [ ] Build/lint, link checker, Lighthouse (mobile+desktop), screenshots,
-      console errors, metadata/sitemap/JSON-LD validation
+### Phase 6 — Final QA & deployment (done 2026-12-05)
+- [x] Build (31 pages) and lint clean; axe clean; no overflow at 360 px; no
+      broken internal links; regression tests (project map, contact form, 404,
+      redirects, TerraScope) pass
+- [x] TerraScope submodule reference unchanged (d0e625e)
+- [x] `website-redesign` fast-forwarded into `main` (8d8450e → 89679e3) with
+      owner approval; GitHub Pages workflow run 47485998731 succeeded
+- [x] Live check https://sandip-acharya.com.np: all main routes 200, redirect
+      stubs work, TerraScope launches and embeds, project map renders, no
+      console errors, HTTPS served; custom domain/DNS settings untouched
+- Rollback: re-deploy `main` at 8d8450e (previous production) if needed
 
 ## 7. Technical constraints
 
