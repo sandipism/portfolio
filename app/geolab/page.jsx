@@ -6,7 +6,7 @@ import { geolabApps } from "@/data/geolab";
 export const metadata = {
   title: "GeoLab — Geospatial Tools for Hazard & Site Screening in Nepal",
   description:
-    "GeoLab collects independent geospatial applications: TerraScope for preliminary land screening in Nepal and an interactive map of the 2026 Rasuwa flood.",
+    "GeoLab collects independent geospatial applications built on public data, starting with TerraScope for preliminary land site screening in Nepal.",
   alternates: { canonical: "/geolab" },
 };
 
@@ -53,7 +53,7 @@ export default function GeoLabPage() {
                   <div className="mt-8 flex flex-wrap gap-3">
                     <ButtonLink href={app.launchHref} external>Launch {app.name}</ButtonLink>
                     {app.href !== app.launchHref && (
-                      <ButtonLink href={app.href} variant="secondary">About the tool</ButtonLink>
+                      <ButtonLink href={app.href} variant="secondary">Method, data &amp; limitations</ButtonLink>
                     )}
                   </div>
                 </div>

@@ -194,12 +194,13 @@ working until their content is fully consolidated.
 - [x] Redirect stubs: `/publications`, `/blog`
 
 ### Phase 4 — GeoLab & TerraScope
-- [ ] Keep the Rasuwa app excluded until its submodule exists (§16.4)
-- [ ] `/geolab` registry cards → detail sections (purpose, audience, method,
-      data, limitations, status, version, launch)
-- [ ] TerraScope landing page (what/who/how/parameters/data/resolution/
-      outputs/limitations/interpretation/disclaimer)
-- [ ] Rasuwa map entry; lazy, click-to-load embed
+- [x] Keep the Rasuwa app excluded until its submodule exists (§16.4)
+- [x] `/geolab` registry: launch + "Method, data & limitations" link per app
+- [x] TerraScope landing page `/terrascope` (what/who/how/checks/sources/
+      resolution/outputs/limitations/disclaimer/attribution, version read from
+      the submodule's index.html, SoftwareApplication JSON-LD)
+- [x] Click-to-load embed (`components/geolab/ClickToLoadApp.jsx`) + new-tab launch
+- Rasuwa map entry deferred (hidden, §16.4)
 - [ ] TerraScope app UI improvements → **separate repo**, needs owner approval
 
 ### Phase 5 — Technical optimisation
