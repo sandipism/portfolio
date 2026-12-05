@@ -1,4 +1,9 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+@source "../data";
+@source "../content";
 
 /* ==========================================================================
    Design tokens — see REDESIGN_PLAN.md §3
