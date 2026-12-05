@@ -19,7 +19,7 @@ export const expertise = [
       "GIS, remote sensing and open geodata for hazard mapping, event reconstruction and site screening — built into tools other people can use.",
     capabilities: ["QGIS / ArcGIS", "Google Earth Engine", "SAR processing (SNAP)", "Python"],
     related: [
-      { label: "TerraScope site screening", href: "/terrascope" },
+      { label: "TerraScope land suitability", href: "/terrascope" },
       { label: "Interactive project map of Nepal", href: "/portfolio#project-map" },
     ],
   },
