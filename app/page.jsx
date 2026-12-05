@@ -21,9 +21,9 @@ import { thumbFor, imageSize } from "@/lib/images";
 import { siteUrl } from "@/lib/metadata";
 
 export const metadata = {
-  title: { absolute: "Sandip Acharya | Disaster Risk, Flood Risk & GIS Specialist – Nepal" },
+  title: { absolute: "Sandip Acharya | Civil Engineer & Disaster Risk Specialist" },
   description:
-    "Civil engineer in Kathmandu working on disaster risk reduction, flood risk and hydrological modelling, GIS and remote sensing, and resilient infrastructure. Case studies, research on Himalayan hazards, and the TerraScope site-screening tool.",
+    "Sandip Acharya is a registered civil engineer in Nepal working on disaster risk management, flood risk, GIS and resilient infrastructure. Case studies, research and geospatial tools.",
   alternates: { canonical: "/" },
 };
 
@@ -56,29 +56,59 @@ export default function HomePage() {
   const pub = publications[0];
   const leadSize = lead?.coverImage ? imageSize(thumbFor(lead.coverImage)) : null;
 
-  const personLd = {
+  const personId = `${siteUrl}/#person`;
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    url: siteUrl,
-    jobTitle: "Civil Engineer — Disaster Risk & Flood Risk Specialist",
-    address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
-    sameAs: [profile.linkedin],
-    alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution })),
-    hasCredential: {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "Professional registration",
-      name: `${profile.necRegistration.title}, ${profile.necRegistration.council}`,
-    },
-    knowsAbout: [
-      "Disaster risk reduction",
-      "Flood risk assessment",
-      "Hydrological modelling",
-      "Geographic information systems",
-      "Remote sensing",
-      "Seismic vulnerability assessment",
-      "Post-disaster reconstruction",
-      "Climate resilience",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: profile.name,
+        url: `${siteUrl}/`,
+        image: `${siteUrl}/images/profile/sandip-800.jpg`,
+        jobTitle: "Civil Engineer",
+        description:
+          "Civil engineer in Nepal working on disaster risk management, flood risk, GIS and resilient infrastructure.",
+        address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
+        nationality: { "@type": "Country", name: "Nepal" },
+        sameAs: [profile.linkedin],
+        alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution })),
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "Professional registration",
+          name: `${profile.necRegistration.title}, ${profile.necRegistration.council}`,
+        },
+        knowsAbout: [
+          "Civil engineering",
+          "Disaster risk management",
+          "Flood risk assessment",
+          "Hydrological modelling",
+          "Geographic information systems",
+          "Seismic vulnerability assessment",
+          "Resilient infrastructure",
+          "Post-disaster reconstruction",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: `${siteUrl}/`,
+        name: profile.name,
+        description: "Professional website of Sandip Acharya, civil engineer and disaster risk specialist in Nepal.",
+        inLanguage: "en",
+        publisher: { "@id": personId },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${siteUrl}/#profilepage`,
+        url: `${siteUrl}/`,
+        name: "Sandip Acharya | Civil Engineer & Disaster Risk Specialist",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        mainEntity: { "@id": personId },
+        about: { "@id": personId },
+        primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/images/profile/sandip-800.jpg` },
+        inLanguage: "en",
+      },
     ],
   };
 
@@ -86,7 +116,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       {/* ───────────────────────── HERO ───────────────────────── */}
@@ -98,8 +128,11 @@ export default function HomePage() {
               id="hero-title"
               className="mt-6 max-w-[16ch] text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.025em] text-forest-900 sm:text-[3.25rem] lg:text-[3.75rem]"
             >
-              Engineering resilience in a changing world.
+              Sandip Acharya
             </h1>
+            <p className="mt-4 max-w-[22ch] text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.015em] text-forest-700 sm:text-[2.125rem] lg:text-[2.375rem]">
+              Engineering resilience in a changing world.
+            </p>
             <p className="mt-7 max-w-[38rem] text-lg leading-relaxed text-forest-700 sm:text-xl sm:leading-relaxed">
               I work at the intersection of engineering, disaster risk, hydrology and
               geospatial science to support safer infrastructure, resilient communities
@@ -118,7 +151,7 @@ export default function HomePage() {
               )}
             </div>
             <p className="mt-10 text-[0.9375rem] text-forest-500">
-              {profile.name} · Civil Engineer · {profile.location}
+              {profile.necRegistration.title}, {profile.necRegistration.council} · {profile.location}
             </p>
           </div>
 

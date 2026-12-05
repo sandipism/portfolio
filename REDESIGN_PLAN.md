@@ -591,6 +591,18 @@ consulting.
   weights, ranking) to add.
 - Articles' own content (claims, sources) was not edited.
 
+## 18. Personal-brand SEO (2026-12-05)
+- Audit: homepage indexable (robots index,follow; canonical https://sandip-acharya.com.np),
+  robots.txt allows all but /event_layout/, sitemap lists all 20 indexable pages, content in
+  static HTML, noindex only on redirect stubs and 404, live routes return 200.
+- Homepage: title "Sandip Acharya | Civil Engineer & Disaster Risk Specialist"; H1 is
+  "Sandip Acharya" (tagline kept below as text); description and site defaults name the person.
+- JSON-LD @graph on the homepage: Person (#person, sameAs LinkedIn, image, credential),
+  WebSite (#website, publisher → Person), ProfilePage (mainEntity → Person).
+- Search Console: `verification.google` emitted only when NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+  is set; the deploy workflow reads it from the repository variable GOOGLE_SITE_VERIFICATION.
+  DNS TXT or HTML-file verification need no code.
+
 ## 15. Resuming in a new session
 
 1. `git fetch origin website-redesign && git checkout website-redesign`
