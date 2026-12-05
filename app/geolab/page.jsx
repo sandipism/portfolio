@@ -6,7 +6,7 @@ import { geolabApps } from "@/data/geolab";
 export const metadata = {
   title: "GeoLab — Geospatial Tools for Hazard & Site Screening in Nepal",
   description:
-    "GeoLab collects independent geospatial applications built on public data, starting with TerraScope for preliminary land site screening in Nepal.",
+    "GeoLab collects independent geospatial applications built on public data, starting with TerraScope for land suitability screening in Nepal.",
   alternates: { canonical: "/geolab" },
 };
 
