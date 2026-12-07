@@ -8,7 +8,7 @@ export const geolabApps = [
     name: "TerraScope",
     tagline: "What is this land suitable for, and why? Map-based land suitability for Nepal.",
     description:
-      "Pick a site on satellite imagery and get residential, commercial and agricultural suitability scores with the main reasons, hazard warnings and a confidence level, from public data.",
+      "Pick a site on satellite imagery and get residential, commercial, industrial and agricultural suitability scores with the main reasons, hazard warnings and a confidence level, from public data.",
     audience: "Prospective land buyers, architects, engineers and planners doing early due diligence.",
     status: "beta",
     validation: "experimental",

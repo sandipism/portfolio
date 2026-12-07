@@ -22,7 +22,7 @@ function appVersion() {
 export const metadata = {
   title: "TerraScope — Land Suitability Explorer for Nepal",
   description:
-    "What is this land suitable for, and why? Pick a site on satellite imagery and get residential, commercial and agricultural suitability scores with reasons, hazard warnings and confidence.",
+    "What is this land suitable for, and why? Pick a site on satellite imagery and get residential, commercial, industrial and agricultural suitability scores with reasons, hazard warnings and confidence.",
   alternates: { canonical: "/terrascope" },
 };
 

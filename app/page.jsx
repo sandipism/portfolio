@@ -350,7 +350,7 @@ export default function HomePage() {
               <Figure
                 dark
                 number="02"
-                caption="TerraScope 2.0: pick a site on satellite imagery and get residential, commercial and agricultural suitability scores with reasons and confidence."
+                caption="TerraScope 2.0: pick a site on satellite imagery and get residential, commercial, industrial and agricultural suitability scores with reasons and confidence."
               >
                 <picture>
                   <source media="(max-width: 960px)" srcSet={terrascope.imageSmall} />
