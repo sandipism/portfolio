@@ -1,6 +1,10 @@
 import Link from "next/link";
 import PageIntro from "@/components/layout/PageIntro";
 import CareerTimeline from "@/components/about/CareerTimeline";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, personId } from "@/lib/jsonld";
+import { siteUrl } from "@/lib/metadata";
+import Photo from "@/components/media/Photo";
 import { Section, SectionHeader, Label, MetaList, ButtonLink, ArrowLink } from "@/components/ui/primitives";
 import { profile } from "@/data/profile";
 import { experience } from "@/data/experience";
@@ -47,6 +51,22 @@ export default function AboutPage() {
   const msc = education[0];
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "@id": `${siteUrl}/about#profilepage`,
+            url: `${siteUrl}/about`,
+            name: "About Sandip Acharya, civil engineer and disaster risk specialist",
+            isPartOf: { "@id": `${siteUrl}/#website` },
+            mainEntity: { "@id": personId },
+            about: { "@id": personId },
+            inLanguage: "en",
+          },
+          breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]),
+        ]}
+      />
       <PageIntro
         label="About"
         title="An engineer across the infrastructure and risk cycle."
@@ -104,6 +124,7 @@ export default function AboutPage() {
                 as <Link href="/terrascope" className="link">TerraScope</Link>. The aim throughout is
                 infrastructure that withstands hazards, protects lives and recovers faster.
               </p>
+              <Photo id="building-scaffold" sizes="(min-width: 1024px) 56vw, 100vw" className="!mt-10" />
             </div>
           </div>
 
@@ -180,7 +201,6 @@ export default function AboutPage() {
                       </li>
                     ))}
                   </ul>
-                  {r.pending && <p className="mt-4 text-[0.9375rem] text-forest-500">{r.pending}</p>}
                   {(r.caseStudies || (r.caseStudy ? [r.caseStudy] : [])).length > 0 && (
                     <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                       {(r.caseStudies || [r.caseStudy]).map((slug) => (

@@ -1,7 +1,9 @@
 export const experience = [
   {
     title: "Engineer – Flood Control and DRR",
-    period: "Nov 2023 – Present",
+    // Start shown is the Yachiyo tenure (Nov 2023). The flood project's own
+    // start month is unconfirmed, so the label says so (OWNER_REVIEW.md, A3).
+    period: "Present · at Yachiyo since Nov 2023",
     start: "2023-11",
     end: null,
     caseStudy: "river-basin-flood-control-master-plan",
@@ -20,9 +22,10 @@ export const experience = [
   {
     // Owner-provided (Dec 2026): joined YEC Nov 2023 on this project; it
     // overlapped the flood control project for about three months. End date,
-    // partner and duties pending. (Formal title: Local SWM Expert.)
+    // partner and duties are unconfirmed and therefore not shown publicly
+    // (OWNER_REVIEW.md, A2). Formal title: Local SWM Expert.
     title: "Engineer – Solid Waste Management",
-    period: "From Nov 2023 (about three months alongside the flood control project)",
+    period: "From Nov 2023",
     start: null,
     end: null,
     caseStudy: "solid-waste-management-yachiyo",
@@ -30,7 +33,6 @@ export const experience = [
     project: null,
     location: "Kathmandu, Bhaktapur, Lalitpur and Pokhara",
     bullets: [],
-    pending: "End date, development partner and responsibilities are being verified.",
   },
   {
     title: "Team Leader – Independent Project Evaluation",

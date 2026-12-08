@@ -5,6 +5,10 @@ import { siteUrl } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
+// Last meaningful content change for pages without their own date. Update when
+// page content changes; a build-time `new Date()` would claim everything changed daily.
+const CONTENT_UPDATED = new Date("2026-12-08");
+
 const staticRoutes = [
   "",
   "/about",
@@ -20,19 +24,19 @@ export default async function sitemap() {
   return [
     ...staticRoutes.map((route) => ({
       url: `${siteUrl}${route}`,
-      lastModified: new Date(),
+      lastModified: CONTENT_UPDATED,
       changeFrequency: "monthly",
       priority: route === "" ? 1 : 0.7,
     })),
     ...publications.map((p) => ({
       url: `${siteUrl}/research/publications/${p.slug}`,
-      lastModified: new Date(),
+      lastModified: CONTENT_UPDATED,
       changeFrequency: "yearly",
       priority: 0.7,
     })),
     ...projects.map((p) => ({
       url: `${siteUrl}/portfolio/${p.slug}`,
-      lastModified: new Date(),
+      lastModified: CONTENT_UPDATED,
       changeFrequency: "yearly",
       priority: 0.6,
     })),

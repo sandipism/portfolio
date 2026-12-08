@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import PageIntro from "@/components/layout/PageIntro";
 import HeroContours from "@/components/home/HeroContours";
 import { Section, Label, ButtonLink, MetaList, Figure } from "@/components/ui/primitives";
@@ -24,6 +26,7 @@ const VALIDATION = {
 export default function GeoLabPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "GeoLab", path: "/geolab" }])} />
       <PageIntro
         label="GeoLab"
         title="Open geospatial tools for understanding hazard and land."

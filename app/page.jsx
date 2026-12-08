@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import Photo from "@/components/media/Photo";
 import {
   Container,
   Section,
@@ -246,6 +247,9 @@ export default function HomePage() {
           title="Four areas where engineering meets risk."
           lead="Each area connects field engineering with data and analysis — and with work you can read or use on this site."
         />
+        <div className="mt-12 grid lg:mt-16 lg:grid-cols-12 lg:gap-12">
+          <Photo id="river-bamboo-works" sizes="(min-width: 1024px) 55vw, 100vw" className="lg:col-span-7 lg:col-start-4" />
+        </div>
         <ol className="mt-12 border-b border-line lg:mt-16">
           {expertise.map((area, i) => (
             <li key={area.id} id={area.id} className="border-t border-line">

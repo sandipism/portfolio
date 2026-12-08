@@ -11,7 +11,7 @@ const reactHooksFlat = reactHooks.configs
 
 export default [
   {
-    ignores: [".next/**", "node_modules/**", "out/**", "public/**"],
+    ignores: [".next/**", "node_modules/**", "out/**", "public/**", "archive/**"],
   },
   {
     files: ["**/*.{js,jsx,mjs,ts,tsx}"],

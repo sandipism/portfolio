@@ -21,7 +21,7 @@ export const projects = [
     organization: "Yachiyo Engineering Co., Ltd.",
     developmentPartner: "JICA",
     year: "2023–Present",
-    period: "Nov 2023 – present",
+    period: "Ongoing · at Yachiyo since Nov 2023",
     status: "Ongoing",
     location: "Biratnagar, Nepal",
     locationIds: ["biratnagar"],
@@ -257,8 +257,7 @@ export const projects = [
     organization: "Yachiyo Engineering Co., Ltd.",
     // developmentPartner: not yet verified — see REDESIGN_PLAN.md §14
     year: "2023",
-    period: "From Nov 2023 (end date to be confirmed)",
-    status: "Completed",
+    period: "From Nov 2023",
     location: "Kathmandu, Bhaktapur, Lalitpur and Pokhara",
     locationIds: ["kathmandu", "bhaktapur", "lalitpur", "pokhara"],
     category: "Solid Waste Management",
@@ -266,8 +265,6 @@ export const projects = [
       "Solid waste management assignment with Yachiyo Engineering covering Kathmandu, Bhaktapur, Lalitpur and Pokhara, my first assignment at Yachiyo (from November 2023), overlapping the JICA-funded flood control project for about three months.",
     significance:
       "Municipal solid waste management work across Kathmandu, Bhaktapur, Lalitpur and Pokhara with Yachiyo Engineering, leading into the flood control project.",
-    pendingNote:
-      "The development partner, end date and detailed responsibilities are being confirmed and will be added. The organisation, role, start date and locations are confirmed.",
     related: ["river-basin-flood-control-master-plan", "institutional-infrastructure-delivery"],
   },
   {
@@ -280,7 +277,7 @@ export const projects = [
     organization: "MRB and Associates",
     developmentPartner: "UNDP",
     year: "2017–2019",
-    period: "Within Oct 2017 – Oct 2019 (exact dates to be confirmed)",
+    period: "While at MRB and Associates, 2017–2019",
     // Separate MRB and Associates assignment, not part of NRSEP (owner, Dec 2026),
     status: "Completed",
     location: "Surkhet, Nepal",
