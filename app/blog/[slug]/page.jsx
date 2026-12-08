@@ -6,7 +6,9 @@ import { Container, Label, ArrowLink } from "@/components/ui/primitives";
 import { getBlogPost, getAllBlogPosts } from "@/lib/blog/posts";
 import { thumbFor, largeFor, imageSize } from "@/lib/images";
 import { attachFigureCaptions, createSlugger, extractHeadings, themesFor, wantsToc, THEMES } from "@/lib/research";
-import { siteUrl } from "@/lib/metadata";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
+import { siteUrl, ogImage } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
@@ -160,10 +162,13 @@ export default async function BlogPostPage({ params }) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: { "@type": "Person", name: post.author, url: `${siteUrl}/about` },
-    mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
+    dateModified: post.updated || post.date,
+    inLanguage: "en",
+    author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: post.author, url: `${siteUrl}/about` },
+    publisher: { "@id": `${siteUrl}/#person` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${siteUrl}/blog/${post.slug}` },
     keywords: post.tags.join(", "),
-    ...(post.coverImage ? { image: `${siteUrl}${largeFor(post.coverImage)}` } : {}),
+    image: post.coverImage ? `${siteUrl}${largeFor(post.coverImage)}` : ogImage.url,
   };
 
   const tocNav = (key) => (
@@ -185,7 +190,7 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[jsonLd, breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research & Insights", path: "/research" }, { name: post.title, path: `/blog/${post.slug}` }])]} />
       <header className="border-b border-line">
         <Container className="py-12 sm:py-16">
           <nav aria-label="Breadcrumb" className="label text-forest-500">

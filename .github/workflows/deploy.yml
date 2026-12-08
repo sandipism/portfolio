@@ -37,6 +37,8 @@ jobs:
         env:
           # Optional: Search Console HTML-tag verification code (repository variable)
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          # Contact form delivery endpoint (repository variable), e.g. https://formspree.io/f/<id>
+          NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

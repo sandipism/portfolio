@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import fs from "fs";
 import path from "path";
 import PageIntro from "@/components/layout/PageIntro";
@@ -42,7 +44,7 @@ export default function TerraScopePage() {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[jsonLd, breadcrumbLd([{ name: "Home", path: "/" }, { name: "GeoLab", path: "/geolab" }, { name: "TerraScope", path: "/terrascope" }])]} />
       <PageIntro label="GeoLab · TerraScope" title="What is this land suitable for, and why?" lead={app.description}>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <ButtonLink href={app.launchHref}>Launch TerraScope</ButtonLink>

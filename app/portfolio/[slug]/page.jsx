@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
+import Photo from "@/components/media/Photo";
+import { projectPhotos } from "@/data/photos";
 import ProjectMap from "@/components/maps/ProjectMap";
 import { Container, Section, Label, MetaList, ButtonLink } from "@/components/ui/primitives";
 import { projects, getProject } from "@/data/projects";
@@ -69,14 +73,14 @@ export default async function CaseStudyPage({ params }) {
     name: p.title,
     description: p.significance,
     url: `${siteUrl}/portfolio/${p.slug}`,
-    creator: { "@type": "Person", name: profile.name, url: siteUrl },
+    creator: { "@type": "Person", "@id": `${siteUrl}/#person`, name: profile.name, url: siteUrl },
     about: p.category,
     ...(p.location ? { locationCreated: { "@type": "Place", name: p.location } } : {}),
   };
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd data={[ld, breadcrumbLd([{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }, { name: p.title, path: `/portfolio/${p.slug}` }])]} />
       <header className="border-b border-line">
         <Container className="py-12 sm:py-16">
           <nav aria-label="Breadcrumb">
@@ -109,6 +113,11 @@ export default async function CaseStudyPage({ params }) {
       </header>
 
       <Section className="!pt-4 sm:!pt-6 lg:!pt-8">
+        {projectPhotos[p.slug] && (
+          <Block label="Photograph">
+            <Photo id={projectPhotos[p.slug]} sizes="(min-width: 1024px) 40vw, 100vw" maxWidth="34rem" />
+          </Block>
+        )}
         {p.problem && (
           <Block label="Context & problem">
             <p className="text-[1.0625rem] leading-relaxed text-forest-700">{p.problem}</p>
@@ -153,10 +162,9 @@ export default async function CaseStudyPage({ params }) {
             </p>
           </Block>
         )}
-        {p.pendingNote && (
+        {!p.problem && !p.contribution?.length && p.description && (
           <Block label="Details">
             <p className="text-[1.0625rem] leading-relaxed text-forest-700">{p.description}</p>
-            <p className="mt-4 border-l-2 border-earth-500 pl-4 text-[0.9375rem] leading-relaxed text-forest-500">{p.pendingNote}</p>
           </Block>
         )}
         {mapData && (

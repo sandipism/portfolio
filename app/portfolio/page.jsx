@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import Link from "next/link";
 import PageIntro from "@/components/layout/PageIntro";
 import ProjectMap from "@/components/maps/ProjectMap";
@@ -18,6 +20,7 @@ export default function PortfolioPage() {
   const mapped = new Set(mapData.projects.map((p) => p.slug));
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }])} />
       <PageIntro
         label="Portfolio"
         title="Engineering and risk work across Nepal."

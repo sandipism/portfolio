@@ -1,16 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contactFormConfig } from "@/lib/contactConfig";
 import { enquiryTypes } from "@/data/contact";
 
-// Static hosting: the form validates in the browser, then opens the visitor's
-// mail app with a pre-filled message (mailto). A hidden honeypot field drops
-// naive bot submissions without opening anything.
+// Submission: POST (JSON) to a form-delivery service that emails the owner.
+// Without a configured endpoint the form degrades to a pre-filled mailto link.
+// Spam protection (layered): hidden honeypot field, minimum fill time, input
+// limits, and the delivery service's own spam filtering and rate limiting.
 const initialForm = { name: "", email: "", organisation: "", type: "", subject: "", message: "", website: "" };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MESSAGE = 20;
 const MAX_MESSAGE = 4000;
+const MIN_FILL_MS = 4000;
+const TIMEOUT_MS = 15000;
+const { endpoint, recipient } = contactFormConfig;
 
 function validate(v) {
   const e = {};
@@ -35,7 +39,7 @@ function buildMailtoUrl(v) {
     `Enquiry: ${type}`,
   ].filter((l) => l !== false && l !== "");
   const subject = `[${type}] ${v.subject.trim()}`;
-  return `mailto:${contactFormConfig.recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 const inputCls = (err) =>
@@ -46,23 +50,32 @@ const inputCls = (err) =>
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState(null);
-  const [sentUrl, setSentUrl] = useState("");
+  const [status, setStatus] = useState(null); // { type: "error" | "success", message }
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+  const [mailtoUrl, setMailtoUrl] = useState("");
+  const shownAt = useRef(0);
+  const statusRef = useRef(null);
+
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   const onChange = (e) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
     if (errors[name]) setErrors(({ [name]: _removed, ...rest }) => rest);
-    setStatus(null);
+    if (status?.type === "error") setStatus(null);
   };
 
-  const onSubmit = (e) => {
+  const fail = (message) => {
+    setStatus({ type: "error", message });
+    requestAnimationFrame(() => statusRef.current?.focus());
+  };
+
+  const onSubmit = async (e) => {
     e.preventDefault();
-    if (form.website) {
-      // Honeypot filled: behave as if sent, do nothing.
-      setStatus({ type: "success", message: "Thank you." });
-      return;
-    }
+    if (sending) return;
     const found = validate(form);
     setErrors(found);
     const first = Object.keys(found)[0];
@@ -72,35 +85,119 @@ export default function ContactForm() {
       document.getElementById(`cf-${first}`)?.focus();
       return;
     }
-    const url = buildMailtoUrl(form);
-    setSentUrl(url);
-    setStatus({
-      type: "success",
-      message: "Your email app should now open with the message ready. Press Send there to deliver it.",
-    });
-    window.location.href = url;
+
+    // Bots: a filled honeypot or an instant submit gets a silent "success"
+    // and nothing is sent.
+    if (form.website || Date.now() - shownAt.current < MIN_FILL_MS) {
+      if (!form.website) {
+        fail("That was very quick. Please check your message and send it again.");
+        shownAt.current = Date.now() - MIN_FILL_MS + 1500;
+        return;
+      }
+      setDone(true);
+      return;
+    }
+
+    const type = enquiryTypes.find((t) => t.id === form.type)?.label || form.type;
+
+    if (!endpoint) {
+      const url = buildMailtoUrl(form);
+      setMailtoUrl(url);
+      setStatus({ type: "success", message: "Your email app should now open with the message ready. Press Send there to deliver it." });
+      window.location.href = url;
+      return;
+    }
+
+    setSending(true);
+    setStatus(null);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          organisation: form.organisation.trim(),
+          enquiry_type: type,
+          subject: `[${type}] ${form.subject.trim()}`,
+          message: form.message.trim(),
+          _replyto: form.email.trim(),
+        }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        let detail = "";
+        try { detail = (await res.json())?.errors?.map((x) => x.message).join(" ") || ""; } catch { /* not JSON */ }
+        throw new Error(res.status === 429 ? "rate" : detail || `status ${res.status}`);
+      }
+      setDone(true);
+      setForm(initialForm);
+    } catch (err) {
+      const rate = err.message === "rate";
+      const offline = err.name === "AbortError" || err instanceof TypeError;
+      fail(
+        rate
+          ? "Too many messages were sent in a short time. Please wait a few minutes and try again."
+          : offline
+            ? "The message could not be sent. Check your connection and try again."
+            : "The message could not be delivered. Your text is still in the form, so you can try again."
+      );
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
+    }
   };
+
+  if (done) {
+    return (
+      <div role="status" className="border-t border-forest-900 pt-6">
+        <div className="border-l-2 border-teal-600 bg-sage-100 px-5 py-5 text-forest-900">
+          <p className="font-display text-lg font-semibold">Thank you, your message has been sent.</p>
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-forest-700">
+            If the matter is urgent, you can also email{" "}
+            <a href={`mailto:${recipient}`} className="link font-medium">{recipient}</a> directly.
+          </p>
+          <button type="button" onClick={() => { setDone(false); setStatus(null); shownAt.current = Date.now(); }} className="link mt-4 font-medium">
+            Send another message
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const remaining = MAX_MESSAGE - form.message.length;
 
   return (
     <form onSubmit={onSubmit} noValidate aria-describedby="cf-note" className="border-t border-forest-900 pt-6">
       <p id="cf-note" className="text-[0.9375rem] text-forest-500">
-        All fields are required unless marked optional. Sending opens your own email app — nothing is stored on this site.
+        All fields are required unless marked optional.{" "}
+        {endpoint
+          ? "Your message is emailed to me directly; it is not published or shared."
+          : "Sending opens your own email app with the message ready. Nothing is stored on this site."}
       </p>
 
-      <div aria-live="polite" role="status" className="mt-5">
+      <div aria-live="polite" className="mt-5">
         {status && (
           <div
-            className={`border-l-2 px-4 py-3 text-[0.9375rem] leading-relaxed ${
+            ref={statusRef}
+            tabIndex={-1}
+            role={status.type === "error" ? "alert" : "status"}
+            className={`border-l-2 px-4 py-3 text-[0.9375rem] leading-relaxed focus:outline-none ${
               status.type === "success" ? "border-teal-600 bg-sage-100 text-forest-900" : "border-earth-700 bg-earth-500/10 text-forest-900"
             }`}
           >
             <p>{status.message}</p>
-            {status.type === "success" && sentUrl && (
+            {status.type === "error" && endpoint && (
               <p className="mt-2">
-                Nothing opened? <a href={sentUrl} className="link font-medium">Open the pre-filled email</a>, or write to{" "}
-                <a href={`mailto:${contactFormConfig.recipient}`} className="link font-medium">{contactFormConfig.recipient}</a>.
+                Or email me directly at <a href={`mailto:${recipient}`} className="link font-medium">{recipient}</a>.
+              </p>
+            )}
+            {status.type === "success" && mailtoUrl && (
+              <p className="mt-2">
+                Nothing opened? <a href={mailtoUrl} className="link font-medium">Open the pre-filled email</a>, or write to{" "}
+                <a href={`mailto:${recipient}`} className="link font-medium">{recipient}</a>.
               </p>
             )}
           </div>
@@ -144,8 +241,8 @@ export default function ContactForm() {
         <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} />
       </div>
 
-      <button type="submit" className="group mt-6 inline-flex min-h-11 items-center gap-2 border border-teal-600 bg-teal-600 px-6 py-2.5 font-medium text-ivory-50 transition-colors hover:border-teal-700 hover:bg-teal-700">
-        Compose email <span className="arrow" aria-hidden="true">→</span>
+      <button type="submit" disabled={sending} aria-disabled={sending} className="group mt-6 inline-flex min-h-11 items-center gap-2 border border-teal-600 bg-teal-600 px-6 py-2.5 font-medium text-ivory-50 transition-colors hover:border-teal-700 hover:bg-teal-700 disabled:cursor-wait disabled:opacity-70">
+        {sending ? "Sending…" : endpoint ? "Send message" : "Compose email"} <span className="arrow" aria-hidden="true">→</span>
       </button>
     </form>
   );

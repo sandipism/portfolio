@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import PageIntro from "@/components/layout/PageIntro";
 import ResearchIndex from "@/components/research/ResearchIndex";
 import { publications } from "@/data/publications";
@@ -35,6 +37,7 @@ export default function ResearchPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research & Insights", path: "/research" }])} />
       <PageIntro
         label="Research & Insights"
         title="Evidence for decisions about hazards and infrastructure."

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node scripts/check-site.mjs",
+    "check": "npm run lint && npm run build && npm test"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",

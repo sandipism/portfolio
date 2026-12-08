@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Label, MetaList, ArrowLink } from "@/components/ui/primitives";
@@ -83,7 +85,7 @@ export default async function PublicationPage({ params }) {
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[jsonLd, breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research & Insights", path: "/research" }, { name: p.title, path: `/research/publications/${p.slug}` }])]} />
       <header className="border-b border-line">
         <Container className="py-14 sm:py-20">
           <nav aria-label="Breadcrumb" className="label text-forest-500">

@@ -115,7 +115,9 @@ export function ButtonLink({
       {external && <span className="sr-only"> (opens in a new tab)</span>}
     </>
   );
-  if (external || download) {
+  // Static files outside the Next app (e.g. /terrascope/index.html) must be plain
+  // anchors: <Link> would prefetch a non-existent RSC payload and log a 404.
+  if (external || download || /\.html$/.test(href)) {
     return (
       <a
         href={href}

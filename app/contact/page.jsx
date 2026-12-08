@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
 import PageIntro from "@/components/layout/PageIntro";
 import ContactForm from "@/components/ContactForm";
 import { Section, Label } from "@/components/ui/primitives";
@@ -14,10 +16,11 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <PageIntro
         label="Contact"
         title="Let’s talk about risk, resilience and evidence."
-        lead="Tell me about the problem, the place and the decision it needs to support. I read every message."
+        lead="Tell me about the problem, the place and the decision it needs to support."
       />
       <Section>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
