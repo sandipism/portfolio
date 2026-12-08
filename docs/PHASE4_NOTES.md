@@ -73,7 +73,7 @@ Post-deployment numbers must be re-measured on the live site.
 
 ## 5. SEO
 Per-page unique title/description/canonical/OG (enforced by `npm test`);
-`sitemap.xml` (21 URLs; lastmod is a fixed content date instead of build time),
+`sitemap.xml` (20 URLs; lastmod is a fixed content date instead of build time),
 `robots.txt` (allow all, sitemap line; stale `/event_layout/` rule removed with the
 route); redirect stubs for retired routes are `noindex` with canonical to the target.
 Structured data: Person + WebSite + ProfilePage (home), ProfilePage (about),
