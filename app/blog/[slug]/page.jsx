@@ -7,7 +7,9 @@ import { getBlogPost, getAllBlogPosts } from "@/lib/blog/posts";
 import { thumbFor, largeFor, imageSize } from "@/lib/images";
 import { attachFigureCaptions, createSlugger, extractHeadings, themesFor, wantsToc, THEMES } from "@/lib/research";
 import FloodStory from "@/components/play/FloodStory";
+import ValleyStory from "@/components/play/ValleyStory";
 import { rasuwaStory } from "@/data/rasuwaStory";
+import { kathmanduStory } from "@/data/kathmanduStory";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { siteUrl, ogImage } from "@/lib/metadata";
@@ -232,6 +234,7 @@ export default async function BlogPostPage({ params }) {
       </header>
 
       {hasStory && <FloodStory steps={rasuwaStory.steps} afterId="article-text" />}
+      {post.slug === kathmanduStory.slug && <ValleyStory steps={kathmanduStory.steps} afterId="article-text" />}
 
       <div id="article-text" className="scroll-mt-16" />
       <Container className="py-12 sm:py-16">

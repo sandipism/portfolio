@@ -3,22 +3,35 @@
 // 8,800 m (exaggerated).
 export const HIMALAYA = { nx: 240, ny: 140, west: 80, east: 88.4, south: 26.2, north: 30.6, depth: 0.593, rise: 0.22 };
 export const TRISHULI = { nx: 296, ny: 216, west: 84.3, east: 85.77, south: 27.62, north: 28.56, depth: 0.725, rise: 0.225 };
+// Kathmandu Valley. Heights run from 600 to 2,900 m instead of 0 to 8,800 m.
+export const VALLEY = {
+  nx: 240, ny: 222, west: 85.14, east: 85.58, south: 27.5, north: 27.86, depth: 0.924, rise: 0.3, contours: 23,
+  ramp: `vec3 k = mix(vec3(.12,.30,.28), vec3(.33,.53,.42), smoothstep(.12, .29, e)); k = mix(k, vec3(.20,.40,.31), smoothstep(.30, .42, e));
+    k = mix(k, vec3(.50,.62,.43), smoothstep(.45, .75, e)); return mix(k, vec3(.90,.88,.76), smoothstep(.8, 1., e));`,
+};
+const HIGH_RAMP = `
+  vec3 a = vec3(.110,.271,.267), b = vec3(.180,.459,.412), c = vec3(.569,.678,.490), d = vec3(.760,.560,.330), s = vec3(.961,.953,.929);
+  vec3 k = mix(a, b, smoothstep(.0, .12, e)); k = mix(k, c, smoothstep(.12, .32, e));
+  k = mix(k, d, smoothstep(.32, .52, e)); return mix(k, s, smoothstep(.54, .68, e));`;
 const BASE = -0.045;
 
 const vert = (rise) => `#version 300 es
-in vec3 p; in vec3 n; uniform mat4 m; out float h; out vec3 nn; out float side;
-void main(){ gl_Position = m * vec4(p, 1.); h = p.y / ${rise}; nn = n; side = n.y < -.5 ? 1. : 0.; }`;
-const FRAG = `#version 300 es
-precision highp float; in float h; in vec3 nn; in float side; out vec4 o;
-vec3 ramp(float e){
-  vec3 a = vec3(.110,.271,.267), b = vec3(.180,.459,.412), c = vec3(.569,.678,.490), d = vec3(.760,.560,.330), s = vec3(.961,.953,.929);
-  vec3 k = mix(a, b, smoothstep(.0, .12, e)); k = mix(k, c, smoothstep(.12, .32, e));
-  k = mix(k, d, smoothstep(.32, .52, e)); return mix(k, s, smoothstep(.54, .68, e)); }
+in vec3 p; in vec3 n; in vec2 k; uniform mat4 m; out float h; out vec3 nn; out float side; out vec2 kk;
+void main(){ gl_Position = m * vec4(p, 1.); h = p.y / ${rise}; nn = n; side = n.y < -.5 ? 1. : 0.; kk = k; }`;
+// kk: built-up share and whether water drains through the valley.
+// focus: how strongly to show the city, the catchment and green land.
+const frag = ({ ramp = HIGH_RAMP, contours = 17.6 }) => `#version 300 es
+precision highp float; in float h; in vec3 nn; in float side; in vec2 kk; uniform vec3 focus; out vec4 o;
+vec3 ramp(float e){ ${ramp} }
 void main(){
   if (side > .5) { o = vec4(.085,.200,.222,1.); return; }
   float l = .42 + .75 * max(dot(normalize(nn), normalize(vec3(-.55,.62,-.45))), 0.);
-  vec3 col = ramp(h) * l;
-  float q = h * 8.8 * 2.; // a contour every 500 m
+  vec3 land = ramp(h);
+  land = mix(land, vec3(.80,.50,.36), kk.x * (.22 + .73 * focus.x));
+  land = mix(land, vec3(.36,.66,.36), focus.z * kk.y * (1. - kk.x) * .7);
+  land = mix(land, mix(vec3(.10,.19,.21), mix(land, vec3(.66,.78,.52), .5), kk.y), focus.y);
+  vec3 col = land * l;
+  float q = h * ${contours.toFixed(1)};
   float w = fwidth(q); float line = 1. - smoothstep(0., 1.3, abs(fract(q - .5) - .5) / max(w, 1e-4));
   col = mix(col, vec3(.063,.165,.188), line * .4 * (1. - smoothstep(.12, .38, w)));
   o = vec4(col, 1.); }`;
@@ -33,19 +46,23 @@ const mul = (a, b) => {
 // and s from bank to bank. Up to `upto` it is the muddy flood, widest and most
 // broken near the front; beyond that it is the calm river.
 const WATER_VERT = `#version 300 es
-in vec3 a; in vec3 b; in vec2 st; uniform mat4 m; uniform vec2 px; uniform float w; uniform float upto; out float t; out float s;
+in vec3 a; in vec3 b; in vec2 st; uniform mat4 m; uniform vec2 px; uniform float w; uniform float upto; uniform float room; out float t; out float s;
 void main(){ vec4 c = m * vec4(a, 1.), d = m * vec4(b, 1.);
   vec2 v = (d.xy / d.w - c.xy / c.w) / px; v = v / max(length(v), 1e-5);
   float behind = upto - st.y;
-  float wide = behind < 0. ? .3 : .78 + .5 * exp(-behind * 26.);
+  float wide = room > 0. ? 1. : behind < 0. ? .3 : .78 + .5 * exp(-behind * 26.);
   c.xy += vec2(-v.y, v.x) * st.x * w * wide * px * c.w; t = st.y; s = st.x; gl_Position = c; }`;
 const WATER_FRAG = `#version 300 es
-precision highp float; in float t; in float s; uniform float upto; uniform float time; uniform float len; out vec4 o;
+precision highp float; in float t; in float s; uniform float upto; uniform float time; uniform float len; uniform float room; uniform float clear; out vec4 o;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
 void main(){
   float e = abs(s), x = t * len;
+  if (room > 0.) {
+    float al = room * .42;
+    o = vec4(vec3(.80, .90, .62) * al, al); return;
+  }
   float head = upto - .004 * s * s;
   if (t > head) {
     float glint = noise(vec2(x * 1.4 - time * 1.6, s * 1.5));
@@ -64,9 +81,18 @@ void main(){
   float foam = smoothstep(.62 - near * .3, .8 - near * .22, n + .1 * e);
   vec3 c = mix(mud, vec3(.98, .94, .86), foam * (.75 + .25 * near));
   float ragged = .84 + .16 * noise(vec2(x * 1.8 - run, s > 0. ? 9. : 21.));
+  c = mix(c, mix(vec3(.30, .60, .66), vec3(.86, .95, .94), foam), clear);
   c = mix(c, vec3(.10, .12, .11), smoothstep(ragged - .2, ragged, e) * .75);
   float al = 1. - smoothstep(ragged - .04, ragged + .04, e);
   o = vec4(c * al, al); }`;
+
+const RAIN_VERT = `#version 300 es
+in vec4 a; uniform mat4 m; uniform float time; uniform float deep; out float v;
+void main(){ float y = fract(a.z - time * (.75 + .3 * a.z)); v = smoothstep(0., .12, y) * smoothstep(1., .8, y);
+  gl_Position = m * vec4(a.x * .96, .12 + y * .75 + a.w * .035, a.y * deep * .96, 1.); }`;
+const RAIN_FRAG = `#version 300 es
+precision highp float; in float v; uniform float rain; out vec4 o;
+void main(){ float al = v * rain * .55; o = vec4(vec3(.80, .92, .96) * al, al); }`;
 
 /** Rounds the corners of a [lon, lat] path (Catmull-Rom). */
 const smooth = (path, n = 4) => {
@@ -92,9 +118,13 @@ export function locate(h, lon, lat, area = HIMALAYA) {
   return [u * 2 - 1, h[j * nx + i] * rise, (v * 2 - 1) * depth];
 }
 
-/** path: optional list of [lon, lat] drawn as a line on the surface. */
-export function createTerrain(canvas, h, area = HIMALAYA, path = null) {
-  const gl = canvas.getContext("webgl2", { antialias: true, alpha: true });
+/**
+ * rivers: optional list of {path, weight}. A path is a list of [lon, lat] or
+ * [lon, lat, t], with t from 0 upstream to 1 at the outlet.
+ * cover: optional {built, inside} arrays, one value per grid cell.
+ */
+export function createTerrain(canvas, h, area = HIMALAYA, { rivers = [], cover = null, rain = false } = {}) {
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, stencil: true });
   if (!gl) return null;
   const { nx, ny, depth, rise } = area;
   const P = [], I = [];
@@ -102,14 +132,14 @@ export function createTerrain(canvas, h, area = HIMALAYA, path = null) {
   const X = (i) => (i / (nx - 1)) * 2 - 1, Zc = (j) => ((j / (ny - 1)) * 2 - 1) * depth;
   const sx = 4 / (nx - 1), sz = (4 * depth) / (ny - 1);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
-    P.push(X(i), at(i, j), Zc(j), -(at(i + 1, j) - at(i - 1, j)) / sx, 0.55, -(at(i, j + 1) - at(i, j - 1)) / sz);
+    P.push(X(i), at(i, j), Zc(j), -(at(i + 1, j) - at(i - 1, j)) / sx, 0.55, -(at(i, j + 1) - at(i, j - 1)) / sz, cover ? cover.built[j * nx + i] : 0, cover ? cover.inside[j * nx + i] : 0);
   for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
     const a = j * nx + i;
     I.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1);
   }
   const wall = (cells) => {
-    const s = P.length / 6;
-    cells.forEach(([i, j]) => P.push(X(i), at(i, j), Zc(j), 0, -1, 0, X(i), BASE, Zc(j), 0, -1, 0));
+    const s = P.length / 8;
+    cells.forEach(([i, j]) => P.push(X(i), at(i, j), Zc(j), 0, -1, 0, 0, 0, X(i), BASE, Zc(j), 0, -1, 0, 0, 0));
     for (let k = 0; k < cells.length - 1; k++) { const a = s + k * 2; I.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
   };
   const row = (j) => Array.from({ length: nx }, (_, i) => [i, j]);
@@ -129,7 +159,7 @@ export function createTerrain(canvas, h, area = HIMALAYA, path = null) {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, off);
   });
-  const prog = link(vert(rise), FRAG);
+  const prog = link(vert(rise), frag(area));
   if (!prog) return null;
   const land = gl.createVertexArray();
   gl.bindVertexArray(land);
@@ -137,35 +167,62 @@ export function createTerrain(canvas, h, area = HIMALAYA, path = null) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(P), gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(I), gl.STATIC_DRAW);
-  attribs(prog, [["p", 3, 0], ["n", 3, 12]], 24);
+  attribs(prog, [["p", 3, 0], ["n", 3, 12], ["k", 2, 24]], 32);
 
-  let line = null;
-  if (path) {
-    const raw = smooth(path).map(([lon, lat]) => locate(h, lon, lat, area));
-    // Average the heights so the water runs smoothly over the grid cells.
-    const at3 = raw.map(([x, , z], k) => {
-      const w = raw.slice(Math.max(0, k - 6), k + 7);
-      return [x, w.reduce((sum, p) => sum + p[1], 0) / w.length + 0.004, z];
-    });
-    const run = [0];
-    for (let k = 1; k < at3.length; k++) run.push(run[k - 1] + Math.hypot(at3[k][0] - at3[k - 1][0], at3[k][2] - at3[k - 1][2]));
-    const V = [], end = at3.length - 1;
-    at3.forEach((p, k) => {
-      // Direction from the previous to the next point, applied at this one.
-      const u = at3[Math.max(0, k - 1)], n = at3[Math.min(end, k + 1)];
-      const q = p.map((c, i) => c + (n[i] - u[i]) * 0.5), t = run[k] / run[end];
-      V.push(...p, ...q, -1, t, ...p, ...q, 1, t);
-    });
-    const lp = link(WATER_VERT, WATER_FRAG);
-    if (lp) {
-      const vao = gl.createVertexArray();
-      gl.bindVertexArray(vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
-      attribs(lp, [["a", 3, 0], ["b", 3, 12], ["st", 2, 24]], 32);
-      const u = Object.fromEntries(["m", "px", "w", "upto", "time", "len"].map((n) => [n, gl.getUniformLocation(lp, n)]));
-      line = { lp, vao, u, n: V.length / 8, at3, run: run.map((r) => r / run[end]), len: run[end] * 60 };
+  const uFocus = gl.getUniformLocation(prog, "focus");
+  const places = (p, names) => Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(p, n)]));
+
+  let water = null;
+  const lp = rivers.length ? link(WATER_VERT, WATER_FRAG) : null;
+  if (lp) {
+    const V = [], strips = [];
+    let main = null;
+    for (const { path, weight = 1 } of rivers) {
+      const raw = smooth(path).map(([lon, lat]) => locate(h, lon, lat, area));
+      // Average the heights so the water runs smoothly over the grid cells.
+      const at3 = raw.map(([x, , z], k) => {
+        const w = raw.slice(Math.max(0, k - 6), k + 7);
+        return [x, w.reduce((sum, p) => sum + p[1], 0) / w.length + 0.004, z];
+      });
+      const run = [0];
+      for (let k = 1; k < at3.length; k++) run.push(run[k - 1] + Math.hypot(at3[k][0] - at3[k - 1][0], at3[k][2] - at3[k - 1][2]));
+      const end = at3.length - 1, long = run[end];
+      const ts = run.map((d, k) => {
+        if (path[0].length < 3) return d / long;
+        const q = Math.min(k / 4, path.length - 1), i = Math.floor(q), n = path[Math.min(i + 1, path.length - 1)];
+        return path[i][2] + (n[2] - path[i][2]) * (q - i);
+      });
+      strips.push({ from: V.length / 8, n: at3.length * 2, weight });
+      at3.forEach((p, k) => {
+        // Direction from the previous to the next point, applied at this one.
+        const u = at3[Math.max(0, k - 1)], n = at3[Math.min(end, k + 1)];
+        const q = p.map((c, i) => c + (n[i] - u[i]) * 0.5);
+        V.push(...p, ...q, -1, ts[k], ...p, ...q, 1, ts[k]);
+      });
+      main ??= { at3, run: ts, len: (long / (ts[end] - ts[0])) * 60 };
     }
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+    attribs(lp, [["a", 3, 0], ["b", 3, 12], ["st", 2, 24]], 32);
+    water = { vao, strips, u: places(lp, ["m", "px", "w", "upto", "time", "len", "room", "clear"]), ...main };
+  }
+
+  let drops = null;
+  const rp = rain ? link(RAIN_VERT, RAIN_FRAG) : null;
+  if (rp) {
+    const V = [];
+    for (let k = 0; k < 900; k++) {
+      const x = Math.random() * 2 - 1, z = Math.random() * 2 - 1, y = Math.random();
+      V.push(x, z, y, 0, x, z, y, 1);
+    }
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+    attribs(rp, [["a", 4, 0]], 16);
+    drops = { vao, u: places(rp, ["m", "time", "deep", "rain"]) };
   }
   gl.enable(gl.DEPTH_TEST);
   const um = gl.getUniformLocation(prog, "m");
@@ -179,8 +236,8 @@ export function createTerrain(canvas, h, area = HIMALAYA, path = null) {
       if (canvas.width !== w || canvas.height !== t) { canvas.width = w; canvas.height = t; }
       gl.viewport(0, 0, w, t);
     },
-    /** view: {yaw, pitch, dist, cx, cz, ox, oy}; ox/oy shift the picture in clip space. upto: how far the flood has run, 0 to 1. time: seconds, moves the water. */
-    draw({ yaw, pitch, dist, cx, cz, ox, oy }, upto = 0, time = 0) {
+    /** view: {yaw, pitch, dist, cx, cz, ox, oy}; ox/oy shift the picture in clip space. upto: how far the flood has run, 0 to 1. time: seconds, moves the water. fx: 0 to 1 each. */
+    draw({ yaw, pitch, dist, cx, cz, ox, oy }, upto = 0, time = 0, fx = {}) {
       const f = 2.6, near = 0.1, far = 12, asp = W / H;
       const proj = new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, -ox, -oy, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
       const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch);
@@ -191,29 +248,55 @@ export function createTerrain(canvas, h, area = HIMALAYA, path = null) {
       gl.useProgram(prog);
       gl.bindVertexArray(land);
       gl.uniformMatrix4fv(um, false, M);
+      gl.uniform3f(uFocus, fx.city || 0, fx.basin || 0, fx.green || 0);
       gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_INT, 0);
-      if (!line) return;
-      const { lp, vao, u, n, len } = line;
-      gl.useProgram(lp);
-      gl.bindVertexArray(vao);
+      if (!water) return;
+      const { u, strips, vao, len } = water;
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(lp);
+      gl.bindVertexArray(vao);
       gl.uniformMatrix4fv(u.m, false, M);
       gl.uniform2f(u.px, 2 / W, 2 / H);
       gl.uniform1f(u.upto, upto);
       gl.uniform1f(u.time, time);
       gl.uniform1f(u.len, len);
-      gl.uniform1f(u.w, Math.min(11, Math.max(6, (W < 700 ? 13 : 19) / dist)));
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, n);
+      gl.uniform1f(u.clear, fx.clear || 0);
+      const wide = Math.min(11, Math.max(6, (W < 700 ? 13 : 19) / dist));
+      const pass = (room, k) => {
+        gl.uniform1f(u.room, room);
+        for (const q of strips) {
+          gl.uniform1f(u.w, wide * q.weight * k);
+          gl.drawArrays(gl.TRIANGLE_STRIP, q.from, q.n);
+        }
+      };
+      if (fx.room > 0.01) {
+        // Paint each pixel once, so bends and junctions do not add up.
+        gl.enable(gl.STENCIL_TEST);
+        gl.stencilFunc(gl.EQUAL, 0, 255);
+        gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
+        pass(fx.room, 2.4);
+        gl.disable(gl.STENCIL_TEST);
+      }
+      pass(0, 1);
+      if (drops && fx.rain > 0.01) {
+        gl.useProgram(rp);
+        gl.bindVertexArray(drops.vao);
+        gl.uniformMatrix4fv(drops.u.m, false, M);
+        gl.uniform1f(drops.u.time, time);
+        gl.uniform1f(drops.u.deep, depth);
+        gl.uniform1f(drops.u.rain, fx.rain);
+        gl.drawArrays(gl.LINES, 0, 1800);
+      }
       gl.disable(gl.BLEND);
       gl.enable(gl.DEPTH_TEST);
     },
     /** Point at fraction t of the path. */
     along(t) {
-      const { run, at3 } = line;
+      const { run, at3 } = water;
       let k = run.findIndex((r) => r >= t);
       if (k < 1) k = k === 0 ? 1 : run.length - 1;
       const f = Math.min(1, Math.max(0, (t - run[k - 1]) / (run[k] - run[k - 1] || 1)));
@@ -223,8 +306,8 @@ export function createTerrain(canvas, h, area = HIMALAYA, path = null) {
     fraction(lon, lat) {
       const p = locate(h, lon, lat, area);
       let best = 0, d = Infinity;
-      line.at3.forEach((q, k) => { const e = Math.hypot(q[0] - p[0], q[2] - p[2]); if (e < d) { d = e; best = k; } });
-      return line.run[best];
+      water.at3.forEach((q, k) => { const e = Math.hypot(q[0] - p[0], q[2] - p[2]); if (e < d) { d = e; best = k; } });
+      return water.run[best];
     },
     project([x, y, z]) {
       const w = M[3] * x + M[7] * y + M[11] * z + M[15];

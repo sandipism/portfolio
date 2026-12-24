@@ -594,6 +594,9 @@ p {
   background: var(--color-forest-900);
   border: 2px solid var(--color-ivory-50);
 }
+.story-tag.is-hidden {
+  visibility: hidden;
+}
 .story-tag > span {
   position: absolute;
   left: 12px;
