@@ -78,6 +78,18 @@ export default function GeoLabPage() {
             </li>
           ))}
         </ol>
+        <aside aria-labelledby="private-planner" className="mt-10 flex flex-col gap-6 border-l-2 border-teal-600 bg-ivory-100 px-6 py-7 md:flex-row md:items-center md:justify-between md:px-8">
+          <div>
+            <Label className="text-teal-600">Private workspace</Label>
+            <h2 id="private-planner" className="mt-2 text-2xl font-semibold text-forest-900">Build Up Nepal</h2>
+            <p className="mt-2 max-w-xl leading-relaxed text-forest-700">
+              Turn a plot boundary into a preliminary floor plan and explore the house in 3D. Owner sign-in required.
+            </p>
+          </div>
+          <ButtonLink href="https://sandipism-geolab-planner.onrender.com/" external className="shrink-0 self-start md:self-center">
+            Sign in to planner
+          </ButtonLink>
+        </aside>
       </Section>
     </>
   );
