@@ -1,4 +1,7 @@
 import Link from "next/link";
+import HimalayaHero from "@/components/play/HimalayaHero";
+import QuakeTest from "@/components/play/QuakeTest";
+import FloodTest from "@/components/play/FloodTest";
 import Reveal from "@/components/Reveal";
 import Photo from "@/components/media/Photo";
 import {
@@ -20,6 +23,7 @@ import { education } from "@/data/education";
 import { geolabApps } from "@/data/geolab";
 import { getAllBlogPosts } from "@/lib/blog/posts";
 import { thumbFor, imageSize } from "@/lib/images";
+import { heroPlaces } from "@/lib/portfolio";
 import { siteUrl } from "@/lib/metadata";
 
 export const metadata = {
@@ -122,43 +126,27 @@ export default function HomePage() {
       />
 
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <section aria-labelledby="hero-title" className="border-b border-line">
-        <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
-          <div className="flex flex-col justify-center lg:col-span-7">
-            <Label className="text-teal-600">{profile.positioning}</Label>
-            <h1
-              id="hero-title"
-              className="mt-6 max-w-[16ch] text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.025em] text-forest-900 sm:text-[3.25rem] lg:text-[3.75rem]"
-            >
-              Sandip Acharya
-            </h1>
-            <p className="mt-4 max-w-[22ch] text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.015em] text-forest-700 sm:text-[2.125rem] lg:text-[2.375rem]">
-              Engineering resilience in a changing world.
-            </p>
-            <p className="mt-7 max-w-[38rem] text-lg leading-relaxed text-forest-700 sm:text-xl sm:leading-relaxed">
-              I work at the intersection of engineering, disaster risk, hydrology and
-              geospatial science to support safer infrastructure, resilient communities
-              and evidence-based decision-making.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/portfolio">Explore my work</ButtonLink>
-              {profile.cvUrl ? (
-                <ButtonLink href={profile.cvUrl} variant="secondary" download>
-                  Download CV
-                </ButtonLink>
-              ) : (
-                <ButtonLink href="/about" variant="secondary">
-                  Professional profile
-                </ButtonLink>
-              )}
-            </div>
-            <p className="mt-10 text-[0.9375rem] text-forest-500">
-              {profile.necRegistration.title}, {profile.necRegistration.council}, {profile.location}
-            </p>
+      <section aria-labelledby="hero-title" className="on-dark overflow-hidden bg-forest-900 text-ivory-50">
+        <HimalayaHero places={heroPlaces()}>
+          <h1 id="hero-title" className="text-[2.75rem] font-semibold leading-[1.04] tracking-[-0.025em] sm:text-[3.5rem] lg:text-[4.25rem]">
+            Sandip Acharya
+          </h1>
+          <p className="mt-4 font-display text-[1.5rem] font-semibold leading-[1.2] text-sage-300 sm:text-[1.875rem]">
+            Engineering resilience in a changing world.
+          </p>
+          <p className="mt-5 text-lg leading-relaxed text-ivory-50/85">{profile.positioning}, from Kathmandu.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/portfolio" variant="light">Explore my work</ButtonLink>
+            <ButtonLink href="#try-it" variant="ghostLight">Try the experiments</ButtonLink>
           </div>
+        </HimalayaHero>
+      </section>
 
+      {/* ───────────────────────── INTRODUCTION ───────────────────────── */}
+      <section aria-labelledby="intro-title" className="border-b border-line">
+        <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <figure className="mx-auto max-w-[26rem] lg:ml-auto lg:mr-0 lg:max-w-none">
+            <figure className="mx-auto max-w-[26rem] lg:max-w-none">
               <div className="relative">
                 <div
                   aria-hidden="true"
@@ -177,7 +165,7 @@ export default function HomePage() {
                     width={1200}
                     height={1500}
                     alt={`${profile.name} on a construction site, wearing a safety helmet and high-visibility vest`}
-                    fetchPriority="high"
+                    loading="lazy"
                     decoding="async"
                     className="relative aspect-[4/5] w-full border border-line bg-ivory-100 object-cover"
                   />
@@ -188,6 +176,30 @@ export default function HomePage() {
                 <Link href="/portfolio#project-map" className="link">Explore the project map</Link>
               </figcaption>
             </figure>
+          </div>
+          <div className="lg:col-span-7">
+            <h2 id="intro-title" className="max-w-[20ch] text-[1.75rem] font-semibold leading-[1.15] text-forest-900 sm:text-4xl">
+              A civil engineer who works where people and hazards meet.
+            </h2>
+            <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-forest-700 sm:text-xl sm:leading-relaxed">
+              I work at the intersection of engineering, disaster risk, hydrology and
+              geospatial science to support safer infrastructure, resilient communities
+              and evidence-based decision-making.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {profile.cvUrl ? (
+                <ButtonLink href={profile.cvUrl} variant="secondary" download>
+                  Download CV
+                </ButtonLink>
+              ) : (
+                <ButtonLink href="/about" variant="secondary">
+                  Professional profile
+                </ButtonLink>
+              )}
+            </div>
+            <p className="mt-8 text-[0.9375rem] text-forest-500">
+              {profile.necRegistration.title}, {profile.necRegistration.council}, {profile.location}
+            </p>
           </div>
         </Container>
       </section>
@@ -238,6 +250,20 @@ export default function HomePage() {
           </p>
         </Container>
       </section>
+
+      {/* ───────────────────────── EXPERIMENTS ───────────────────────── */}
+      <Section id="try-it" tone="alt" labelledBy="try-title" className="scroll-mt-16">
+        <h2 id="try-title" className="max-w-3xl text-[1.75rem] font-semibold leading-[1.15] text-forest-900 sm:text-4xl">
+          Test the ground yourself.
+        </h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-forest-700">
+          Two of the problems I work on, small enough to play with.
+        </p>
+        <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-12">
+          <QuakeTest />
+          <FloodTest />
+        </div>
+      </Section>
 
       {/* ───────────────────────── EXPERTISE ───────────────────────── */}
       <Section id="expertise" labelledBy="expertise-title">
