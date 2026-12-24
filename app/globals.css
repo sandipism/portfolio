@@ -573,3 +573,65 @@ p {
   opacity: 1;
   translate: -50% 0;
 }
+
+/* Scroll story map labels (components/play/FloodStory) */
+.story-tag,
+.story-front {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.story-tag::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-forest-900);
+  border: 2px solid var(--color-ivory-50);
+}
+.story-tag > span {
+  position: absolute;
+  left: 12px;
+  bottom: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-ivory-50);
+  background: rgb(16 42 48 / 0.8);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.story-tag.is-past > span {
+  opacity: 0.75;
+}
+.story-tag.is-now {
+  z-index: 1;
+}
+.story-tag.is-now > span {
+  opacity: 1;
+  color: var(--color-forest-900);
+  background: var(--color-ivory-50);
+}
+.story-front::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-earth-500);
+  border: 3px solid var(--color-ivory-50);
+}
+@media (max-width: 1023px) {
+  .story-tag.is-past > span {
+    opacity: 0;
+  }
+}

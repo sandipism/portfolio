@@ -6,6 +6,8 @@ import { Container, Label, ArrowLink } from "@/components/ui/primitives";
 import { getBlogPost, getAllBlogPosts } from "@/lib/blog/posts";
 import { thumbFor, largeFor, imageSize } from "@/lib/images";
 import { attachFigureCaptions, createSlugger, extractHeadings, themesFor, wantsToc, THEMES } from "@/lib/research";
+import FloodStory from "@/components/play/FloodStory";
+import { rasuwaStory } from "@/data/rasuwaStory";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { siteUrl, ogImage } from "@/lib/metadata";
@@ -228,6 +230,9 @@ export default async function BlogPostPage({ params }) {
         </Container>
       </header>
 
+      {post.slug === rasuwaStory.slug && <FloodStory steps={rasuwaStory.steps} afterId="article-text" />}
+
+      <div id="article-text" className="scroll-mt-16" />
       <Container className="py-12 sm:py-16">
         {post.coverImage && (
           <figure className="mx-auto max-w-[60rem]">
