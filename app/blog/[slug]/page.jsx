@@ -151,6 +151,7 @@ export default async function BlogPostPage({ params }) {
   const post = getBlogPost(slug);
   if (!post) notFound();
 
+  const hasStory = post.slug === rasuwaStory.slug;
   const all = getAllBlogPosts();
   const related = relatedPosts(post, all);
   const content = attachFigureCaptions(post.content);
@@ -230,11 +231,12 @@ export default async function BlogPostPage({ params }) {
         </Container>
       </header>
 
-      {post.slug === rasuwaStory.slug && <FloodStory steps={rasuwaStory.steps} afterId="article-text" />}
+      {hasStory && <FloodStory steps={rasuwaStory.steps} afterId="article-text" />}
 
       <div id="article-text" className="scroll-mt-16" />
       <Container className="py-12 sm:py-16">
-        {post.coverImage && (
+        {/* The scroll story already opens the article with the same map. */}
+        {post.coverImage && !hasStory && (
           <figure className="mx-auto max-w-[60rem]">
             <ArticleImage src={post.coverImage} alt={post.coverImageAlt || ""} priority />
             {(post.coverImageCaption || post.coverImageAlt) && (

@@ -13,8 +13,8 @@ tags:
   - Glacier Hazards
   - Early Warning
   - Event Reconstruction
-coverImage: /images/blog/rasuwa-flood-2026-1.jpg
-coverImageAlt: Damaged river corridor and infrastructure along the Bhote Koshi after the 26 August 2026 flood
+coverImage: /images/blog/rasuwa-flood-map-2026.jpg
+coverImageAlt: "3D map of the 26 August 2026 flood path, from Langtang Lirung past Rasuwagadhi, Syabrubesi, Betrawati, Galchhi, Malekhu and Mugling to Devghat"
 author: Sandip Acharya
 ---
 
