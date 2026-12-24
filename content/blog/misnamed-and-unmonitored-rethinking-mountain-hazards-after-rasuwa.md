@@ -31,9 +31,9 @@ This analysis examines how the Rasuwa disaster exposes this institutional discon
 
 On the morning of 26 August 2026, a CCTV camera at the Chinese immigration office near Rasuwagadhi recorded the exact moment a debris-laden flood crossed the Nepal–China border. The event was triggered by a massive detachment of glacial ice and bedrock at an elevation of 5,200 metres on the northern flank of the Langtang Range. The mass descended over 2,000 metres down a near-vertical slope into the Lende River, propelling a highly destructive surge of water, sediment, and debris.
 
-![The source of the event on the north face of Langtang Lerung, where a massive detachment of glacial ice and bedrock at approximately 5,200 metres elevation triggered the cascading disaster](/images/blog/misnamed-02-source-langtang.jpg)
+![The source of the event on the north face of Langtang Lirung, where a massive detachment of glacial ice and bedrock at approximately 5,200 metres elevation triggered the cascading disaster](/images/blog/misnamed-02-source-langtang.jpg)
 
-*Figure 1: The source of the event on the north face of Langtang Lerung, where a massive detachment of glacial ice and bedrock at approximately 5,200 metres elevation triggered the cascading disaster.*
+*Figure 1: The source of the event on the north face of Langtang Lirung, where a massive detachment of glacial ice and bedrock at approximately 5,200 metres elevation triggered the cascading disaster.*
 
 Traveling at an estimated velocity of 150 km/h, the cascade reached the Rasuwagadhi border in roughly 7.5 minutes. Current consensus indicates the transient damming effect in the river was negligible; the mass essentially propagated straight through the corridor.
 

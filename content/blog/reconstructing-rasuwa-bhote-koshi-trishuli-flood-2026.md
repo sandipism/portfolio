@@ -1,8 +1,9 @@
 ---
 title: "Reconstructing the Rasuwa–Bhote Koshi–Trishuli Flood of 26 August 2026"
 slug: reconstructing-rasuwa-bhote-koshi-trishuli-flood-2026
-excerpt: "On 26 August 2026 a devastating flood surged down the Bhote Koshi and Trishuli rivers from the China–Nepal border. This reconstruction treats it as a cascading mountain hazard — from a massive high-mountain ice-rock collapse, to a temporary river blockage, to a debris-laden flood surge travelling more than 150 km downstream. This single article presents the full working reconstruction in order: timeline, hazard sequence, spatial impacts, evidence and uncertainties, sources, and the satellite-imagery record."
+excerpt: "On 26 August 2026 a devastating flood surged down the Bhote Koshi and Trishuli rivers from the China–Nepal border. This reconstruction treats it as a cascading mountain hazard — from a massive high-mountain ice-rock collapse, to an avalanche into the Lhende river, to a debris-laden flood surge travelling more than 150 km downstream. This single article presents the full working reconstruction in order: timeline, hazard sequence, spatial impacts, evidence and uncertainties, sources, and the satellite-imagery record."
 date: 2026-08-30
+updated: 2026-12-24
 category: "Disaster Risk Reduction"
 tags:
   - Disaster Risk Reduction
@@ -16,6 +17,8 @@ coverImage: /images/blog/rasuwa-flood-2026-1.jpg
 coverImageAlt: Damaged river corridor and infrastructure along the Bhote Koshi after the 26 August 2026 flood
 author: Sandip Acharya
 ---
+
+> **Correction, 24 December 2026:** An earlier version said that the avalanche dammed the Lhende river and that stored water was then released. Current consensus indicates that the damming effect was negligible and that the mass travelled essentially straight through the corridor. The hazard sequence, timeline and evidence sections have been updated.
 
 ## A flood that should not have needed a mystery
 
@@ -34,11 +37,7 @@ Ice-rock avalanche
         ↓
 Avalanche enters the Lhende river system
         ↓
-Temporary river blockage (debris dam)
-        ↓
-Water accumulates behind the dam
-        ↓
-Blockage failure / overtopping
+Mass travels straight on (negligible damming)
         ↓
 Debris-laden flood surge
         ↓
@@ -49,15 +48,15 @@ Bhote Koshi → Trishuli → downstream impacts
 
 A very large mass of bedrock and glacial ice detached from a high-elevation slope in the upper Lhende catchment, a tributary of the Bhote Koshi on the China side of the border. Experts interviewed after the event estimate the collapsed volume in the order of **100–200 million m³**, pending refinement.
 
-### 2. Ice-rock avalanche and river blockage
+### 2. Ice-rock avalanche into the river
 
-The failed mass accelerated downslope, dropping roughly 1–2 km vertically, and entered the Lhende river system. The avalanche debris accumulated in the river, creating a temporary natural dam that blocked the normal downstream flow and caused water to accumulate behind it.
+The failed mass accelerated downslope, dropping roughly 1–2 km vertically, and entered the Lhende river system. Current consensus indicates that any damming of the river was negligible: the mass essentially travelled straight through the corridor.
 
 ![Damaged river corridor after the 26 August 2026 flood](/images/blog/rasuwa-flood-2026-20.jpg)
 
 ### 3. The surge
 
-When the debris dam failed or was overtopped, the stored water was released together with huge quantities of ice, rock and sediment. The resulting surge entrained even more material from the valley and channel as it moved downstream, becoming a highly destructive mixture rather than a conventional clear-water flood.
+The avalanche became a surge of water, ice, rock and sediment. It entrained even more material from the valley and channel as it moved downstream, becoming a highly destructive mixture rather than a conventional clear-water flood.
 
 ## The timeline: from signal to impact in hours
 
@@ -74,7 +73,7 @@ A seismic signal recorded at **about 08:37 NPT** was initially reported as a M4.
 | 11:43 | Malekhu/Furke station crosses danger level; nearby bridge destroyed |
 | ~15:20 | Flood reaches Devghat; peak ~6.57 m around 16:00 |
 
-The sequence from collapse to downstream flood was extremely rapid, though the exact duration of the initial Lhende blockage has not been independently established.
+The sequence from collapse to downstream flood was extremely rapid.
 
 ## Damage along the corridor
 
@@ -108,8 +107,6 @@ The reconstruction combined several independent lines of evidence:
 
 It matters to say what is not yet known. The reconstruction deliberately leaves open:
 
-- the exact duration of the initial Lhende river blockage
-- the exact volume of water stored behind the dam
 - whether a pre-existing lake contributed to the surge
 - the exact proportions of water, ice, rock and sediment in the peak
 - the role of antecedent warming in triggering the individual collapse
@@ -118,7 +115,7 @@ A lesson from this event is the importance of a **confidence hierarchy**: direct
 
 ## Why the terminology matters
 
-Until the full technical assessment is complete, the event should not simply be called a GLOF (glacial lake outburst flood). More accurate terms are: ice-rock/glacial collapse, ice-rock avalanche, temporary natural river blockage, and debris-laden outburst/flood surge. This distinction matters for hazard attribution, early warning system design and infrastructure standards — the three areas where this event has lessons for Nepal and the broader Himalayan region.
+Until the full technical assessment is complete, the event should not simply be called a GLOF (glacial lake outburst flood). More accurate terms are: ice-rock/glacial collapse, ice-rock avalanche, and debris-laden flood surge. This distinction matters for hazard attribution, early warning system design and infrastructure standards — the three areas where this event has lessons for Nepal and the broader Himalayan region.
 
 ## A living reconstruction
 
@@ -145,7 +142,7 @@ This timeline records the sequence of the 26 August 2026 event and the immediate
 | ~08:37 | Large seismic signal associated with the collapse was recorded. It was initially reported as a M4.4 earthquake; later USGS analysis attributed the signal to the massive collapse/debris event and estimated an equivalent magnitude of about M5.2. | Confirmed seismic signal; not treated as a tectonic trigger. |
 | ~08:40 | Government/local reporting places the major Bhote Koshi/Lhende disaster onset at about this time. | Approximate. |
 | ~08:40 onward | Large ice-rock/glacial mass failed at high elevation and generated an ice-rock avalanche into the Lhende river system. | Strongly supported/confirmed by later satellite and expert analysis. |
-| Shortly after collapse | Avalanche material blocked the Lhende/Bhote Koshi river system on the China side and water accumulated behind the natural debris dam. | Strongly supported. Exact blockage duration unknown. |
+| Shortly after collapse | The mass travelled down the Lhende/Bhote Koshi river system on the China side toward the border. | Current consensus: damming effect negligible. |
 | ~09:00 | Large flood entering Nepal from Tibet/Bhote Koshi was reported to authorities. | Technical report/reported sequence. |
 | 09:05 | Information about the incoming flood was confirmed by the Flood Forecasting Division. | Reported technical timeline. |
 | 09:15 | First downstream warning messages were issued. | Reported technical timeline. |
@@ -184,13 +181,11 @@ This timeline records the sequence of the 26 August 2026 event and the immediate
 
 #### Important timing conclusion
 
-The sequence **from the collapse to the downstream flood was extremely rapid**, but the exact duration of the initial Lhende blockage has **not been independently established**.
-
-Do not state that the blockage lasted a fixed number of minutes unless a primary technical source or defensible remote-sensing/hydrological reconstruction establishes it.
+The sequence **from the collapse to the downstream flood was extremely rapid**. Current consensus indicates that any damming of the Lhende was negligible, so the sequence should not be described as a dam that filled and then failed.
 
 #### Core timeline
 
-**High-mountain ice/rock collapse → ice-rock avalanche → river blockage → temporary water storage → blockage failure/release → debris-laden flood surge → Bhote Koshi → Trishuli → downstream impacts**
+**High-mountain ice/rock collapse → ice-rock avalanche → Lhende river → debris-laden flood surge → Bhote Koshi → Trishuli → downstream impacts**
 
 ## Part 2: Hazard Sequence
 
@@ -206,15 +201,13 @@ A large mass of bedrock and glacial ice detached from a high-elevation slope in 
 
 The failed mass accelerated downslope and transformed into a high-energy ice-rock avalanche/debris flow. The avalanche travelled roughly 1–2 km vertically and entered the Lhende river system.
 
-### 3. River blockage
+### 3. Entry into the Lhende river
 
-The avalanche debris accumulated in the river, creating a temporary natural dam. This blocked the normal downstream flow and caused water to accumulate upstream.
+The avalanche entered the Lhende river system. Current consensus indicates that the transient damming effect was negligible.
 
-**Critical unresolved issue:** the exact duration of this first blockage is not securely established.
+### 4. Direct propagation
 
-### 4. Temporary impoundment and release
-
-Water accumulated behind the debris dam until the barrier failed and/or was overtopped. The release mobilised the stored water together with ice, rock and sediment.
+The mass essentially travelled straight through the corridor instead of being held behind a debris dam and released later.
 
 ### 5. Debris-laden flood surge
 
@@ -244,7 +237,7 @@ Downstream satellite comparisons show that the affected river corridor became mu
 
 ### 9. Secondary hazard phase
 
-After the initial flood, additional/remaining water bodies formed or persisted in the avalanche pathway. These became a secondary concern because another breach could generate another downstream surge.
+After the initial flood, additional/remaining water bodies formed or persisted in the avalanche pathway. These became a secondary concern because a breach could generate another downstream surge.
 
 ### 10. Working cascade
 
@@ -255,11 +248,7 @@ Ice-rock avalanche
         ↓
 Avalanche enters Lhende Khola
         ↓
-Temporary river blockage
-        ↓
-Water accumulation
-        ↓
-Blockage failure / overtopping
+Direct propagation (negligible damming)
         ↓
 Water + ice + rock + sediment surge
         ↓
@@ -287,7 +276,7 @@ The event should be assessed as a connected river-corridor disaster rather than 
 ```text
 Upper Lhende
    ↓
-China-side blockage/source zone
+China-side source zone
    ↓
 Rasuwagadhi
    ↓
@@ -301,9 +290,9 @@ Betrawati / Gerkhu
    ↓
 Trishuli Bazaar
    ↓
-Devghat
+Malekhu / Benighat
    ↓
-Malekhu / Benighat and farther downstream
+Devghat and farther downstream
 ```
 
 ### 1. Upper Lhende source area
@@ -312,8 +301,6 @@ Dominant processes:
 
 - glacial/bedrock failure
 - ice-rock avalanche
-- river blockage
-- temporary water storage
 - major debris deposition
 
 This is the **hazard source zone**.
@@ -348,11 +335,7 @@ The Betrawati–Rasuwagadhi road corridor also experienced major disruption.
 
 Downstream settlement areas were affected by the flood and debris. Reports describe building and bridge destruction and disruption of critical infrastructure.
 
-### 8. Devghat
-
-The downstream flood continued into the Devghat area. Water levels remained significant enough to produce a measurable flood pulse and continuing debris/sediment impacts.
-
-### 9. Malekhu / Benighat and farther downstream
+### 8. Malekhu / Benighat
 
 The downstream river corridor recorded major water-level rises and continued transport/deposition of sediment and debris.
 
@@ -365,6 +348,10 @@ A colleague's satellite-width analysis between Betrawati and Benighat found the 
 Some points showed increases of more than five times.
 
 **Methodological caution:** these are selected cross-river observations of the post-event riverbed/channel footprint. They should not be interpreted automatically as a uniform increase in bankfull width or as a direct measure of peak discharge.
+
+### 9. Devghat and farther downstream
+
+The downstream flood continued into the Devghat area. Water levels remained significant enough to produce a measurable flood pulse and continuing debris/sediment impacts.
 
 ### Spatial pattern
 
@@ -401,17 +388,14 @@ This section prevents early media reports, satellite interpretation and expert h
 
 ### Strongly supported
 
-- Avalanche debris temporarily blocked the Lhende/Bhote Koshi river system.
-- Water accumulated behind the temporary natural dam.
-- The temporary barrier subsequently failed and/or was overtopped.
-- The resulting release combined stored water with large quantities of ice, rock and sediment.
+- The transient damming effect in the Lhende was negligible, and the mass essentially travelled straight through the corridor.
+- The surge combined water with large quantities of ice, rock and sediment.
 - The flow entrained additional sediment and material downstream.
 - The event was a cascading hazard involving multiple interacting processes.
 
 ### Reported, but verify against primary/technical documents
 
 - Exact volume of the initial collapse.
-- Exact location and dimensions of the initial blockage.
 - Exact peak discharge at individual downstream locations.
 - Exact building counts outside formal emergency-mapping products.
 - Exact road/bridge damage totals as final figures.
@@ -419,14 +403,10 @@ This section prevents early media reports, satellite interpretation and expert h
 
 ### Unresolved / do not state as fact yet
 
-1. **Duration of the initial Lhende river blockage.**
-2. Exact time at which the avalanche fully obstructed the river.
-3. Exact time and hydraulic mechanism of the initial breach/overtopping.
-4. Exact volume of water stored behind the first blockage.
-5. Whether a pre-existing natural lake contributed directly to the initial surge, as opposed to the temporary lake created by avalanche blockage.
-6. Exact proportions of water, ice, rock and sediment in the peak surge.
-7. Exact amount of additional material entrained from the downstream valley.
-8. Exact role, if any, of antecedent warming or other climatic factors in triggering the individual collapse.
+1. Whether a pre-existing natural lake contributed directly to the initial surge.
+2. Exact proportions of water, ice, rock and sediment in the peak surge.
+3. Exact amount of additional material entrained from the downstream valley.
+4. Exact role, if any, of antecedent warming or other climatic factors in triggering the individual collapse.
 
 ### Important correction regarding the earthquake
 
@@ -440,8 +420,7 @@ Use terms such as:
 
 - ice-rock/glacial collapse
 - ice-rock avalanche
-- temporary natural river blockage
-- debris-laden outburst/flood surge
+- debris-laden flood surge
 - cascading mountain hazard
 
 ### Confidence hierarchy

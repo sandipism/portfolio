@@ -14,9 +14,9 @@ export const rasuwaStory = {
     },
     {
       time: "Shortly after", place: "Lhende river", lon: 85.47, lat: 28.33,
-      title: "The river is blocked",
-      text: "Ice and rock drop into the Lhende and form a natural dam. Water builds up behind it until the dam fails or is overtopped, releasing water, ice, rock and sediment together.",
-      evidence: "Strongly supported. How long the blockage lasted is not known.",
+      title: "Into the river",
+      text: "Ice and rock drop into the Lhende. The river is barely held back. The mass travels almost straight on down the valley as a surge of water, ice, rock and sediment.",
+      evidence: "Current consensus: the damming effect was negligible.",
     },
     {
       time: "About 09:00", place: "Rasuwagadhi", lon: 85.3777, lat: 28.2777,
@@ -63,7 +63,7 @@ export const rasuwaStory = {
     {
       time: "Afterwards", place: null, lon: 84.428, lat: 27.742,
       title: "One collapse, more than 150 km of river",
-      text: "The physical assessment is not finished. The length of the blockage, the volume of stored water and the mix of water, ice and rock at the peak are all still open questions.",
+      text: "The physical assessment is not finished. The exact volume of the collapse and the mix of water, ice, rock and sediment at the peak are still open questions.",
       evidence: null,
     },
   ],
