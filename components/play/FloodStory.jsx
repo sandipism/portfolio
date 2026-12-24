@@ -67,7 +67,7 @@ export default function FloodStory({ steps, afterId }) {
         gl.resize();
         const ro = new ResizeObserver(() => gl.resize());
         ro.observe(el);
-        const halt = runLoop(el, (dt) => {
+        const halt = runLoop(el, (dt, now) => {
           const w = where(), i = Math.floor(w), j = Math.min(i + 1, steps.length - 1);
           if (i !== seen) { seen = i; turn.current = 0; }
           // Rest at each place while its card is read, then run on to the next.
@@ -76,7 +76,7 @@ export default function FloodStory({ steps, afterId }) {
           goal.yaw += turn.current;
           for (const q of Object.keys(goal)) cur[q] += (goal[q] - cur[q]) * (drag !== null && q === "yaw" ? 0.35 : k);
           lit += ((still ? stops[i] : stops[i] + (stops[j] - stops[i]) * go) - lit) * (still ? 1 : 1 - Math.exp(-dt * 6));
-          gl.draw(cur, lit);
+          gl.draw(cur, lit, still ? 0 : (now / 1000) % 1000);
           const put = (n, p) => { const [x, y] = gl.project(p); n.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; };
           put(front.current, gl.along(lit));
           tags.current.forEach((n, m) => n && put(n, spots[m]));
@@ -138,7 +138,7 @@ export default function FloodStory({ steps, afterId }) {
         </ol>
       </div>
       <p className="mx-auto max-w-site px-5 py-8 text-sm leading-relaxed text-forest-300 sm:px-8 lg:px-12">
-        Times are Nepal time. The river path is traced from elevation data and heights are exaggerated. The source position is approximate, and the moving line shows the order of places, not the exact speed. Terrain: Terrain Tiles, AWS Open Data. Places: © OpenStreetMap contributors.
+        Times are Nepal time. The river path is traced from elevation data and heights are exaggerated. The source position is approximate, and the moving water shows the order of places, not the real speed or width of the flood. Terrain: Terrain Tiles, AWS Open Data. Places: © OpenStreetMap contributors.
       </p>
     </section>
   );

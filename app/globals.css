@@ -619,16 +619,36 @@ p {
   color: var(--color-forest-900);
   background: var(--color-ivory-50);
 }
-.story-front::before {
+/* Spray at the front of the flood */
+.story-front::before,
+.story-front::after {
   content: "";
   position: absolute;
-  left: -9px;
-  top: -9px;
-  width: 18px;
-  height: 18px;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--color-earth-500);
-  border: 3px solid var(--color-ivory-50);
+  background: radial-gradient(circle, rgb(245 243 237 / 0.75), rgb(245 243 237 / 0) 68%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-front::before,
+  .story-front::after {
+    animation: story-spray 1.3s ease-out infinite;
+  }
+  .story-front::after {
+    animation-delay: 0.65s;
+  }
+}
+@keyframes story-spray {
+  from {
+    transform: scale(0.35);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
 }
 @media (max-width: 1023px) {
   .story-tag.is-past > span {
