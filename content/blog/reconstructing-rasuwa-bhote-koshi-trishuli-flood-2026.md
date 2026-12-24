@@ -52,8 +52,6 @@ A very large mass of bedrock and glacial ice detached from a high-elevation slop
 
 The failed mass accelerated downslope, dropping roughly 1–2 km vertically, and entered the Lhende river system. Most analyses find that any damming of the river was brief or negligible, and that the mass essentially travelled straight through the corridor. One rapid analysis, by IRDR Young Scientists in Nepal, disagrees: it reads satellite images from 25 and 26 August as showing that debris blocked the river for 18 to 19 hours, and that the 08:37 signal was the dam bursting.
 
-![Damaged river corridor after the 26 August 2026 flood](/images/blog/rasuwa-flood-2026-20.jpg)
-
 ### 3. The surge
 
 The avalanche became a surge of water, ice, rock and sediment. It entrained even more material from the valley and channel as it moved downstream, becoming a highly destructive mixture rather than a conventional clear-water flood.
@@ -82,8 +80,6 @@ The impact pattern reflects a connected river-corridor disaster:
 - **Rasuwa (upper corridor):** near the China border, the first major impacts hit Rasuwagadhi and Timure, where customs facilities, roads, buildings and critical infrastructure were destroyed.
 - **Nuwakot (middle corridor):** the flood moved through the Bhote Koshi–Trishuli transition with severe settlement and infrastructure damage. High-resolution emergency mapping by Copernicus EMS identified hundreds of affected/destroyed buildings and destroyed bridges in image-mapped areas around Timure and Syabrubesi.
 - **Dhading and beyond:** the downstream corridor recorded major water-level rises and continued sediment and debris transport at Malekhu, Benighat and Devghat.
-
-![Wide areas of sediment deposition and channel change downstream](/images/blog/rasuwa-flood-2026-88.jpg)
 
 The event also produced a distinctive **sediment and channel-change signature**. A colleague's satellite-based width analysis between Betrawati and Benighat found, at 13 selected cross-river locations:
 
