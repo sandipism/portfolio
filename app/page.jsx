@@ -1,7 +1,5 @@
 import Link from "next/link";
 import HimalayaHero from "@/components/play/HimalayaHero";
-import QuakeTest from "@/components/play/QuakeTest";
-import FloodTest from "@/components/play/FloodTest";
 import Reveal from "@/components/Reveal";
 import Photo from "@/components/media/Photo";
 import {
@@ -137,7 +135,7 @@ export default function HomePage() {
           <p className="mt-5 text-lg leading-relaxed text-ivory-50/85">{profile.positioning}, from Kathmandu.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/portfolio" variant="light">Explore my work</ButtonLink>
-            <ButtonLink href="#try-it" variant="ghostLight">Try the experiments</ButtonLink>
+            <ButtonLink href="/contact" variant="ghostLight">Get in touch</ButtonLink>
           </div>
         </HimalayaHero>
       </section>
@@ -250,20 +248,6 @@ export default function HomePage() {
           </p>
         </Container>
       </section>
-
-      {/* ───────────────────────── EXPERIMENTS ───────────────────────── */}
-      <Section id="try-it" tone="alt" labelledBy="try-title" className="scroll-mt-16">
-        <h2 id="try-title" className="max-w-3xl text-[1.75rem] font-semibold leading-[1.15] text-forest-900 sm:text-4xl">
-          Test the ground yourself.
-        </h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-forest-700">
-          Two of the problems I work on, small enough to play with.
-        </p>
-        <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-12">
-          <QuakeTest />
-          <FloodTest />
-        </div>
-      </Section>
 
       {/* ───────────────────────── EXPERTISE ───────────────────────── */}
       <Section id="expertise" labelledBy="expertise-title">
