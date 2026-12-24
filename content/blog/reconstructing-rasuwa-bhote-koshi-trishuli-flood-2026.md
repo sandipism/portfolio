@@ -18,7 +18,7 @@ coverImageAlt: Damaged river corridor and infrastructure along the Bhote Koshi a
 author: Sandip Acharya
 ---
 
-> **Correction, 24 December 2026:** An earlier version said that the avalanche dammed the Lhende river and that stored water was then released. Current consensus indicates that the damming effect was negligible and that the mass travelled essentially straight through the corridor. The hazard sequence, timeline and evidence sections have been updated, and details of the two lakes that formed near the collapse have been added.
+> **Correction, 24 December 2026:** An earlier version said that the avalanche dammed the Lhende river and that stored water was then released. Most analyses find little or no damming, but experts still disagree. The hazard sequence, timeline and evidence sections have been updated, and details of the two lakes that formed near the collapse have been added.
 
 ## A flood that should not have needed a mystery
 
@@ -37,7 +37,7 @@ Ice-rock avalanche
         ↓
 Avalanche enters the Lhende river system
         ↓
-Mass travels straight on (negligible damming)
+Mass travels down the valley (little or no damming in most analyses)
         ↓
 Debris-laden flood surge
         ↓
@@ -50,7 +50,7 @@ A very large mass of bedrock and glacial ice detached from a high-elevation slop
 
 ### 2. Ice-rock avalanche into the river
 
-The failed mass accelerated downslope, dropping roughly 1–2 km vertically, and entered the Lhende river system. Current consensus indicates that any damming of the river was negligible: the mass essentially travelled straight through the corridor.
+The failed mass accelerated downslope, dropping roughly 1–2 km vertically, and entered the Lhende river system. Most analyses find that any damming of the river was brief or negligible, and that the mass essentially travelled straight through the corridor. One rapid analysis, by IRDR Young Scientists in Nepal, disagrees: it reads satellite images from 25 and 26 August as showing that debris blocked the river for 18 to 19 hours, and that the 08:37 signal was the dam bursting.
 
 ![Damaged river corridor after the 26 August 2026 flood](/images/blog/rasuwa-flood-2026-20.jpg)
 
@@ -107,6 +107,7 @@ The reconstruction combined several independent lines of evidence:
 
 It matters to say what is not yet known. The reconstruction deliberately leaves open:
 
+- whether debris blocked the Lhende river before the surge, and for how long
 - whether a pre-existing lake contributed to the surge
 - the exact proportions of water, ice, rock and sediment in the peak
 - the role of antecedent warming in triggering the individual collapse
@@ -142,7 +143,7 @@ This timeline records the sequence of the 26 August 2026 event and the immediate
 | ~08:37 | Large seismic signal associated with the collapse was recorded. It was initially reported as a M4.4 earthquake; later USGS analysis attributed the signal to the massive collapse/debris event and estimated an equivalent magnitude of about M5.2. | Confirmed seismic signal; not treated as a tectonic trigger. |
 | ~08:40 | Government/local reporting places the major Bhote Koshi/Lhende disaster onset at about this time. | Approximate. |
 | ~08:40 onward | Large ice-rock/glacial mass failed at high elevation and generated an ice-rock avalanche into the Lhende river system. | Strongly supported/confirmed by later satellite and expert analysis. |
-| Shortly after collapse | The mass travelled down the Lhende/Bhote Koshi river system on the China side toward the border. | Current consensus: damming effect negligible. |
+| Shortly after collapse | The mass travelled down the Lhende/Bhote Koshi river system on the China side toward the border. | Most analyses: damming brief or negligible. One rapid analysis: blocked for 18–19 hours. |
 | ~09:00 | Large flood entering Nepal from Tibet/Bhote Koshi was reported to authorities. | Technical report/reported sequence. |
 | 09:05 | Information about the incoming flood was confirmed by the Flood Forecasting Division. | Reported technical timeline. |
 | 09:15 | First downstream warning messages were issued. | Reported technical timeline. |
@@ -181,7 +182,7 @@ This timeline records the sequence of the 26 August 2026 event and the immediate
 
 #### Important timing conclusion
 
-The sequence **from the collapse to the downstream flood was extremely rapid**. Current consensus indicates that any damming of the Lhende was negligible, so the sequence should not be described as a dam that filled and then failed.
+The sequence **from the collapse to the downstream flood was extremely rapid**. Most analyses find that any damming of the Lhende was brief or negligible. This is still disputed, so the sequence should not be described with certainty as a dam that filled and then failed.
 
 #### Core timeline
 
@@ -203,11 +204,11 @@ The failed mass accelerated downslope and transformed into a high-energy ice-roc
 
 ### 3. Entry into the Lhende river
 
-The avalanche entered the Lhende river system. Current consensus indicates that the transient damming effect was negligible.
+The avalanche entered the Lhende river system. Most analyses find that the transient damming effect was brief or negligible. One rapid analysis, by IRDR Young Scientists in Nepal, disagrees: it reads satellite images from 25 and 26 August as showing that debris blocked the river for 18 to 19 hours, and that the 08:37 signal was the dam bursting.
 
 ### 4. Direct propagation
 
-The mass essentially travelled straight through the corridor instead of being held behind a debris dam and released later.
+In the majority reading, the mass essentially travelled straight through the corridor instead of being held behind a debris dam and released later.
 
 ### 5. Debris-laden flood surge
 
@@ -253,7 +254,7 @@ Ice-rock avalanche
         ↓
 Avalanche enters Lhende Khola
         ↓
-Direct propagation (negligible damming)
+Direct propagation (little or no damming in most analyses)
         ↓
 Water + ice + rock + sediment surge
         ↓
@@ -393,7 +394,6 @@ This section prevents early media reports, satellite interpretation and expert h
 
 ### Strongly supported
 
-- The transient damming effect in the Lhende was negligible, and the mass essentially travelled straight through the corridor.
 - The surge combined water with large quantities of ice, rock and sediment.
 - The flow entrained additional sediment and material downstream.
 - The event was a cascading hazard involving multiple interacting processes.
@@ -408,10 +408,11 @@ This section prevents early media reports, satellite interpretation and expert h
 
 ### Unresolved / do not state as fact yet
 
-1. Whether a pre-existing natural lake contributed directly to the initial surge.
-2. Exact proportions of water, ice, rock and sediment in the peak surge.
-3. Exact amount of additional material entrained from the downstream valley.
-4. Exact role, if any, of antecedent warming or other climatic factors in triggering the individual collapse.
+1. Whether debris blocked the Lhende before the surge, and for how long. Most analyses find brief or negligible damming; one finds 18 to 19 hours.
+2. Whether a pre-existing natural lake contributed directly to the initial surge.
+3. Exact proportions of water, ice, rock and sediment in the peak surge.
+4. Exact amount of additional material entrained from the downstream valley.
+5. Exact role, if any, of antecedent warming or other climatic factors in triggering the individual collapse.
 
 ### Important correction regarding the earthquake
 

@@ -16,8 +16,8 @@ export const rasuwaStory = {
     {
       time: "Shortly after", place: "Lhende river", lon: 85.47, lat: 28.33,
       title: "Into the river",
-      text: "Ice and rock drop into the Lhende. The river is barely held back. The mass travels almost straight on down the valley as a surge of water, ice, rock and sediment.",
-      evidence: "Current consensus: the damming effect was negligible.",
+      text: "Ice and rock drop into the Lhende. Most analyses find that the river is barely held back and the mass travels almost straight on down the valley as a surge of water, ice, rock and sediment.",
+      evidence: "Disputed. One rapid analysis finds the river was blocked for 18 to 19 hours.",
     },
     {
       time: "About 09:00", place: "Rasuwagadhi", lon: 85.3777, lat: 28.2777,
