@@ -113,7 +113,7 @@ export default function FloodStory({ steps, afterId }) {
           <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${state === "on" ? "" : "invisible"}`}>
             <span ref={front} className="story-front" />
             {steps.map((s, i) => s.place && (
-              <span key={s.place} ref={(n) => { tags.current[i] = n; }} className={`story-tag ${i === active ? "is-now" : i < active && i !== 1 ? "is-past" : ""}`}>
+              <span key={s.place} ref={(n) => { tags.current[i] = n; }} className={`story-tag ${i === active ? "is-now" : i < active && i !== 1 && !(i === 0 && active > 4) ? "is-past" : ""}`}>
                 <span>{s.place}</span>
               </span>
             ))}

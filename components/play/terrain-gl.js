@@ -57,6 +57,9 @@ void main(){
   // Fast in the middle, slower along the banks.
   float drag = run * (1. - .35 * e * e);
   float n = noise(vec2(x * 1.1 - drag, s * 2.2 + 4.)) * .6 + noise(vec2(x * 2.7 - drag * 1.7, s * 4.5)) * .4;
+  // Seen from far away, switch to longer waves so the water does not shimmer.
+  float far = smoothstep(.18, .5, fwidth(x));
+  n = mix(n, noise(vec2(x * .32 - drag * .4, s * 1.4 + 2.)) * .8 + .08, far);
   vec3 mud = mix(vec3(.36, .21, .11), vec3(.78, .50, .25), smoothstep(.22, .72, n));
   float foam = smoothstep(.62 - near * .3, .8 - near * .22, n + .1 * e);
   vec3 c = mix(mud, vec3(.98, .94, .86), foam * (.75 + .25 * near));
