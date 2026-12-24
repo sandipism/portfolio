@@ -2,6 +2,7 @@
 // rating comes from content/blog/reconstructing-rasuwa-bhote-koshi-trishuli-
 // flood-2026.md; the source location (north face of Langtang Lirung) comes from
 // content/blog/misnamed-and-unmonitored-rethinking-mountain-hazards-after-rasuwa.md.
+// Lakes: UNOSAT product 4260, cited in the article.
 // Update the article first, then this file.
 export const rasuwaStory = {
   slug: "reconstructing-rasuwa-bhote-koshi-trishuli-flood-2026",
@@ -63,8 +64,8 @@ export const rasuwaStory = {
     {
       time: "Afterwards", place: null, lon: 84.428, lat: 27.742,
       title: "One collapse, more than 150 km of river",
-      text: "The physical assessment is not finished. The exact volume of the collapse and the mix of water, ice, rock and sediment at the peak are still open questions.",
-      evidence: null,
+      text: "Two new lakes, of about 12 and 19 hectares, form behind avalanche debris near the collapse and raise fears of a second flood. The physical assessment is not finished. The exact volume of the collapse and the mix of water, ice, rock and sediment at the peak are still open questions.",
+      evidence: "Lakes mapped by UNOSAT from 28 August imagery, not yet checked in the field.",
     },
   ],
 };

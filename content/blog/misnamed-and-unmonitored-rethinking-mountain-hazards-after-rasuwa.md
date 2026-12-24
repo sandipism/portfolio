@@ -41,7 +41,7 @@ In the immediate aftermath, seven different agencies assigned seven distinct ope
 
 This divergence is not mere semantic untidiness; it is a diagnostic failure. How a state attributes a hazard dictates what physical parameters it monitors, what design standards it enforces, and which institutions hold the mandate to issue warnings. An agency that treats an event as a conventional flash flood will default to monitoring downstream river water levels. An agency that treats it as a GLOF will monitor established glacial lakes.
 
-Rasuwa was neither. It was a **non-linear, cryosphere-initiated cascade** that involved no lake and reached populated infrastructure in minutes. Until Nepal establishes a formal legal and administrative category for this specific hazard profile, every subsequent system — from infrastructure engineering to early warning protocols — will continue inheriting the error of a miscategorized baseline.
+Rasuwa was neither. It was a **non-linear, cryosphere-initiated cascade** that did not start from a lake and reached populated infrastructure in minutes. Until Nepal establishes a formal legal and administrative category for this specific hazard profile, every subsequent system — from infrastructure engineering to early warning protocols — will continue inheriting the error of a miscategorized baseline.
 
 ## The Failure of Downstream-Centric Monitoring
 

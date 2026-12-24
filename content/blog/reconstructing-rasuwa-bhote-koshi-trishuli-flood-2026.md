@@ -18,7 +18,7 @@ coverImageAlt: Damaged river corridor and infrastructure along the Bhote Koshi a
 author: Sandip Acharya
 ---
 
-> **Correction, 24 December 2026:** An earlier version said that the avalanche dammed the Lhende river and that stored water was then released. Current consensus indicates that the damming effect was negligible and that the mass travelled essentially straight through the corridor. The hazard sequence, timeline and evidence sections have been updated.
+> **Correction, 24 December 2026:** An earlier version said that the avalanche dammed the Lhende river and that stored water was then released. Current consensus indicates that the damming effect was negligible and that the mass travelled essentially straight through the corridor. The hazard sequence, timeline and evidence sections have been updated, and details of the two lakes that formed near the collapse have been added.
 
 ## A flood that should not have needed a mystery
 
@@ -163,13 +163,13 @@ This timeline records the sequence of the 26 August 2026 event and the immediate
 
 - Satellite imagery and expert analysis provided stronger evidence for a large ice-rock/glacial collapse and avalanche at the source.
 - Post-event imagery showed extensive debris and river-channel change.
-- Two new/remaining water bodies were identified in the avalanche flow path / upper Lhende system and became a secondary hazard concern.
+- Two new lakes were identified in the avalanche flow path / upper Lhende system, near the collapse, and became a secondary hazard concern.
 - Rescue, evacuation and damage assessment continued across Rasuwa, Nuwakot and Dhading.
 - Copernicus and Planet imagery became central to rapid assessment.
 
 #### 28 August 2026
 
-- Continued monitoring of the upper Lhende water bodies and debris dams because of possible secondary outburst risk.
+- Continued monitoring of the two upper Lhende lakes and debris dams because of possible secondary outburst risk.
 - Continued search, rescue, relief and access restoration.
 - Satellite assessment of downstream channel widening and sediment deposition expanded.
 
@@ -237,7 +237,12 @@ Downstream satellite comparisons show that the affected river corridor became mu
 
 ### 9. Secondary hazard phase
 
-After the initial flood, additional/remaining water bodies formed or persisted in the avalanche pathway. These became a secondary concern because a breach could generate another downstream surge.
+Two new barrier lakes formed near the collapse, held back by avalanche debris. UNOSAT mapped both from CARTOSAT-3 imagery of 28 August 2026:
+
+- a lake of about 12 ha near the Nepal–China border, about 11 km upstream of the Rasuwagadhi Friendship Bridge along the river
+- a lake of about 19 ha about 2 km west of the probable avalanche source
+
+UNOSAT describes this as a preliminary analysis that has not been validated in the field. The lakes became a secondary concern because a breach could generate another downstream surge.
 
 ### 10. Working cascade
 
@@ -258,7 +263,7 @@ Trishuli
         ↓
 Downstream flood/debris impacts
         ↓
-Secondary debris dams / water bodies
+Two new barrier lakes near the collapse
         ↓
 Continuing secondary-hazard risk
 ```
@@ -453,6 +458,9 @@ https://setu.ndrrma.gov.np/
 
 **ICIMOD** — Kyirong-Rasuwa Flood 2026 information and media/technical updates.
 https://www.icimod.org/kyirong-rasuwa-flood-2026-nepal-china-border/
+
+**UNOSAT** — Satellite-detected newly formed barrier lakes following an ice-rock avalanche in Rasuwa District, as of 28 August 2026 (product 4260).
+https://unosat.org/products/4260
 
 **Copernicus Emergency Management Service** — EMSR927, Nepal flood emergency mapping.
 https://mapping.emergency.copernicus.eu/news/flood-in-nepal-emsr927/
