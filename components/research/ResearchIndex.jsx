@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Label, SectionHeader } from "@/components/ui/primitives";
+import { Label, SectionHeader, ExternalIcon } from "@/components/ui/primitives";
 
 // Theme filter over publications and articles. Everything is rendered on the
 // server; the filter only hides items, so the page works without JavaScript.
@@ -62,7 +62,6 @@ export default function ResearchIndex({ themes, publications, articles }) {
       <section id="publications" aria-labelledby="pub-title" className="bg-ivory-50 py-16 sm:py-20">
         <div className="mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12">
           <SectionHeader
-            index="01"
             label="Peer-reviewed research"
             id="pub-title"
             title="Publications"
@@ -74,7 +73,7 @@ export default function ResearchIndex({ themes, publications, articles }) {
                 <li key={p.slug} className="grid gap-4 border-t border-line py-8 lg:grid-cols-12 lg:gap-12">
                   <div className="lg:col-span-3">
                     <Label className="text-earth-700">
-                      {p.type} · {p.year}
+                      {p.type}, {p.year}
                     </Label>
                   </div>
                   <div className="lg:col-span-9">
@@ -94,7 +93,7 @@ export default function ResearchIndex({ themes, publications, articles }) {
                       </Link>
                       {p.url && (
                         <a href={p.url} target="_blank" rel="noopener noreferrer" className="link">
-                          Read the paper (PDF)<span className="sr-only">, opens in a new tab</span> ↗
+                          Read the paper (PDF)<span className="sr-only">, opens in a new tab</span> <ExternalIcon />
                         </a>
                       )}
                     </p>
@@ -111,7 +110,6 @@ export default function ResearchIndex({ themes, publications, articles }) {
       <section id="articles" aria-labelledby="art-title" className="bg-ivory-100 py-16 sm:py-20">
         <div className="mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12">
           <SectionHeader
-            index="02"
             label="Independent analysis"
             id="art-title"
             title="Technical articles"

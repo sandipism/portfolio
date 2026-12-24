@@ -5,7 +5,7 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import Photo from "@/components/media/Photo";
 import { projectPhotos } from "@/data/photos";
 import ProjectMap from "@/components/maps/ProjectMap";
-import { Container, Section, Label, MetaList, ButtonLink } from "@/components/ui/primitives";
+import { Container, Section, Label, MetaList, ButtonLink, ExternalIcon } from "@/components/ui/primitives";
 import { projects, getProject } from "@/data/projects";
 import { publications } from "@/data/publications";
 import { orderedProjects, buildMapData } from "@/lib/portfolio";
@@ -158,7 +158,7 @@ export default async function CaseStudyPage({ params }) {
               {pub.authors.join(", ")} ({pub.year}). <span className="font-medium text-forest-900">{pub.title}</span>. <cite>{pub.venue}</cite>, pp. {pub.pages}.
             </p>
             <p className="mt-3">
-              <a href={pub.url} target="_blank" rel="noopener noreferrer" className="link">Read the paper (PDF)<span className="sr-only">, opens in a new tab</span> ↗</a>
+              <a href={pub.url} target="_blank" rel="noopener noreferrer" className="link">Read the paper (PDF)<span className="sr-only">, opens in a new tab</span> <ExternalIcon /></a>
             </p>
           </Block>
         )}
@@ -208,7 +208,7 @@ export default async function CaseStudyPage({ params }) {
           <Link href={`/portfolio/${next.slug}`} className="group">
             <span className="label block text-forest-500">Next case study</span>
             <span className="mt-1 block font-display text-lg font-semibold text-forest-900 group-hover:text-teal-700">
-              {next.title} <span className="arrow" aria-hidden="true">→</span>
+              {next.title}
             </span>
           </Link>
           <ButtonLink href="/contact" variant="secondary">Discuss similar work</ButtonLink>

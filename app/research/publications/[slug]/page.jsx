@@ -2,7 +2,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container, Label, MetaList, ArrowLink } from "@/components/ui/primitives";
+import { Container, Label, MetaList, ArrowLink, ExternalIcon } from "@/components/ui/primitives";
 import CopyButton from "@/components/research/CopyButton";
 import { publications, getPublication } from "@/data/publications";
 import { getProject } from "@/data/projects";
@@ -94,7 +94,7 @@ export default async function PublicationPage({ params }) {
             <Link href="/research#publications" className="hover:text-teal-700">Publications</Link>
           </nav>
           <Label className="mt-8 text-earth-700">
-            {p.type} · {p.year}
+            {p.type}, {p.year}
           </Label>
           <h1 className="mt-5 max-w-4xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-forest-900 sm:text-[2.75rem]">
             {p.title}
@@ -112,7 +112,7 @@ export default async function PublicationPage({ params }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-teal-600 bg-teal-600 px-5 py-3 text-[0.9375rem] font-medium text-ivory-50 hover:border-teal-700 hover:bg-teal-700"
               >
-                Read the paper (PDF)<span className="sr-only">, opens in a new tab</span> <span aria-hidden="true">↗</span>
+                Read the paper (PDF)<span className="sr-only">, opens in a new tab</span> <ExternalIcon />
               </a>
             )}
             <a href="#cite" className="inline-flex items-center border border-forest-900 px-5 py-3 text-[0.9375rem] font-medium text-forest-900 hover:bg-forest-900 hover:text-ivory-50">
@@ -143,7 +143,7 @@ export default async function PublicationPage({ params }) {
                     ))}
                   </ul>
                   <p className="label mt-6 text-forest-500">Techniques</p>
-                  <p className="mt-2 text-forest-700">{study.methods.join(" · ")}</p>
+                  <p className="mt-2 text-forest-700">{study.methods.join(", ")}</p>
                 </section>
               )}
               {study.outcomes?.length > 0 && (

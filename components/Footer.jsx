@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { DownloadIcon, ExternalIcon } from "@/components/ui/primitives";
 import { primaryNav, baseCoordinates } from "@/lib/site";
 
 const explore = [
@@ -21,7 +22,7 @@ export default function Footer() {
               analysis for safer infrastructure and better-informed decisions.
             </p>
             <p className="label mt-6 text-sage-300">
-              {baseCoordinates.lat.toFixed(2)}° N · {baseCoordinates.lon.toFixed(2)}° E — {profile.location}
+              {baseCoordinates.lat.toFixed(2)}° N, {baseCoordinates.lon.toFixed(2)}° E. {profile.location}
             </p>
           </div>
 
@@ -64,14 +65,14 @@ export default function Footer() {
               </li>
               <li>
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-ivory-50/90 hover:text-sage-300">
-                  LinkedIn <span aria-hidden="true">↗</span>
+                  LinkedIn <ExternalIcon />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               {profile.cvUrl && (
                 <li>
                   <a href={profile.cvUrl} download className="text-ivory-50/90 hover:text-sage-300">
-                    Download CV <span aria-hidden="true">↓</span>
+                    Download CV <DownloadIcon />
                   </a>
                 </li>
               )}
@@ -82,7 +83,7 @@ export default function Footer() {
         <div className="mt-14 flex flex-col gap-3 border-t border-forest-700 pt-6 text-sm text-forest-300 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {profile.name}</p>
           <p>
-            {profile.necRegistration.council} · Registration No.{" "}
+            {profile.necRegistration.council}, Registration No.{" "}
             {profile.necRegistration.number.replace(/\D/g, "")}
           </p>
         </div>

@@ -17,11 +17,11 @@ export const projects = [
     role: "Hydrological Analysis, Flood Inundation Mapping and Flood Risk Assessment",
     shortRole: "Engineer – Flood Control and DRR",
     client: "YEC / JICA",
-    partner: "Yachiyo Engineering Co., Ltd. · JICA-funded",
+    partner: "Yachiyo Engineering Co., Ltd., JICA-funded",
     organization: "Yachiyo Engineering Co., Ltd.",
     developmentPartner: "JICA",
     year: "2023–Present",
-    period: "Ongoing · at Yachiyo since Nov 2023",
+    period: "Ongoing, at Yachiyo since Nov 2023",
     status: "Ongoing",
     location: "Biratnagar, Nepal",
     locationIds: ["biratnagar"],
@@ -30,7 +30,7 @@ export const projects = [
     description:
       "Hydrological analyses, rainfall-runoff modelling, flood frequency analysis, and flood inundation mapping using hydrodynamic models and GIS tools to inform flood risk assessment and control planning for a major river basin.",
     significance:
-      "Hydrological analysis, rainfall-runoff modelling and hydrodynamic flood inundation mapping that turn basin data into planning-ready hazard maps for government and donor stakeholders — reviewed with DWRI, NDRRMA and DHM.",
+      "Hydrological analysis, rainfall-runoff modelling and hydrodynamic flood inundation mapping that turn basin data into planning-ready hazard maps for government and donor stakeholders, reviewed with DWRI, NDRRMA and DHM.",
     problem:
       "Flood control planning for a major river basin needs defensible answers to two questions: how large are the floods the basin should plan for, and which areas do they reach? Those answers have to be reviewed and adopted by the government agencies responsible for water resources, disaster risk and hydrometeorology.",
     contribution: [
@@ -74,7 +74,7 @@ export const projects = [
     description:
       "Led the evaluation of six donor-funded projects across disaster recovery, agricultural livelihood, disability inclusion, and flood response, covering evaluation design, field assessments, stakeholder consultations, and performance review.",
     significance:
-      "Led a team assessing six donor-funded projects — disaster recovery, livelihoods, disability inclusion and flood response — for relevance, effectiveness, efficiency, sustainability and impact.",
+      "Led a team assessing six donor-funded projects (disaster recovery, livelihoods, disability inclusion and flood response) for relevance, effectiveness, efficiency, sustainability and impact.",
     problem:
       "Donor-funded projects in disaster recovery, livelihoods, disability inclusion and flood response need independent evidence on whether they were relevant, effective, efficient and sustainable — assessed against the Social Welfare Council's guidelines and each evaluation's Terms of Reference.",
     contribution: [
@@ -94,10 +94,10 @@ export const projects = [
     role: "Technical Support and Coordination (TSC) Agent",
     shortRole: "TSC Agent",
     client: "UNOPS / Government of India",
-    partner: "Rolling Plans Pvt. Ltd – UNOPS · Government of India-funded reconstruction",
+    partner: "Rolling Plans Pvt. Ltd – UNOPS, Government of India-funded reconstruction",
     programme: "Socio-Technical Facilitation Consultation (STFC) Project",
     organization: "Rolling Plans Pvt. Ltd",
-    developmentPartner: "UNOPS · Government of India",
+    developmentPartner: "UNOPS, Government of India",
     year: "2020",
     period: "Feb 2020 – Jan 2021",
     status: "Completed",
@@ -130,7 +130,7 @@ export const projects = [
     role: "Civil Engineer",
     shortRole: "Civil Engineer",
     client: "USAID",
-    partner: "MRB and Associates · USAID NRSEP",
+    partner: "MRB and Associates, USAID NRSEP",
     organization: "MRB and Associates",
     developmentPartner: "USAID",
     programme: "Nepal Reconstruction Engineering Services Project (NRSEP)",
@@ -164,10 +164,10 @@ export const projects = [
     role: "MSc research (Disaster Risk Management)",
     shortRole: "Researcher",
     client: "Institute of Engineering, Pulchowk Campus",
-    partner: "MSc thesis · IOE, Tribhuvan University",
+    partner: "MSc thesis, IOE, Tribhuvan University",
     organization: "Institute of Engineering, Pulchowk Campus (Tribhuvan University)",
     year: "2022–2024",
-    period: "MSc 2022–2024 · published 2023",
+    period: "MSc 2022–2024, published 2023",
     status: "Published",
     location: "Dakchinkali Municipality, Kathmandu",
     locationIds: ["dakchinkali"],
@@ -273,7 +273,7 @@ export const projects = [
     role: "Civil Engineer",
     shortRole: "Civil Engineer",
     client: "UNDP",
-    partner: "MRB and Associates · UNDP",
+    partner: "MRB and Associates, UNDP",
     organization: "MRB and Associates",
     developmentPartner: "UNDP",
     year: "2017–2019",

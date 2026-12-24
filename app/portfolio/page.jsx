@@ -22,14 +22,12 @@ export default function PortfolioPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }])} />
       <PageIntro
-        label="Portfolio"
         title="Engineering and risk work across Nepal."
-        lead="Civil and structural engineering, infrastructure delivery, solid waste management, post-earthquake reconstruction, flood control planning, seismic risk assessment and programme evaluation — from Surkhet in the west to Biratnagar in the east."
+        lead="Civil and structural engineering, infrastructure delivery, solid waste management, post-earthquake reconstruction, flood control planning, seismic risk assessment and programme evaluation, from Surkhet in the west to Biratnagar in the east."
       />
 
       <Section id="project-map" labelledBy="map-title" className="scroll-mt-16">
         <SectionHeader
-          index="01"
           label="Project map"
           id="map-title"
           title="Where the work happened"
@@ -41,15 +39,15 @@ export default function PortfolioPage() {
       </Section>
 
       <Section tone="alt" labelledBy="cases-title">
-        <SectionHeader index="02" label="Case studies" id="cases-title" title={`${projects.length} assignments and research projects`} />
+        <SectionHeader label="Case studies" id="cases-title" title={`${projects.length} assignments and research projects`} />
         <ol className="mt-10 border-b border-line">
-          {projects.map((p, i) => (
+          {projects.map((p) => (
             <li key={p.slug} id={p.slug} className="scroll-mt-28 border-t border-line">
               <article className="grid gap-4 py-8 lg:grid-cols-12 lg:gap-12 lg:py-10">
                 <div className="lg:col-span-3">
                   <Label className="flex items-center gap-2 text-forest-700">
                     <span className="h-2 w-2 rounded-full" style={{ background: categoryByLabel[p.category]?.color }} aria-hidden="true" />
-                    {String(i + 1).padStart(2, "0")} · {p.category}
+                    {p.category}
                   </Label>
                   <p className="label mt-2 text-forest-500">{p.period}</p>
                 </div>

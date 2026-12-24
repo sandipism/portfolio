@@ -232,7 +232,7 @@ export default function ContactForm() {
         <Field id="message" label="Message" error={errors.message} hint={`At least ${MIN_MESSAGE} characters.`}>
           <textarea id="cf-message" name="message" rows={7} maxLength={MAX_MESSAGE} value={form.message} onChange={onChange} required aria-invalid={!!errors.message || undefined} aria-describedby={`cf-message-hint${errors.message ? " cf-message-error" : ""}`} className={inputCls(errors.message)} />
         </Field>
-        <p className="mt-1.5 text-right font-mono text-xs text-forest-500" aria-hidden="true">{remaining} characters left</p>
+        <p className="mt-1.5 text-right text-sm tabular-nums text-forest-500" aria-hidden="true">{remaining} characters left</p>
       </div>
 
       {/* Honeypot: hidden from people and assistive tech. */}
@@ -241,8 +241,8 @@ export default function ContactForm() {
         <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} />
       </div>
 
-      <button type="submit" disabled={sending} aria-disabled={sending} className="group mt-6 inline-flex min-h-11 items-center gap-2 border border-teal-600 bg-teal-600 px-6 py-2.5 font-medium text-ivory-50 transition-colors hover:border-teal-700 hover:bg-teal-700 disabled:cursor-wait disabled:opacity-70">
-        {sending ? "Sending…" : endpoint ? "Send message" : "Compose email"} <span className="arrow" aria-hidden="true">→</span>
+      <button type="submit" disabled={sending} aria-disabled={sending} className="group mt-6 inline-flex min-h-11 items-center gap-2 border border-teal-600 bg-teal-600 px-6 py-2.5 font-medium text-ivory-50 transition-colors active:translate-y-px hover:border-teal-700 hover:bg-teal-700 disabled:cursor-wait disabled:opacity-70">
+        {sending ? "Sending…" : endpoint ? "Send message" : "Compose email"}
       </button>
     </form>
   );

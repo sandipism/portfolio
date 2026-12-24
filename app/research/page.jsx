@@ -39,7 +39,6 @@ export default function ResearchPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research & Insights", path: "/research" }])} />
       <PageIntro
-        label="Research & Insights"
         title="Evidence for decisions about hazards and infrastructure."
         lead="Peer-reviewed research is listed separately from independent technical articles, which are the author's own analysis of recent events and have not been peer reviewed."
       />

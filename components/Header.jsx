@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile } from "@/data/profile";
+import { DownloadIcon } from "@/components/ui/primitives";
 import { primaryNav, isActive } from "@/lib/site";
 
 export default function Header() {
@@ -41,8 +42,8 @@ export default function Header() {
           <span className="font-display text-[1.0625rem] font-bold tracking-tight text-forest-900">
             Sandip Acharya
           </span>
-          <span className="label mt-1 text-[0.625rem] text-forest-500">
-            Disaster Risk · Flood · GIS
+          <span className="mt-1.5 text-xs text-forest-500">
+            Disaster risk, flood and GIS
           </span>
         </Link>
 
@@ -72,7 +73,7 @@ export default function Header() {
                 download
                 className="inline-flex min-h-10 items-center gap-2 border border-forest-900 px-4 text-sm font-medium text-forest-900 transition-colors hover:bg-forest-900 hover:text-ivory-50"
               >
-                Download CV <span aria-hidden="true">↓</span>
+                Download CV <DownloadIcon />
               </a>
             </li>
           )}
@@ -99,7 +100,7 @@ export default function Header() {
 
       <div id="mobile-menu" hidden={!open} className="border-t border-line bg-ivory-50 lg:hidden">
         <ul className="mx-auto max-w-site px-5 py-3 sm:px-8">
-          {primaryNav.map((item, i) => {
+          {primaryNav.map((item) => {
             const active = isActive(item.href, pathname);
             return (
               <li key={item.href} className="border-b border-line last:border-0">
@@ -110,9 +111,6 @@ export default function Header() {
                     active ? "font-semibold text-teal-600" : "text-forest-900"
                   }`}
                 >
-                  <span className="label w-6 text-forest-500" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   {item.label}
                 </Link>
               </li>
@@ -125,7 +123,7 @@ export default function Header() {
                 download
                 className="flex min-h-11 items-center justify-center gap-2 bg-teal-600 px-4 text-sm font-medium text-ivory-50"
               >
-                Download CV <span aria-hidden="true">↓</span>
+                Download CV <DownloadIcon />
               </a>
             </li>
           )}

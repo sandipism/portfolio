@@ -68,9 +68,8 @@ export default function AboutPage() {
         ]}
       />
       <PageIntro
-        label="About"
         title="An engineer across the infrastructure and risk cycle."
-        lead="Civil and structural engineering, infrastructure delivery, solid waste management, post-earthquake reconstruction, flood control planning, disaster risk reduction, evaluation, GIS and research — one practice, built project by project since 2017."
+        lead="Civil and structural engineering, infrastructure delivery, solid waste management, post-earthquake reconstruction, flood control planning, disaster risk reduction, evaluation, GIS and research: one practice, built project by project since 2017."
       />
 
       {/* Biography */}
@@ -81,9 +80,9 @@ export default function AboutPage() {
             <div className="space-y-6 text-[1.125rem] leading-[1.75] text-forest-700">
               <p className="text-xl leading-relaxed text-forest-900 sm:text-[1.375rem]">
                 I am a civil engineer based in Kathmandu. My work spans the life of
-                infrastructure — designing and building it, keeping it safe from earthquakes
+                infrastructure: designing and building it, keeping it safe from earthquakes
                 and floods, rebuilding after disasters and checking whether programmes
-                delivered — with geospatial analysis and research running through all of it.
+                delivered, with geospatial analysis and research running through all of it.
               </p>
               <p>
                 I began in 2017 at MRB and Associates, two years after the Gorkha earthquake, in
@@ -158,15 +157,14 @@ export default function AboutPage() {
 
       {/* Specialisations */}
       <Section tone="alt" labelledBy="spec-title">
-        <SectionHeader index="01" label="Specialisations" id="spec-title" title="Four connected areas of practice" />
+        <SectionHeader label="Specialisations" id="spec-title" title="Four connected areas of practice" />
         <p className="mt-8 max-w-4xl font-mono text-[0.8125rem] leading-relaxed text-forest-700">
-          {breadth.join("  ·  ")}
+          {breadth.join(", ")}
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {expertise.map((a, i) => (
+          {expertise.map((a) => (
             <li key={a.id} className="border-t border-forest-900 pt-5">
-              <span className="label text-earth-700">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 text-lg font-semibold text-forest-900">{a.title}</h3>
+              <h3 className="text-lg font-semibold text-forest-900">{a.title}</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-forest-700">{a.summary}</p>
             </li>
           ))}
@@ -175,7 +173,7 @@ export default function AboutPage() {
 
       {/* Career */}
       <Section id="experience" labelledBy="exp-title" className="scroll-mt-16">
-        <SectionHeader index="02" label="Career" id="exp-title" title="Professional experience" lead="Roles listed with what I did and, where written up, a link to the case study." />
+        <SectionHeader label="Career" id="exp-title" title="Professional experience" lead="Roles listed with what I did and, where written up, a link to the case study." />
         <div className="mt-10">
           <CareerTimeline items={experience} />
         </div>
@@ -191,7 +189,7 @@ export default function AboutPage() {
                   <h3 className="text-xl font-semibold leading-snug text-forest-900">{r.title}</h3>
                   <p className="mt-1 text-[0.9375rem] font-medium text-teal-700">
                     {r.employer}
-                    {r.project && <span className="font-normal text-forest-700"> · {r.project}</span>}
+                    {r.project && <span className="font-normal text-forest-700">, {r.project}</span>}
                   </p>
                   <ul className={`max-w-[46rem] space-y-2.5 ${r.bullets.length ? "mt-5" : ""}`}>
                     {r.bullets.map((b) => (
@@ -220,7 +218,7 @@ export default function AboutPage() {
 
       {/* Education & registration */}
       <Section id="education" tone="alt" labelledBy="edu-title" className="scroll-mt-16">
-        <SectionHeader index="03" label="Education & registration" id="edu-title" title="Qualifications" />
+        <SectionHeader label="Education & registration" id="edu-title" title="Qualifications" />
         <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
           {education.map((e) => (
             <article key={e.degree} className="border-t border-forest-900 pt-5">
@@ -240,7 +238,7 @@ export default function AboutPage() {
               {e.coursework && (
                 <p className="mt-4 text-[0.9375rem] leading-relaxed text-forest-700">
                   <span className="label mb-1 block text-teal-600">Relevant coursework</span>
-                  {e.coursework.join(" · ")}
+                  {e.coursework.join(", ")}
                 </p>
               )}
             </article>
@@ -249,7 +247,7 @@ export default function AboutPage() {
             <p className="label text-forest-500">Professional registration</p>
             <h3 className="mt-2 text-lg font-semibold text-forest-900">{profile.necRegistration.title}</h3>
             <p className="mt-1 text-[0.9375rem] text-forest-700">
-              {profile.necRegistration.council} · {profile.necRegistration.number}
+              {profile.necRegistration.council}, {profile.necRegistration.number}
             </p>
           </article>
         </div>
@@ -257,7 +255,7 @@ export default function AboutPage() {
 
       {/* Capabilities */}
       <Section id="capabilities" labelledBy="cap-title" className="scroll-mt-16">
-        <SectionHeader index="04" label="Technical capabilities" id="cap-title" title="Methods and tools" lead="Grouped by purpose. No proficiency bars — the case studies show how each is used." />
+        <SectionHeader label="Technical capabilities" id="cap-title" title="Methods and tools" lead="Grouped by purpose. No proficiency bars; the case studies show how each is used." />
         <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="border-t border-forest-900 pt-5 sm:col-span-2 lg:col-span-2">
             <h3 className="label text-teal-600">Analytical methods</h3>

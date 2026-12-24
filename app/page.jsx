@@ -10,6 +10,7 @@ import {
   ArrowLink,
   MetaList,
   Figure,
+  ExternalIcon,
 } from "@/components/ui/primitives";
 import { profile } from "@/data/profile";
 import { expertise } from "@/data/expertise";
@@ -152,7 +153,7 @@ export default function HomePage() {
               )}
             </div>
             <p className="mt-10 text-[0.9375rem] text-forest-500">
-              {profile.necRegistration.title}, {profile.necRegistration.council} · {profile.location}
+              {profile.necRegistration.title}, {profile.necRegistration.council}, {profile.location}
             </p>
           </div>
 
@@ -199,7 +200,7 @@ export default function HomePage() {
               {
                 term: "Registration",
                 value: `${profile.necRegistration.title.replace("Registered ", "")}`,
-                detail: `${profile.necRegistration.council} · No. ${profile.necRegistration.number.replace(/\D/g, "")}`,
+                detail: `${profile.necRegistration.council}, No. ${profile.necRegistration.number.replace(/\D/g, "")}`,
               },
               {
                 term: "Education",
@@ -213,7 +214,7 @@ export default function HomePage() {
               },
               {
                 term: "Research",
-                value: `${publications.length} conference paper · ${posts.length} technical articles`,
+                value: `${publications.length} conference paper, ${posts.length} technical articles`,
                 detail: "Seismic vulnerability, floods, Himalayan cascading hazards",
               },
             ].map((c, i) => (
@@ -233,7 +234,7 @@ export default function HomePage() {
           </dl>
           <p className="border-t border-line py-5 text-sm text-forest-500">
             <span className="label mr-3 text-forest-700">Programme contexts</span>
-            JICA · UNDP · USAID (NRSEP) · UNOPS · Government of India reconstruction programme · Social Welfare Council of Nepal
+            JICA, UNDP, USAID (NRSEP), UNOPS, Government of India reconstruction programme, Social Welfare Council of Nepal
           </p>
         </Container>
       </section>
@@ -241,29 +242,27 @@ export default function HomePage() {
       {/* ───────────────────────── EXPERTISE ───────────────────────── */}
       <Section id="expertise" labelledBy="expertise-title">
         <SectionHeader
-          index="01"
           label="Expertise"
           id="expertise-title"
           title="Four areas where engineering meets risk."
-          lead="Each area connects field engineering with data and analysis — and with work you can read or use on this site."
+          lead="Each area connects field engineering with data and analysis, and with work you can read or use on this site."
         />
         <div className="mt-12 grid lg:mt-16 lg:grid-cols-12 lg:gap-12">
           <Photo id="river-bamboo-works" sizes="(min-width: 1024px) 55vw, 100vw" className="lg:col-span-7 lg:col-start-4" />
         </div>
         <ol className="mt-12 border-b border-line lg:mt-16">
-          {expertise.map((area, i) => (
+          {expertise.map((area) => (
             <li key={area.id} id={area.id} className="border-t border-line">
               <Reveal className="grid gap-5 py-9 lg:grid-cols-12 lg:gap-12 lg:py-11">
-                <div className="flex items-baseline gap-4 lg:col-span-3 lg:block">
-                  <span className="label text-earth-700">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="text-[1.375rem] font-semibold leading-tight text-forest-900 lg:mt-3 lg:text-2xl">
+                <div className="lg:col-span-3">
+                  <h3 className="text-[1.375rem] font-semibold leading-tight text-forest-900 lg:text-2xl">
                     {area.title}
                   </h3>
                 </div>
                 <div className="lg:col-span-5">
                   <p className="text-[1.0625rem] leading-relaxed text-forest-700">{area.summary}</p>
-                  <p className="mt-4 font-mono text-[0.8125rem] leading-relaxed text-forest-500">
-                    {area.capabilities.join("  ·  ")}
+                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-forest-500">
+                    {area.capabilities.join(", ")}
                   </p>
                 </div>
                 <div className="lg:col-span-4">
@@ -272,7 +271,6 @@ export default function HomePage() {
                     {area.related.map((r) => (
                       <li key={r.href}>
                         <SmartLink href={r.href} className="group inline-flex items-baseline gap-2 text-[0.9375rem] text-teal-600 hover:text-teal-700">
-                          <span className="arrow text-forest-500" aria-hidden="true">→</span>
                           <span className="underline decoration-teal-600/30 underline-offset-[0.22em] group-hover:decoration-teal-700">{r.label}</span>
                         </SmartLink>
                       </li>
@@ -288,7 +286,6 @@ export default function HomePage() {
       {/* ───────────────────────── SELECTED WORK ───────────────────────── */}
       <Section id="selected-work" tone="alt" labelledBy="work-title">
         <SectionHeader
-          index="02"
           label="Selected work"
           id="work-title"
           title="From flood control planning to post-earthquake recovery."
@@ -329,8 +326,7 @@ export default function HomePage() {
         <Container className="relative py-16 sm:py-20 lg:py-24">
           <SectionHeader
             dark
-            index="03"
-            label="Featured innovation · GeoLab"
+            label="GeoLab"
             id="terrascope-title"
             title="TerraScope: what is this land suitable for, and why?"
           />
@@ -386,7 +382,6 @@ export default function HomePage() {
       {/* ───────────────────────── RESEARCH & INSIGHTS ───────────────────────── */}
       <Section id="research" labelledBy="research-title">
         <SectionHeader
-          index="04"
           label="Research & insights"
           id="research-title"
           title="Evidence on Himalayan hazards, floods and safer buildings."
@@ -409,7 +404,7 @@ export default function HomePage() {
                   />
                 )}
                 <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <Label className="text-teal-600">Article · {lead.category}</Label>
+                  <Label className="text-teal-600">{lead.category} article</Label>
                   <time dateTime={lead.date} className="label text-forest-500">
                     {lead.formattedDate}
                   </time>
@@ -452,8 +447,8 @@ export default function HomePage() {
                       {pub.title}
                     </h3>
                     <p className="mt-2 text-sm leading-snug text-forest-500">
-                      {pub.authors.join(", ")} · <cite className="not-italic">{pub.venue}</cite>, pp. {pub.pages}
-                      <span aria-hidden="true"> ↗</span>
+                      {pub.authors.join(", ")}. <cite className="not-italic">{pub.venue}</cite>, pp. {pub.pages}
+                      <ExternalIcon className="ml-1.5" />
                       <span className="sr-only"> (PDF, opens in a new tab)</span>
                     </p>
                   </a>
@@ -468,10 +463,7 @@ export default function HomePage() {
       <Section id="collaborate" tone="alt" labelledBy="collab-title">
         <div className="grid gap-12 border-t border-forest-900 pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <Label className="text-teal-600">
-              <span aria-hidden="true">05 — </span>Work together
-            </Label>
-            <h2 id="collab-title" className="mt-5 text-[1.75rem] font-semibold leading-[1.15] text-forest-900 sm:text-4xl">
+            <h2 id="collab-title" className="text-[1.75rem] font-semibold leading-[1.15] text-forest-900 sm:text-4xl">
               Have a risk question that needs engineering and evidence?
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">

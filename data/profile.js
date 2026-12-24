@@ -11,7 +11,7 @@ export const profile = {
   // Set to a file in /public (e.g. "/cv/sandip-acharya-cv.pdf") to show the
   // "Download CV" actions across the site. Left empty until a current CV exists.
   cvUrl: null,
-  positioning: "Civil Engineering · Disaster Risk · Geospatial Intelligence",
+  positioning: "Civil engineering, disaster risk and geospatial intelligence",
   practiceSince: 2017,
   nationality: "Nepali",
   necRegistration: {

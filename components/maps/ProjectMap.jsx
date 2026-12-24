@@ -178,15 +178,15 @@ export default function ProjectMap({ data, mode = "full", className = "" }) {
           (p) => `<li>
             <span class="pm-cat"><i style="background:${p.color}"></i>${esc(p.category)}</span>
             <strong>${esc(p.title)}</strong>
-            <span>${esc(p.organization)}${p.developmentPartner ? ` · ${esc(p.developmentPartner)}` : ""}</span>
-            ${p.role || p.period ? `<span>${[p.role, p.period].filter(Boolean).map(esc).join(" · ")}</span>` : ""}
-            <a href="${esc(p.href)}">${p.href.startsWith("/blog") ? "Read article" : "View case study"} →</a>
+            <span>${esc(p.organization)}${p.developmentPartner ? `, ${esc(p.developmentPartner)}` : ""}</span>
+            ${p.role || p.period ? `<span>${[p.role, p.period].filter(Boolean).map(esc).join(", ")}</span>` : ""}
+            <a href="${esc(p.href)}">${p.href.startsWith("/blog") ? "Read article" : "View case study"}</a>
           </li>`
         )
         .join("");
       const popup = `<div class="pm-popup">
         <p class="pm-loc">${esc(pt.name)}</p>
-        <p class="pm-note">${pt.base ? "Professional base · " : ""}${esc(pt.precisionNote)}</p>
+        <p class="pm-note">${pt.base ? "Professional base. " : ""}${esc(pt.precisionNote)}</p>
         ${items ? `<ul>${items}</ul>` : ""}
       </div>`;
 
@@ -314,7 +314,7 @@ export default function ProjectMap({ data, mode = "full", className = "" }) {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="pm-cluster-mini" aria-hidden="true">3</span>
-                  Nearby places grouped — zoom in or click
+                  Nearby places grouped: zoom in or click
                 </li>
               </ul>
               <p className="mt-3 text-xs leading-relaxed text-forest-500">
@@ -336,7 +336,7 @@ export default function ProjectMap({ data, mode = "full", className = "" }) {
                       <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: p.color }} aria-hidden="true" />
                       <span className="text-[0.9375rem] font-medium leading-snug text-forest-900">
                         {p.title}
-                        <span className="block text-sm font-normal text-forest-500">{places.join(" · ")}</span>
+                        <span className="block text-sm font-normal text-forest-500">{places.join(", ")}</span>
                       </span>
                     </button>
                     <a href={p.href} className="link mb-3 ml-[2.125rem] mt-1 inline-block text-sm">

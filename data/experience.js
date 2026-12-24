@@ -3,7 +3,7 @@ export const experience = [
     title: "Engineer – Flood Control and DRR",
     // Start shown is the Yachiyo tenure (Nov 2023). The flood project's own
     // start month is unconfirmed, so the label says so (OWNER_REVIEW.md, A3).
-    period: "Present · at Yachiyo since Nov 2023",
+    period: "Present, at Yachiyo since Nov 2023",
     start: "2023-11",
     end: null,
     caseStudy: "river-basin-flood-control-master-plan",

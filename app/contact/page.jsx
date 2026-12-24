@@ -2,7 +2,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import PageIntro from "@/components/layout/PageIntro";
 import ContactForm from "@/components/ContactForm";
-import { Section, Label } from "@/components/ui/primitives";
+import { Section, ExternalIcon } from "@/components/ui/primitives";
 import { profile } from "@/data/profile";
 import { enquiryTypes } from "@/data/contact";
 
@@ -18,14 +18,13 @@ export default function ContactPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <PageIntro
-        label="Contact"
         title="Let’s talk about risk, resilience and evidence."
         lead="Tell me about the problem, the place and the decision it needs to support."
       />
       <Section>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <h2 className="label text-teal-600">What I can help with</h2>
+            <h2 className="text-2xl font-semibold text-forest-900">What I can help with</h2>
             <dl className="mt-5 border-b border-line">
               {enquiryTypes.filter((t) => t.detail).map((t) => (
                 <div key={t.id} className="border-t border-line py-5">
@@ -38,7 +37,7 @@ export default function ContactPage() {
               ))}
             </dl>
 
-            <h2 className="label mt-10 text-teal-600">Direct</h2>
+            <h2 className="mt-12 text-2xl font-semibold text-forest-900">Contact details</h2>
             <ul className="mt-4 space-y-3 text-[0.9375rem]">
               <li>
                 <span className="label mr-3 inline-block w-20 text-forest-500">Email</span>
@@ -51,18 +50,18 @@ export default function ContactPage() {
               <li>
                 <span className="label mr-3 inline-block w-20 text-forest-500">LinkedIn</span>
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link">
-                  Profile<span className="sr-only"> (opens in a new tab)</span> ↗
+                  Profile<span className="sr-only"> (opens in a new tab)</span> <ExternalIcon />
                 </a>
               </li>
               <li>
                 <span className="label mr-3 inline-block w-20 text-forest-500">Based</span>
-                <span className="text-forest-900">{profile.location} · UTC+05:45</span>
+                <span className="text-forest-900">{profile.location} (UTC+05:45)</span>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">
-            <Label as="h2" className="mb-4 text-teal-600">Send a message</Label>
+            <h2 className="mb-5 text-2xl font-semibold text-forest-900">Send a message</h2>
             <ContactForm />
           </div>
         </div>

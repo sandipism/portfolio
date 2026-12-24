@@ -45,11 +45,11 @@ export default function TerraScopePage() {
   return (
     <>
       <JsonLd data={[jsonLd, breadcrumbLd([{ name: "Home", path: "/" }, { name: "GeoLab", path: "/geolab" }, { name: "TerraScope", path: "/terrascope" }])]} />
-      <PageIntro label="GeoLab · TerraScope" title="What is this land suitable for, and why?" lead={app.description}>
+      <PageIntro label="TerraScope" title="What is this land suitable for, and why?" lead={app.description}>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <ButtonLink href={app.launchHref}>Launch TerraScope</ButtonLink>
           <p className="text-[0.9375rem] text-forest-500">
-            Free · runs in your browser{version ? ` · version ${version}` : ""}
+            Free, runs in your browser{version ? `, version ${version}` : ""}
           </p>
         </div>
       </PageIntro>
@@ -57,7 +57,7 @@ export default function TerraScopePage() {
       <Section>
         <a
           href={app.launchHref}
-          className="group block overflow-hidden rounded border border-forest-900/15 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2"
+          className="group block overflow-hidden border border-line transition-colors hover:border-forest-900 focus-visible:outline-2"
           aria-label="Launch TerraScope"
         >
           <img
@@ -67,7 +67,7 @@ export default function TerraScopePage() {
             alt={app.imageAlt}
             width={1440}
             height={900}
-            className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.01]"
+            className="h-auto w-full"
             fetchPriority="high"
           />
         </a>

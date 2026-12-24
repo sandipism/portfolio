@@ -38,11 +38,10 @@ export function Label({ as: Tag = "p", className = "", children }) {
 }
 
 /**
- * Editorial section header: mono index + label, then a heading and optional
- * lead text. `action` renders a right-aligned link on wide screens.
+ * Editorial section header: a side label, then a heading and optional lead
+ * text. `action` renders a right-aligned link on wide screens.
  */
 export function SectionHeader({
-  index,
   label,
   title,
   lead,
@@ -58,7 +57,6 @@ export function SectionHeader({
       }`}
     >
       <Label className={`lg:col-span-3 ${dark ? "text-sage-300" : "text-teal-600"}`}>
-        {index && <span aria-hidden="true">{index} — </span>}
         {label}
       </Label>
       <div className="lg:col-span-9">
@@ -96,6 +94,32 @@ const BUTTON_VARIANTS = {
   ghostLight: "border border-forest-300 text-ivory-50 hover:border-ivory-50",
 };
 
+const iconProps = {
+  viewBox: "0 0 16 16",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.5,
+  strokeLinecap: "square",
+  "aria-hidden": true,
+};
+
+/** Marks links that leave the site or open in a new tab. */
+export function ExternalIcon({ className = "" }) {
+  return (
+    <svg {...iconProps} className={`inline-block h-3.5 w-3.5 shrink-0 ${className}`}>
+      <path d="M5 3.5h7.5V11M12 4 3.5 12.5" />
+    </svg>
+  );
+}
+
+export function DownloadIcon({ className = "" }) {
+  return (
+    <svg {...iconProps} className={`inline-block h-3.5 w-3.5 shrink-0 ${className}`}>
+      <path d="M8 2.5v7M4.5 6.5 8 10l3.5-3.5M3 13.5h10" />
+    </svg>
+  );
+}
+
 /** Link styled as a button. External links open in a new tab with a hint. */
 export function ButtonLink({
   href,
@@ -105,13 +129,11 @@ export function ButtonLink({
   className = "",
   children,
 }) {
-  const cls = `group inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-[0.9375rem] font-medium transition-colors duration-150 ${BUTTON_VARIANTS[variant]} ${className}`;
+  const cls = `group inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-[0.9375rem] font-medium transition-[color,background-color,border-color,translate] duration-150 active:translate-y-px ${BUTTON_VARIANTS[variant]} ${className}`;
   const content = (
     <>
       {children}
-      <span className="arrow" aria-hidden="true">
-        {download ? "↓" : external ? "↗" : "→"}
-      </span>
+      {download ? <DownloadIcon /> : external && <ExternalIcon />}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
     </>
   );
@@ -136,7 +158,7 @@ export function ButtonLink({
   );
 }
 
-/** Inline text link with an arrow, for "View all"-style actions. */
+/** Inline text link for "View all"-style actions. */
 export function ArrowLink({ href, external = false, className = "", children, dark = false }) {
   const cls = `group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-1 underline-offset-[0.22em] ${
     dark
@@ -146,9 +168,7 @@ export function ArrowLink({ href, external = false, className = "", children, da
   const inner = (
     <>
       {children}
-      <span className="arrow no-underline" aria-hidden="true">
-        {external ? "↗" : "→"}
-      </span>
+      {external && <ExternalIcon />}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
     </>
   );
@@ -163,7 +183,7 @@ export function ArrowLink({ href, external = false, className = "", children, da
   );
 }
 
-/** Definition list of mono-labelled metadata (period, location, partner…). */
+/** Definition list of labelled metadata (period, location, partner…). */
 export function MetaList({ items, className = "", dark = false }) {
   const rows = items.filter((i) => i && i.value);
   return (

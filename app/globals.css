@@ -64,6 +64,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  overflow-x: clip;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -72,6 +73,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--color-ivory-50);
   color: var(--color-forest-900);
   font-family: var(--font-sans);
@@ -113,14 +115,25 @@ p {
    Components (non-utility)
    ========================================================================== */
 
-/* Mono metadata label */
+/* Metadata label: body face, a step smaller, sentence case */
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   line-height: 1.4;
+}
+
+/* Hairline relief figure, drawn in the site's own palette */
+[data-hairline].nepal-relief {
+  --hl-plate: var(--color-ivory-50);
+  --hl-edge: var(--color-forest-500);
+  --hl-mid: var(--color-forest-300);
+  --hl-lo: var(--color-ink-600);
+  --hl-hi: var(--color-earth-700);
+  --hl-sw: 1;
+}
+[data-hairline].nepal-relief .hi {
+  fill: var(--color-earth-500);
 }
 
 /* Text link with understated underline */
@@ -135,16 +148,6 @@ p {
 .link:hover {
   color: var(--color-teal-700);
   text-decoration-color: currentColor;
-}
-
-/* Arrow that nudges on hover of its parent .group */
-.arrow {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-.group:hover .arrow,
-.group:focus-visible .arrow {
-  transform: translateX(3px);
 }
 
 /* Faint topographic texture for dark bands (generated contours) */
@@ -385,22 +388,22 @@ p {
   justify-content: center;
   width: 100%;
   height: 100%;
-  border: 2.5px solid #fff;
+  border: 2.5px solid var(--color-ivory-50);
   box-shadow: 0 0 0 1px rgba(16, 42, 48, 0.85);
-  color: #fff;
+  color: var(--color-ivory-50);
   font: 600 11px/1 var(--font-plex-mono), monospace;
 }
 .pm-pin {
   border-radius: 50%;
 }
 .pm-base {
-  background: #334155;
+  background: var(--color-forest-700);
   outline: 3px solid var(--ring, transparent);
   outline-offset: 1px;
 }
 .pm-hl {
   animation: pm-pulse 1.6s ease-out 2;
-  box-shadow: 0 0 0 1px #102a30, 0 0 0 6px rgba(245, 243, 237, 0.9), 0 0 0 8px #102a30;
+  box-shadow: 0 0 0 1px var(--color-forest-900), 0 0 0 6px rgba(245, 243, 237, 0.9), 0 0 0 8px var(--color-forest-900);
 }
 @keyframes pm-pulse {
   0% { transform: scale(1); }
@@ -410,14 +413,14 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .pm-hl { animation: none; }
 }
-.pm-cluster {
+.pm-map .pm-cluster {
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: rgba(16, 42, 48, 0.92);
-  border: 2px solid #f5f3ed;
-  color: #f5f3ed;
+  border: 2px solid var(--color-ivory-50);
+  color: var(--color-ivory-50);
   font: 600 13px/1 var(--font-plex-mono), monospace;
 }
 .pm-cluster-mini {
@@ -427,8 +430,8 @@ p {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #102a30;
-  color: #f5f3ed;
+  background: var(--color-forest-900);
+  color: var(--color-ivory-50);
   font: 600 9px/1 var(--font-plex-mono), monospace;
 }
 .pm-btn {
@@ -445,7 +448,7 @@ p {
 }
 .pm-hint {
   background: rgba(16, 42, 48, 0.85);
-  color: #f5f3ed;
+  color: var(--color-ivory-50);
   padding: 0.2rem 0.5rem;
   font-size: 0.6875rem;
 }
@@ -489,9 +492,7 @@ p {
   display: flex;
   align-items: center;
   gap: 6px;
-  font: 500 0.6875rem/1.3 var(--font-plex-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font: 500 0.75rem/1.3 var(--font-sans);
   color: var(--color-forest-500);
 }
 .pm-popup .pm-cat i {

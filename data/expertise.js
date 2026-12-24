@@ -16,7 +16,7 @@ export const expertise = [
     id: "geospatial-intelligence",
     title: "Geospatial Intelligence",
     summary:
-      "GIS, remote sensing and open geodata for hazard mapping, event reconstruction and site screening — built into tools other people can use.",
+      "GIS, remote sensing and open geodata for hazard mapping, event reconstruction and site screening, built into tools other people can use.",
     capabilities: ["QGIS / ArcGIS", "Google Earth Engine", "SAR processing (SNAP)", "Python"],
     related: [
       { label: "TerraScope land suitability", href: "/terrascope" },
