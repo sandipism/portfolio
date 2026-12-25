@@ -19,8 +19,8 @@ export const stories = [
     alt: "3D terrain of the Kathmandu Valley with its rivers in flood",
   },
   {
-    title: "My work across Nepal",
-    text: "Travel by plane and car to the places I have worked since 2017.",
+    title: "My journey",
+    text: "Follow my work across Nepal, from 2017 to today.",
     action: "Start the journey",
     href: "/about#story-title",
     image: "/images/stories/career.jpg",

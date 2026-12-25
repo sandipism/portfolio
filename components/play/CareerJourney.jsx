@@ -117,8 +117,8 @@ export default function CareerJourney({ afterId }) {
   return (
     <ScrollStory
       steps={cards} labels={labels} scene={scene} afterId={afterId}
-      title="The work, place by place"
-      intro="Scroll to follow my work across Nepal, from 2017 to today. Short trips go by car, long ones by plane, and each district lights up on arrival."
+      title="My journey"
+      intro="Scroll to follow my work across Nepal, from 2017 to today."
       canvasLabel="Flat map of Nepal with a route between the places I have worked. Drag, or use the left and right arrow keys, to move it."
       skip="Skip to the full list of roles"
       more="See every role in detail"
