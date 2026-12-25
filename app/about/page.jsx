@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageIntro from "@/components/layout/PageIntro";
 import CareerTimeline from "@/components/about/CareerTimeline";
+import CareerJourney from "@/components/play/CareerJourney";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, personId } from "@/lib/jsonld";
 import { siteUrl } from "@/lib/metadata";
@@ -170,6 +171,9 @@ export default function AboutPage() {
           ))}
         </ul>
       </Section>
+
+      {/* The same roles as a scroll story */}
+      <CareerJourney afterId="experience" />
 
       {/* Career */}
       <Section id="experience" labelledBy="exp-title" className="scroll-mt-16">

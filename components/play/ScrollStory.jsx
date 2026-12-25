@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { runLoop, prefersStill } from "./loop";
 
@@ -9,13 +10,14 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  * Scroll story over a 3D relief: a sticky scene, and plain-text steps that also
  * read without WebGL.
  *
- * steps: {kicker, title, text, evidence}. labels: {name, look(active)}.
+ * steps: {kicker, title, text, evidence, href, link}. labels: {name, look(active)}.
  * scene: {file, start(canvas, bytes, steps)}; start returns null or
- *   {gl, spots, front, view(step, el), at(from, to, share)}, where at gives
- *   {upto, fx} on the way between two steps.
+ *   {gl, spots, front, view(from, el, to, share), at(from, to, share)}, where at
+ *   gives {upto, fx} on the way between two steps. Optional trail(upto) gives
+ *   {past, now}: finished lines and the one being drawn, as 3D points.
  */
-export default function ScrollStory({ steps, labels, scene, afterId, title, intro, note, canvasLabel, more }) {
-  const canvas = useRef(null), list = useRef(null), tags = useRef([]), front = useRef(null), turn = useRef(0);
+export default function ScrollStory({ steps, labels, scene, afterId, title, intro, note, canvasLabel, more, skip = "Skip to the article" }) {
+  const canvas = useRef(null), list = useRef(null), tags = useRef([]), front = useRef(null), lines = useRef([]), turn = useRef(0);
   const [state, setState] = useState("loading");
   const [active, setActive] = useState(0);
 
@@ -44,7 +46,7 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
         const show = scene.start(el, buf, steps);
         if (!show) { setState("off"); return; }
         gl = show.gl;
-        const still = prefersStill(), view = (i) => show.view(i, el);
+        const still = prefersStill(), view = (...a) => show.view(a[0], el, a[1], a[2]);
         const cur = view(0);
         const lit = show.at(0, 0, 0);
         let drag = null, seen = 0;
@@ -65,7 +67,7 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
           if (i !== seen) { seen = i; turn.current = 0; }
           // Rest at each place while its card is read, then run on to the next.
           const run = clamp((w - i - 0.5) / 0.5, 0, 1), go = run * run * (3 - 2 * run);
-          const goal = view(i), k = still ? 1 : 1 - Math.exp(-dt * 2.6);
+          const goal = view(i, j, still ? 0 : go), k = still ? 1 : 1 - Math.exp(-dt * 2.6);
           goal.yaw += turn.current;
           for (const q of Object.keys(goal)) cur[q] += (goal[q] - cur[q]) * (drag !== null && q === "yaw" ? 0.35 : k);
           const to = show.at(i, j, still ? 0 : go), e = still ? 1 : 1 - Math.exp(-dt * 6);
@@ -74,6 +76,14 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
           gl.draw(cur, lit.upto, still ? 0 : (now / 1000) % 1000, lit.fx);
           const put = (n, p) => { const [x, y] = gl.project(p); n.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; };
           if (show.front) put(front.current, gl.along(lit.upto));
+          if (show.trail) {
+            const { past, now } = show.trail(lit.upto);
+            const flat = (p) => p.map((q) => gl.project(q).map((v) => v.toFixed(1)).join(" ")).join("L");
+            lines.current[0].setAttribute("d", past.map((p) => `M${flat(p)}`).join(""));
+            lines.current[1].setAttribute("d", now.length ? `M${flat(now)}` : "");
+            const [x, y] = now.length ? gl.project(now.at(-1)) : [-99, -99];
+            lines.current[2].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+          }
           tags.current.forEach((n, m) => n && put(n, show.spots[m]));
         });
         stop = () => { halt(); ro.disconnect(); };
@@ -93,7 +103,7 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
         <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-ivory-50/85">
           {intro}
         </p>
-        <a href={`#${afterId}`} className="mt-5 inline-block text-[0.9375rem] font-medium text-sage-300 underline decoration-sage-300/40 underline-offset-4 hover:text-ivory-50">Skip to the article</a>
+        <a href={`#${afterId}`} className="mt-5 inline-block text-[0.9375rem] font-medium text-sage-300 underline decoration-sage-300/40 underline-offset-4 hover:text-ivory-50">{skip}</a>
       </div>
       <div className="relative">
         <div className="sticky top-16 z-10 h-[42svh] overflow-hidden border-b border-forest-700 bg-forest-900 lg:top-[4.5rem] lg:z-0 lg:h-[calc(100svh-4.5rem)] lg:border-0">
@@ -106,6 +116,11 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
           />
           {state === "off" && <div className="topo-texture absolute inset-0 opacity-30" aria-hidden="true" />}
           <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${state === "on" ? "" : "invisible"}`}>
+            <svg className="story-trail">
+              <path ref={(n) => { lines.current[0] = n; }} />
+              <path ref={(n) => { lines.current[1] = n; }} />
+              <circle ref={(n) => { lines.current[2] = n; }} r="5" transform="translate(-99 -99)" />
+            </svg>
             <span ref={front} className="story-front" />
             {labels.map((q, i) => (
               <span key={q.name} ref={(n) => { tags.current[i] = n; }} className={`story-tag ${q.look(active)}`}>
@@ -124,6 +139,11 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
                 <h3 className="mt-2 text-[1.625rem] font-semibold leading-tight">{s.title}</h3>
                 <p className="mt-4 leading-relaxed text-ivory-50/90">{s.text}</p>
                 {s.evidence && <p className="mt-4 text-sm leading-snug text-forest-300">{s.evidence}</p>}
+                {s.href && (
+                  <Link href={s.href} className="mt-4 inline-block text-[0.9375rem] font-medium text-sage-300 underline decoration-sage-300/40 underline-offset-4 hover:text-ivory-50">
+                    {s.link}<span className="sr-only">: {s.title}</span>
+                  </Link>
+                )}
                 {i === steps.length - 1 && (
                   <a href={`#${afterId}`} className="mt-5 inline-flex min-h-11 items-center bg-ivory-50 px-5 font-medium text-forest-900 hover:bg-ivory-200">{more}</a>
                 )}

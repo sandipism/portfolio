@@ -622,6 +622,40 @@ p {
   color: var(--color-forest-900);
   background: var(--color-ivory-50);
 }
+.story-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #f0c07a;
+  stroke-linecap: round;
+}
+.story-trail path {
+  stroke-width: 2.25;
+  opacity: 0.8;
+}
+.story-trail path + path {
+  stroke-width: 3.5;
+  opacity: 1;
+}
+.story-trail circle {
+  fill: var(--color-ivory-50);
+  stroke-width: 3;
+}
+.story-tag.is-left > span {
+  left: auto;
+  right: 12px;
+}
+.story-tag.is-low > span {
+  bottom: auto;
+  top: 6px;
+}
+@media (max-width: 1023px) {
+  .story-tag.is-minor > span {
+    visibility: hidden;
+  }
+}
 /* Spray at the front of the flood */
 .story-front::before,
 .story-front::after {
