@@ -64,7 +64,7 @@ Traditional flood management often focuses on drainage channels, embankments, an
 
 Wetland conservation, urban green spaces, rainwater infiltration systems, river corridor restoration, and watershed rehabilitation can help reduce runoff, improve water retention, and enhance resilience. The September 2024 flood serves as a reminder that working with natural systems can be just as important as building new infrastructure.
 
-![Floodwater and river response in the Kathmandu Valley, September 2024](/images/blog/kathmandu-flood-4.jpg)
+![Rainfall forecast map for Nepal, 29 September 2024](/images/blog/kathmandu-flood-4.jpg)
 
 ## Looking Forward
 
