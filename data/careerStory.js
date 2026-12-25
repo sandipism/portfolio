@@ -10,7 +10,7 @@ export const careerSteps = [
     href: "/portfolio/seismic-vulnerability-schools-health-posts",
   },
   {
-    kicker: "2017 to 2019, Surkhet", at: ["surkhet"], title: "A safer office in the west",
+    kicker: "A short assignment, Surkhet", at: ["surkhet"], title: "A safer office in the west",
     text: "Also with MRB and Associates, I carry out the seismic assessment and retrofit design for a UNDP field office.",
     href: "/portfolio/seismic-assessment-undp-field-office-surkhet",
   },
@@ -26,7 +26,7 @@ export const careerSteps = [
   },
   {
     kicker: "2021 to 2023, Kathmandu Valley", at: ["valley"], title: "Getting buildings built",
-    text: "As project engineer at Lattice Design and Developers, I manage delivery of a mental health facility for Koshish in Pharping, and residential and other projects in Chandragiri.",
+    text: "As project engineer at Lattice Design and Developers, I manage delivery of a mental health facility for Koshish in Pharping, and residential and other projects in Chandragiri, including Balambu.",
     href: "/portfolio/institutional-infrastructure-delivery",
   },
   {
@@ -45,8 +45,8 @@ export const careerSteps = [
     href: "/portfolio/river-basin-flood-control-master-plan",
   },
   {
-    kicker: "May to July 2026, Pokhara and Kawasoti", at: ["pokhara", "kawasoti"], title: "Did the projects work?",
-    text: "For the Social Welfare Council, I lead the independent evaluation of six donor-funded projects, from field visits and interviews to findings and recommendations.",
+    kicker: "May to July 2026, Pokhara to Kawasoti", at: ["pokhara", "kawasoti"], title: "Did the projects work?",
+    text: "For the Social Welfare Council, I lead an independent evaluation of DRR projects, with field visits and interviews in Pokhara, Kawasoti and Madhyabindu.",
     href: "/portfolio/independent-evaluation-donor-funded-projects",
   },
   {

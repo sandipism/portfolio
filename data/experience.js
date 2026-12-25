@@ -42,7 +42,7 @@ export const experience = [
     caseStudy: "independent-evaluation-donor-funded-projects",
     employer: "Social Welfare Council (SWC)",
     project: null,
-    location: "Pokhara and Kawasoti (fieldwork)",
+    location: "Pokhara, Kawasoti and Madhyabindu (fieldwork)",
     bullets: [
       "Led evaluation design, field assessments, stakeholder consultations, beneficiary interviews, and project performance reviews across multiple districts.",
       "Assessed project relevance, effectiveness, efficiency, sustainability, participation, and impact through document review, field verification, and evidence-based analysis.",
@@ -57,7 +57,7 @@ export const experience = [
     caseStudy: "institutional-infrastructure-delivery",
     employer: "Lattice Design and Developers",
     project: null,
-    location: "Pharping and Chandragiri, Kathmandu Valley",
+    location: "Pharping and Chandragiri, including Balambu, Kathmandu Valley",
     bullets: [
       "Coordinated planning, design, procurement, and construction supervision of institutional, residential and other building projects in Pharping and Chandragiri, working directly with architects, engineers, contractors, clients, and local authorities.",
       "Managed project schedules, budgets, and contractor performance to ensure timely, cost-effective, and quality-compliant delivery.",

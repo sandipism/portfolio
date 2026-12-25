@@ -57,7 +57,7 @@ export const projects = [
   },
   {
     slug: "independent-evaluation-donor-funded-projects",
-    title: "Independent Evaluation of Six Donor-Funded Projects",
+    title: "Independent Evaluation of DRR Projects",
     role: "Team Leader – Independent Project Evaluation",
     shortRole: "Team Leader",
     client: "Social Welfare Council",
@@ -66,15 +66,15 @@ export const projects = [
     year: "2026",
     period: "May – Jul 2026",
     status: "Completed",
-    location: "Pokhara and Kawasoti, Nepal",
-    locationIds: ["pokhara", "kawasoti"],
+    location: "Pokhara, Kawasoti and Madhyabindu, Nepal",
+    locationIds: ["pokhara", "kawasoti", "madhyabindu"],
     category: "Monitoring & Evaluation",
     featured: 4,
     scope: "Disaster recovery, agricultural livelihood, disability inclusion and flood response projects",
     description:
-      "Led the evaluation of six donor-funded projects across disaster recovery, agricultural livelihood, disability inclusion, and flood response, covering evaluation design, field assessments, stakeholder consultations, and performance review.",
+      "Led an independent evaluation of disaster risk reduction (DRR) projects, including disaster recovery, agricultural livelihood, disability inclusion and flood response work, covering evaluation design, field assessments, stakeholder consultations, and performance review.",
     significance:
-      "Led a team assessing six donor-funded projects (disaster recovery, livelihoods, disability inclusion and flood response) for relevance, effectiveness, efficiency, sustainability and impact.",
+      "Led a team assessing disaster risk reduction (DRR) projects, including disaster recovery, livelihoods, disability inclusion and flood response work, for relevance, effectiveness, efficiency, sustainability and impact.",
     problem:
       "Donor-funded projects in disaster recovery, livelihoods, disability inclusion and flood response need independent evidence on whether they were relevant, effective, efficient and sustainable — assessed against the Social Welfare Council's guidelines and each evaluation's Terms of Reference.",
     contribution: [
@@ -202,7 +202,7 @@ export const projects = [
     year: "2021–2023",
     period: "Aug 2021 – Sep 2023",
     status: "Completed",
-    location: "Pharping and Chandragiri, Kathmandu Valley",
+    location: "Pharping and Chandragiri, including Balambu, Kathmandu Valley",
     locationIds: ["pharping", "chandragiri"],
     category: "Infrastructure Engineering",
     description:
@@ -276,8 +276,8 @@ export const projects = [
     partner: "MRB and Associates, UNDP",
     organization: "MRB and Associates",
     developmentPartner: "UNDP",
-    year: "2017–2019",
-    period: "While at MRB and Associates, 2017–2019",
+    // Exact date not known: 2018 or 2019 (owner, Dec 2026).
+    period: "Short assignment while at MRB and Associates",
     // Separate MRB and Associates assignment, not part of NRSEP (owner, Dec 2026),
     status: "Completed",
     location: "Surkhet, Nepal",
