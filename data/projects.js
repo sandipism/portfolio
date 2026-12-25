@@ -202,11 +202,11 @@ export const projects = [
     year: "2021–2023",
     period: "Aug 2021 – Sep 2023",
     status: "Completed",
-    location: "Pharping and Chandragiri, including Balambu, Kathmandu Valley",
-    locationIds: ["pharping", "chandragiri"],
+    location: "Pharping, Chandragiri, Balambu, Dakshindhoka, Kapan and Sokhel, Kathmandu Valley",
+    locationIds: ["pharping", "chandragiri", "dakshindhoka", "kapan"],
     category: "Infrastructure Engineering",
     description:
-      "Planning, design coordination, procurement and construction supervision of building projects: a facility for Koshish – National Mental Health Self-Help Organization in Pharping, and residential and other projects in Chandragiri and elsewhere.",
+      "Planning, design coordination, procurement and construction supervision of building projects: a facility for Koshish – National Mental Health Self-Help Organization in Pharping, and residential and other projects around Chandragiri, Balambu, Dakshindhoka, Kapan and Sokhel.",
     significance:
       "Delivery of institutional, residential and other buildings from design to construction, with technical and construction risks managed alongside a civil-society client serving a vulnerable population.",
     problem:
@@ -276,8 +276,8 @@ export const projects = [
     partner: "MRB and Associates, UNDP",
     organization: "MRB and Associates",
     developmentPartner: "UNDP",
-    // Exact date not known: 2018 or 2019 (owner, Dec 2026).
-    period: "Short assignment while at MRB and Associates",
+    year: "2019",
+    period: "2019, at MRB and Associates",
     // Separate MRB and Associates assignment, not part of NRSEP (owner, Dec 2026),
     status: "Completed",
     location: "Surkhet, Nepal",

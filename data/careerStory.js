@@ -10,7 +10,7 @@ export const careerSteps = [
     href: "/portfolio/seismic-vulnerability-schools-health-posts",
   },
   {
-    kicker: "A short assignment, Surkhet", at: ["surkhet"], title: "A safer office in the west",
+    kicker: "2019, Surkhet", at: ["surkhet"], title: "A safer office in the west",
     text: "Also with MRB and Associates, I carry out the seismic assessment and retrofit design for a UNDP field office.",
     href: "/portfolio/seismic-assessment-undp-field-office-surkhet",
   },
@@ -26,7 +26,7 @@ export const careerSteps = [
   },
   {
     kicker: "2021 to 2023, Kathmandu Valley", at: ["valley"], title: "Getting buildings built",
-    text: "As project engineer at Lattice Design and Developers, I manage delivery of a mental health facility for Koshish in Pharping, and residential and other projects in Chandragiri, including Balambu.",
+    text: "As project engineer at Lattice Design and Developers, I manage delivery of a mental health facility for Koshish in Pharping, and residential and other projects around Chandragiri, Balambu, Dakshindhoka, Kapan and Sokhel.",
     href: "/portfolio/institutional-infrastructure-delivery",
   },
   {

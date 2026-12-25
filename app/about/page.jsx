@@ -100,7 +100,7 @@ export default function AboutPage() {
                 rebuilding, on-the-job training and the National Reconstruction Authority&rsquo;s
                 grant process. From 2021 to 2023 I managed building delivery as a project engineer:
                 a mental health facility for Koshish in Pharping, and residential and other projects
-                in Chandragiri, including Balambu. Since 2019 I have consulted
+                around Chandragiri, Balambu, Dakshindhoka, Kapan and Sokhel. Since 2019 I have consulted
                 independently on risk-informed design and municipal disaster and climate resilience
                 plans.
               </p>

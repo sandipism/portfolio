@@ -57,9 +57,9 @@ export const experience = [
     caseStudy: "institutional-infrastructure-delivery",
     employer: "Lattice Design and Developers",
     project: null,
-    location: "Pharping and Chandragiri, including Balambu, Kathmandu Valley",
+    location: "Pharping, Chandragiri, Balambu, Dakshindhoka, Kapan and Sokhel, Kathmandu Valley",
     bullets: [
-      "Coordinated planning, design, procurement, and construction supervision of institutional, residential and other building projects in Pharping and Chandragiri, working directly with architects, engineers, contractors, clients, and local authorities.",
+      "Coordinated planning, design, procurement, and construction supervision of institutional, residential and other building projects across the Kathmandu Valley, working directly with architects, engineers, contractors, clients, and local authorities.",
       "Managed project schedules, budgets, and contractor performance to ensure timely, cost-effective, and quality-compliant delivery.",
       "Identified and mitigated technical, operational, and construction-related risks in the delivery of safe, resilient infrastructure, including a facility in Pharping for Koshish – National Mental Health Self-Help Organization, requiring close coordination with a civil-society partner serving a vulnerable population.",
     ],
