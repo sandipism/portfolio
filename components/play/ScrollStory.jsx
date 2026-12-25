@@ -7,7 +7,7 @@ import { runLoop, prefersStill } from "./loop";
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /**
- * Scroll story over a 3D relief: a sticky scene, and plain-text steps that also
+ * Scroll story over a 3D relief or a flat map: a sticky scene, and plain-text steps that also
  * read without WebGL.
  *
  * steps: {kicker, title, text, evidence, href, link}. labels: {name, look(active)}.
@@ -82,7 +82,9 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
             lines.current[0].setAttribute("d", past.map((p) => `M${flat(p)}`).join(""));
             lines.current[1].setAttribute("d", now.length ? `M${flat(now)}` : "");
             const [x, y] = now.length ? gl.project(now.at(-1)) : [-99, -99];
-            lines.current[2].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+            const [px, py] = now.length > 2 ? gl.project(now.at(-3)) : [x, y];
+            const face = (Math.atan2(y - py, x - px) * 180) / Math.PI;
+            lines.current[2].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${face.toFixed(1)})`);
           }
           tags.current.forEach((n, m) => n && put(n, show.spots[m]));
         });
@@ -119,7 +121,10 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
             <svg className="story-trail">
               <path ref={(n) => { lines.current[0] = n; }} />
               <path ref={(n) => { lines.current[1] = n; }} />
-              <circle ref={(n) => { lines.current[2] = n; }} r="5" transform="translate(-99 -99)" />
+              {/* A small plane, nose to the right */}
+              <g ref={(n) => { lines.current[2] = n; }} transform="translate(-99 -99)">
+                <path d="M17 0C17-1.6 14-2.4 11-2.4H5L-3-13H-6.5L-2.5-2.4H-9L-12.5-6.5H-15L-13 0L-15 6.5H-12.5L-9 2.4H-2.5L-6.5 13H-3L5 2.4H11C14 2.4 17 1.6 17 0Z" />
+              </g>
             </svg>
             <span ref={front} className="story-front" />
             {labels.map((q, i) => (

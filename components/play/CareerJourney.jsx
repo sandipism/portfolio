@@ -3,7 +3,7 @@
 import { careerSteps } from "@/data/careerStory";
 import { locations } from "@/data/locations";
 import ScrollStory from "./ScrollStory";
-import { createTerrain, decode, locate } from "./terrain-gl";
+import { createFlatMap, place } from "./flat-map";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const PLACES = {
@@ -24,41 +24,67 @@ for (const s of careerSteps) {
   for (const id of s.at) if (id !== route.at(-1)) route.push(id);
   rest.push(route.length - 1);
 }
-const LEG = 28;
+const LEG = 36;
+
+// Districts to light up for each place. Names as in public/data/nepal-map.json.
+const DISTRICTS = {
+  valley: ["Kathmandu", "Lalitpur", "Bhaktapur"],
+  surkhet: ["Surkhet"],
+  nuwakot: ["Nuwakot"],
+  pokhara: ["Kaski"],
+  kawasoti: ["Nawalparasi East"],
+  biratnagar: ["Morang"],
+  rasuwagadhi: ["Rasuwa"],
+};
+const at = Object.fromEntries(ids.map((id) => [id, place(PLACES[id].lon, PLACES[id].lat)]));
+// Each leg curves to one side, so a trip there and back shows as two lines.
+const legs = route.slice(1).map((id, k) => {
+  const a = at[route[k]], b = at[id], vx = b[0] - a[0], vy = b[1] - a[1];
+  return Array.from({ length: LEG + 1 }, (_, n) => {
+    const t = n / LEG, bow = Math.sin(Math.PI * t) * 0.17;
+    return [a[0] + vx * t + vy * bow, a[1] + vy * t - vx * bow];
+  });
+});
+// A stop that covers two places keeps the first one lit until it ends.
+const hold = route.map((id, k) => Math.max(k, ...careerSteps.map((q, i) => (q.at.length > 1 && rest[i] === k + 1 && q.at[0] === id ? k + 1 : k))));
+/** How strongly each district shows as visited and as the current one. */
+const lit = (upto, all) => {
+  const out = {};
+  route.forEach((id, k) => {
+    const been = clamp((upto - k) / 0.12 + 1, 0, 1), now = Math.max(been * all, Math.min(been, clamp(1 - (upto - hold[k]) / 0.12, 0, 1)));
+    for (const d of DISTRICTS[id]) out[d] = [Math.max(out[d]?.[0] || 0, been), Math.max(out[d]?.[1] || 0, now)];
+  });
+  return out;
+};
+
+const rests = (i, el) => {
+  const w = el.clientWidth, hgt = el.clientHeight, wide = w >= 1024;
+  const base = { yaw: 0, ox: wide ? 0.66 : 0.5, oy: 0.5, fit: wide ? Math.min(w * 0.6, hgt * 1.5) : Math.min(w * 0.94, hgt * 1.5) };
+  if (i === LAST) return { ...base, zoom: Math.log(7.5), cx: 0, cy: 0 };
+  const spots = careerSteps[i].at.map((id) => at[id]);
+  const mid = (k) => spots.reduce((sum, p) => sum + p[k], 0) / spots.length;
+  const near = careerSteps[i].at.includes("nuwakot") || careerSteps[i].at.includes("rasuwagadhi");
+  return { ...base, zoom: Math.log(near ? 2.1 : spots.length > 1 && !wide ? 4.4 : 3.4), cx: clamp(mid(0), -1.9, 2.35), cy: clamp(mid(1), -1, 1.45) };
+};
 
 const scene = {
-  file: "/data/himalaya-relief.bin",
+  file: "/data/nepal-map.json",
   start(canvas, buf) {
-    const h = decode(new Uint8Array(buf));
-    const gl = createTerrain(canvas, h);
+    const gl = createFlatMap(canvas, JSON.parse(new TextDecoder().decode(buf)), lit);
     if (!gl) return null;
-    const at = Object.fromEntries(ids.map((id) => [id, locate(h, PLACES[id].lon, PLACES[id].lat)]));
-    // Each leg is an arc over the land; longer legs rise higher.
-    const legs = route.slice(1).map((id, k) => {
-      const a = at[route[k]], b = at[id], up = 0.05 + Math.hypot(b[0] - a[0], b[2] - a[2]) * 0.24;
-      return Array.from({ length: LEG + 1 }, (_, n) => {
-        const t = n / LEG;
-        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + Math.sin(Math.PI * t) * up, a[2] + (b[2] - a[2]) * t];
-      });
-    });
-    const rests = (i, el) => {
-      const wide = el.clientWidth >= 1024, aspect = el.clientWidth / el.clientHeight;
-      const base = { yaw: -0.38 + i * 0.05, ox: wide ? 0.3 : 0, oy: wide ? 0 : -0.1 };
-      if (i === LAST) return { ...base, yaw: -0.2, pitch: 0.8, dist: wide ? 2.35 : 2.9 / clamp(aspect, 0.9, 1.6), cx: 0, cz: 0.05 };
-      const spots = careerSteps[i].at.map((id) => at[id]);
-      const mid = (k) => spots.reduce((sum, p) => sum + p[k], 0) / spots.length;
-      return { ...base, pitch: 0.68, dist: (spots.length > 1 ? (wide ? 1.4 : 1.65) : 1.2) * (wide ? 1 : clamp(1.15 / aspect, 0.9, 1.3)), cx: clamp(mid(0), -0.6, 0.5), cz: clamp(mid(2) - 0.05, -0.3, 0.2) };
-    };
     return {
       gl, spots: ids.map((id) => at[id]), front: false,
-      // The camera travels with the trail and pulls back on long legs.
+      // The view travels with the plane and pulls back on long legs.
       view(i, el, j = i, share = 0) {
         const a = rests(i, el), b = rests(j, el), out = {};
         for (const k of Object.keys(a)) out[k] = a[k] + (b[k] - a[k]) * share;
-        out.dist += Math.sin(Math.PI * share) * Math.hypot(b.cx - a.cx, b.cz - a.cz) * 0.9;
+        out.zoom += Math.sin(Math.PI * share) * Math.min(0.55, Math.hypot(b.cx - a.cx, b.cy - a.cy) * 0.2);
         return out;
       },
-      at: (i, j, share) => ({ upto: rest[i] + (rest[j] - rest[i]) * share, fx: {} }),
+      at: (i, j, share) => ({
+        upto: rest[i] + (rest[j] - rest[i]) * share,
+        fx: { all: (i === LAST ? 1 : 0) + (j === LAST && i !== LAST ? share : 0) },
+      }),
       trail(upto) {
         const k = clamp(Math.floor(upto + 0.002), 0, legs.length), f = clamp(upto - k, 0, 1);
         const past = legs.slice(0, k);
@@ -89,11 +115,11 @@ export default function CareerJourney({ afterId }) {
     <ScrollStory
       steps={cards} labels={labels} scene={scene} afterId={afterId}
       title="The work, place by place"
-      intro="Scroll to follow my work across Nepal, from 2017 to today. You can also drag the land sideways to look around."
-      canvasLabel="3D relief of Nepal with a trail between the places I have worked. Drag, or use the left and right arrow keys, to turn it."
+      intro="Scroll to follow my work across Nepal, from 2017 to today. Each district lights up as the plane arrives."
+      canvasLabel="Flat map of Nepal with a flight path between the places I have worked. Drag, or use the left and right arrow keys, to move it."
       skip="Skip to the full list of roles"
       more="See every role in detail"
-      note="Places are general locations, not project sites. Heights are exaggerated. Terrain: Terrain Tiles, AWS Open Data."
+      note="Places are general locations, not project sites. District boundaries: BIPAD Portal, Government of Nepal. Rivers: Natural Earth."
     />
   );
 }

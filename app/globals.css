@@ -631,17 +631,21 @@ p {
   stroke: #f0c07a;
   stroke-linecap: round;
 }
-.story-trail path {
-  stroke-width: 2.25;
-  opacity: 0.8;
+.story-trail > path {
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+  opacity: 0.9;
 }
-.story-trail path + path {
-  stroke-width: 3.5;
+.story-trail > path + path {
+  stroke-width: 3;
+  stroke-dasharray: none;
   opacity: 1;
 }
-.story-trail circle {
+.story-trail g {
   fill: var(--color-ivory-50);
-  stroke-width: 3;
+  stroke: var(--color-forest-900);
+  stroke-width: 1.5;
+  paint-order: stroke;
 }
 .story-tag.is-left > span {
   left: auto;
