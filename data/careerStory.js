@@ -46,7 +46,7 @@ export const careerSteps = [
   },
   {
     kicker: "May to July 2026, Pokhara to Kawasoti", at: ["pokhara", "kawasoti"], title: "Did the projects work?",
-    text: "For the Social Welfare Council, I lead an independent evaluation of DRR projects, with field visits and interviews in Pokhara, Kawasoti and Madhyabindu.",
+    text: "For the Social Welfare Council, I lead an independent evaluation of DRR projects, with field visits and interviews in Pokhara, Kawasoti, Madhyabindu, Bungdikali and Bulingtar.",
     href: "/portfolio/independent-evaluation-donor-funded-projects",
   },
   {

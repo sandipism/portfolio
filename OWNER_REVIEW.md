@@ -54,8 +54,8 @@ Associates assignment (shown as "While at MRB and Associates, 2017–2019").
 in Chandragiri; was the Koshish facility in Pharping (the About page says so)?
 
 **7. Social Welfare Council evaluation.** Owner, Dec 2026: say "evaluation of DRR
-projects", not a number. Fieldwork in Pokhara, Kawasoti and Madhyabindu, plus one
-more municipality between Pokhara and Kawasoti (name to confirm).
+projects", not a number. Fieldwork in Pokhara, Kawasoti,
+Madhyabindu, Bungdikali and Bulingtar.
 
 **8. Biratnagar** is shown as the flood project's general location, with basin and
 full project title unpublished. Confirm that is still what you want.

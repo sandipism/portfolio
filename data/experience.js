@@ -42,7 +42,7 @@ export const experience = [
     caseStudy: "independent-evaluation-donor-funded-projects",
     employer: "Social Welfare Council (SWC)",
     project: null,
-    location: "Pokhara, Kawasoti and Madhyabindu (fieldwork)",
+    location: "Pokhara, Kawasoti, Madhyabindu, Bungdikali and Bulingtar (fieldwork)",
     bullets: [
       "Led evaluation design, field assessments, stakeholder consultations, beneficiary interviews, and project performance reviews across multiple districts.",
       "Assessed project relevance, effectiveness, efficiency, sustainability, participation, and impact through document review, field verification, and evidence-based analysis.",

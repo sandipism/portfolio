@@ -116,7 +116,7 @@ export default function AboutPage() {
                 flood control project based in Biratnagar, working on both for about three months: hydrological analysis, rainfall-runoff and flood
                 frequency modelling, and flood inundation mapping reviewed with DWRI, NDRRMA and DHM. In 2026 I led an independent evaluation of
                 disaster risk reduction projects for the Social Welfare Council, with fieldwork in
-                Pokhara, Kawasoti and Madhyabindu.
+                Pokhara, Kawasoti, Madhyabindu, Bungdikali and Bulingtar.
               </p>
               <p>
                 Alongside client work I publish independent analysis of Himalayan hazards, including

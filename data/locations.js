@@ -15,6 +15,8 @@ export const locations = {
   pokhara: { name: "Pokhara", lat: 28.2096, lon: 83.9856, precision: "city" },
   kawasoti: { name: "Kawasoti", lat: 27.6383, lon: 84.124, precision: "municipality" },
   madhyabindu: { name: "Madhyabindu", lat: 27.635, lon: 83.987, precision: "municipality" },
+  bungdikali: { name: "Bungdikali", lat: 27.817, lon: 84.06, precision: "municipality" },
+  bulingtar: { name: "Bulingtar", lat: 27.807, lon: 84.204, precision: "municipality" },
   biratnagar: { name: "Biratnagar", lat: 26.4525, lon: 87.2718, precision: "city" },
   surkhet: { name: "Surkhet (Birendranagar)", lat: 28.6019, lon: 81.6339, precision: "city" },
   rasuwagadhi: { name: "Rasuwagadhi", lat: 28.2794, lon: 85.3777, precision: "landmark" },
