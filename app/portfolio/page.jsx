@@ -2,22 +2,19 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import Link from "next/link";
 import PageIntro from "@/components/layout/PageIntro";
-import ProjectMap from "@/components/maps/ProjectMap";
 import { Section, SectionHeader, Label } from "@/components/ui/primitives";
-import { buildMapData, orderedProjects } from "@/lib/portfolio";
+import { orderedProjects } from "@/lib/portfolio";
 import { categoryByLabel } from "@/data/mapCategories";
 
 export const metadata = {
   title: "Portfolio — Flood Risk, Infrastructure, Reconstruction & Evaluation Projects in Nepal",
   description:
-    "Case studies and an interactive map of engineering and disaster risk work across Nepal: JICA flood control in Biratnagar, solid waste management, post-earthquake reconstruction in Nuwakot, seismic assessment in Surkhet, infrastructure delivery and programme evaluation.",
+    "Case studies of engineering and disaster risk work across Nepal: JICA flood control in Biratnagar, solid waste management, post-earthquake reconstruction in Nuwakot, seismic assessment in Surkhet, infrastructure delivery and programme evaluation.",
   alternates: { canonical: "/portfolio" },
 };
 
 export default function PortfolioPage() {
   const projects = orderedProjects();
-  const mapData = buildMapData();
-  const mapped = new Set(mapData.projects.map((p) => p.slug));
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }])} />
@@ -25,18 +22,6 @@ export default function PortfolioPage() {
         title="Engineering and risk work across Nepal."
         lead="Civil and structural engineering, infrastructure delivery, solid waste management, post-earthquake reconstruction, flood control planning, seismic risk assessment and programme evaluation, from Surkhet in the west to Biratnagar in the east."
       />
-
-      <Section id="project-map" labelledBy="map-title" className="scroll-mt-16">
-        <SectionHeader
-          label="Project map"
-          id="map-title"
-          title="Where the work happened"
-          lead="Filter by discipline, select a project to highlight its locations, or open a marker for details and the case study."
-        />
-        <div className="mt-10">
-          <ProjectMap data={mapData} />
-        </div>
-      </Section>
 
       <Section tone="alt" labelledBy="cases-title">
         <SectionHeader label="Case studies" id="cases-title" title={`${projects.length} assignments and research projects`} />
@@ -66,11 +51,6 @@ export default function PortfolioPage() {
                     <Link href={`/portfolio/${p.slug}`} className="link font-medium">
                       Case study<span className="sr-only">: {p.title}</span>
                     </Link>
-                    {mapped.has(p.slug) && (
-                      <a href={`/portfolio?project=${p.slug}#project-map`} className="link">
-                        Show on map<span className="sr-only">: {p.title}</span>
-                      </a>
-                    )}
                   </p>
                 </div>
               </article>

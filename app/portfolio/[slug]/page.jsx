@@ -175,7 +175,7 @@ export default async function CaseStudyPage({ params }) {
             </p>
             <ProjectMap data={mapData} mode="single" />
             <p className="mt-3 text-sm">
-              <Link href={`/portfolio?project=${p.slug}#project-map`} className="link">See all projects on the map</Link>
+              <Link href="/about#story-title" className="link">Follow my journey across Nepal</Link>
             </p>
           </Block>
         )}

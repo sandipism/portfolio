@@ -5,7 +5,6 @@ import { primaryNav, baseCoordinates } from "@/lib/site";
 
 const explore = [
   { href: "/terrascope", label: "TerraScope" },
-  { href: "/portfolio#project-map", label: "Project map" },
   { href: "/research", label: "Publications & articles" },
 ];
 

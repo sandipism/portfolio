@@ -172,7 +172,7 @@ export default function HomePage() {
               </div>
               <figcaption className="mt-7 text-[0.875rem] text-forest-500">
                 On site.{" "}
-                <Link href="/portfolio#project-map" className="link">Explore the project map</Link>
+                <Link href="/about#story-title" className="link">Follow my journey</Link>
               </figcaption>
             </figure>
           </div>

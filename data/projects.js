@@ -155,7 +155,7 @@ export const projects = [
     methods: ["Seismic vulnerability assessment", "Retrofit design", "Structural analysis and design (RC and steel)", "Structural peer review"],
     deliverables: ["Seismic vulnerability assessments", "Retrofit designs", "Structural peer review input (Dharahara)"],
     confidentialityNote:
-      "Individual school and health-post sites are not published, so this assignment is not shown on the project map.",
+      "Individual school and health-post sites are not published, so no map is shown here.",
     related: ["seismic-assessment-undp-field-office-surkhet", "seismic-vulnerability-public-schools-dakchinkali"],
   },
   {
