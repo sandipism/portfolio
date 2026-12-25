@@ -8,7 +8,7 @@
 //
 // featured: homepage order (1–4). locationIds: keys of data/locations.js —
 // general locations only (owner-verified, Dec 2026). category: a label from
-// data/mapCategories.js. organization / developmentPartner: shown in map popups.
+// data/mapCategories.js. organization / developmentPartner: shown on the Portfolio page.
 
 export const projects = [
   {
@@ -52,7 +52,7 @@ export const projects = [
       "Department of Hydrology and Meteorology (DHM)",
     ],
     confidentialityNote:
-      "The full project title and basin are not published here. Outputs belong to the client and are not reproduced. The map marks Biratnagar as the general project location.",
+      "The full project title and basin are not published here. Outputs belong to the client and are not reproduced. Biratnagar is the general project location.",
     related: ["solid-waste-management-yachiyo", "independent-evaluation-donor-funded-projects"],
   },
   {
@@ -155,7 +155,7 @@ export const projects = [
     methods: ["Seismic vulnerability assessment", "Retrofit design", "Structural analysis and design (RC and steel)", "Structural peer review"],
     deliverables: ["Seismic vulnerability assessments", "Retrofit designs", "Structural peer review input (Dharahara)"],
     confidentialityNote:
-      "Individual school and health-post sites are not published, so no map is shown here.",
+      "Individual school and health-post sites are not published.",
     related: ["seismic-assessment-undp-field-office-surkhet", "seismic-vulnerability-public-schools-dakchinkali"],
   },
   {

@@ -4,12 +4,10 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import Photo from "@/components/media/Photo";
 import { projectPhotos } from "@/data/photos";
-import ProjectMap from "@/components/maps/ProjectMap";
 import { Container, Section, Label, MetaList, ButtonLink, ExternalIcon } from "@/components/ui/primitives";
 import { projects, getProject } from "@/data/projects";
 import { publications } from "@/data/publications";
-import { orderedProjects, buildMapData } from "@/lib/portfolio";
-import { locations, PRECISION_NOTE } from "@/data/locations";
+import { orderedProjects } from "@/lib/portfolio";
 import { siteUrl, ogImage } from "@/lib/metadata";
 import { profile } from "@/data/profile";
 
@@ -64,8 +62,6 @@ export default async function CaseStudyPage({ params }) {
   const next = all[(idx + 1) % all.length];
   const related = (p.related || []).map(getProject).filter(Boolean);
   const pub = p.publication ? publications[0] : null;
-  const mapped = (p.locationIds || []).map((id) => locations[id]).filter(Boolean);
-  const mapData = mapped.length ? buildMapData([p.slug]) : null;
 
   const ld = {
     "@context": "https://schema.org",
@@ -165,18 +161,6 @@ export default async function CaseStudyPage({ params }) {
         {!p.problem && !p.contribution?.length && p.description && (
           <Block label="Details">
             <p className="text-[1.0625rem] leading-relaxed text-forest-700">{p.description}</p>
-          </Block>
-        )}
-        {mapData && (
-          <Block label={mapped.length > 1 ? "Locations" : "Location"}>
-            <p className="mb-4 text-[0.9375rem] text-forest-700">
-              {mapped.map((l) => l.name).join(", ")} — {PRECISION_NOTE[mapped[0].precision].toLowerCase()}
-              {mapped.length > 1 ? " and similar" : ""}; not the exact project site.
-            </p>
-            <ProjectMap data={mapData} mode="single" />
-            <p className="mt-3 text-sm">
-              <Link href="/about#story-title" className="link">Follow my journey across Nepal</Link>
-            </p>
           </Block>
         )}
         {p.confidentialityNote && (
