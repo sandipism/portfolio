@@ -660,6 +660,14 @@ p {
     visibility: hidden;
   }
 }
+.story-trail .glass {
+  fill: var(--color-teal-600);
+  stroke: none;
+}
+.story-trail [data-by="car"] .by-plane,
+.story-trail [data-by="plane"] .by-car {
+  display: none;
+}
 /* Spray at the front of the flood */
 .story-front::before,
 .story-front::after {

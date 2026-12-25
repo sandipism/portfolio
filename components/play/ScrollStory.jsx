@@ -14,7 +14,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  * scene: {file, start(canvas, bytes, steps)}; start returns null or
  *   {gl, spots, front, view(from, el, to, share), at(from, to, share)}, where at
  *   gives {upto, fx} on the way between two steps. Optional trail(upto) gives
- *   {past, now}: finished lines and the one being drawn, as 3D points.
+ *   {past, now, car}: finished lines and the one being drawn, as scene points,
+ *   and whether it is driven rather than flown.
  */
 export default function ScrollStory({ steps, labels, scene, afterId, title, intro, note, canvasLabel, more, skip = "Skip to the article" }) {
   const canvas = useRef(null), list = useRef(null), tags = useRef([]), front = useRef(null), lines = useRef([]), turn = useRef(0);
@@ -77,13 +78,14 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
           const put = (n, p) => { const [x, y] = gl.project(p); n.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; };
           if (show.front) put(front.current, gl.along(lit.upto));
           if (show.trail) {
-            const { past, now } = show.trail(lit.upto);
+            const { past, now, car } = show.trail(lit.upto);
             const flat = (p) => p.map((q) => gl.project(q).map((v) => v.toFixed(1)).join(" ")).join("L");
             lines.current[0].setAttribute("d", past.map((p) => `M${flat(p)}`).join(""));
             lines.current[1].setAttribute("d", now.length ? `M${flat(now)}` : "");
             const [x, y] = now.length ? gl.project(now.at(-1)) : [-99, -99];
             const [px, py] = now.length > 2 ? gl.project(now.at(-3)) : [x, y];
             const face = (Math.atan2(y - py, x - px) * 180) / Math.PI;
+            lines.current[2].dataset.by = car ? "car" : "plane";
             lines.current[2].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${face.toFixed(1)})`);
           }
           tags.current.forEach((n, m) => n && put(n, show.spots[m]));
@@ -121,9 +123,13 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
             <svg className="story-trail">
               <path ref={(n) => { lines.current[0] = n; }} />
               <path ref={(n) => { lines.current[1] = n; }} />
-              {/* A small plane, nose to the right */}
+              {/* A plane and a car seen from above, facing right */}
               <g ref={(n) => { lines.current[2] = n; }} transform="translate(-99 -99)">
-                <path d="M17 0C17-1.6 14-2.4 11-2.4H5L-3-13H-6.5L-2.5-2.4H-9L-12.5-6.5H-15L-13 0L-15 6.5H-12.5L-9 2.4H-2.5L-6.5 13H-3L5 2.4H11C14 2.4 17 1.6 17 0Z" />
+                <path className="by-plane" d="M17 0C17-1.6 14-2.4 11-2.4H5L-3-13H-6.5L-2.5-2.4H-9L-12.5-6.5H-15L-13 0L-15 6.5H-12.5L-9 2.4H-2.5L-6.5 13H-3L5 2.4H11C14 2.4 17 1.6 17 0Z" />
+                <g className="by-car">
+                  <rect x="-13" y="-7" width="26" height="14" rx="4.5" />
+                  <path className="glass" d="M3.5-5.2L7.5-4.2V4.2L3.5 5.2ZM-6.5-4.8L-9.5-4V4L-6.5 4.8Z" />
+                </g>
               </g>
             </svg>
             <span ref={front} className="story-front" />

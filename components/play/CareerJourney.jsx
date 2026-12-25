@@ -37,6 +37,8 @@ const DISTRICTS = {
   rasuwagadhi: ["Rasuwa"],
 };
 const at = Object.fromEntries(ids.map((id) => [id, place(PLACES[id].lon, PLACES[id].lat)]));
+// Trips under about 90 km go by car, longer ones by plane.
+const byCar = route.slice(1).map((id, k) => Math.hypot(at[id][0] - at[route[k]][0], at[id][1] - at[route[k]][1]) < 0.8);
 // Each leg curves to one side, so a trip there and back shows as two lines.
 const legs = route.slice(1).map((id, k) => {
   const a = at[route[k]], b = at[id], vx = b[0] - a[0], vy = b[1] - a[1];
@@ -63,8 +65,8 @@ const rests = (i, el) => {
   if (i === LAST) return { ...base, zoom: Math.log(7.5), cx: 0, cy: 0 };
   const spots = careerSteps[i].at.map((id) => at[id]);
   const mid = (k) => spots.reduce((sum, p) => sum + p[k], 0) / spots.length;
-  const near = careerSteps[i].at.includes("nuwakot") || careerSteps[i].at.includes("rasuwagadhi");
-  return { ...base, zoom: Math.log(near ? 2.1 : spots.length > 1 && !wide ? 4.4 : 3.4), cx: clamp(mid(0), -1.9, 2.35), cy: clamp(mid(1), -1, 1.45) };
+  const near = { nuwakot: 1.15, rasuwagadhi: 2.1 }[careerSteps[i].at[0]];
+  return { ...base, zoom: Math.log(near || (spots.length > 1 && !wide ? 4.4 : 3.4)), cx: clamp(mid(0), -1.9, 2.35), cy: clamp(mid(1), -1, 1.45) };
 };
 
 const scene = {
@@ -74,11 +76,12 @@ const scene = {
     if (!gl) return null;
     return {
       gl, spots: ids.map((id) => at[id]), front: false,
-      // The view travels with the plane and pulls back on long legs.
+      // The view travels along, pulls back on flights and closes in on drives.
       view(i, el, j = i, share = 0) {
         const a = rests(i, el), b = rests(j, el), out = {};
         for (const k of Object.keys(a)) out[k] = a[k] + (b[k] - a[k]) * share;
-        out.zoom += Math.sin(Math.PI * share) * Math.min(0.55, Math.hypot(b.cx - a.cx, b.cy - a.cy) * 0.2);
+        const far = Math.hypot(b.cx - a.cx, b.cy - a.cy), drive = far > 0 && far < 0.8 && rest[j] === rest[i] + 1;
+        out.zoom += Math.sin(Math.PI * share) * (drive ? -0.75 : Math.min(0.55, far * 0.2));
         return out;
       },
       at: (i, j, share) => ({
@@ -90,7 +93,7 @@ const scene = {
         const past = legs.slice(0, k);
         if (k === legs.length || f < 0.004) return { past, now: [] };
         const n = f * LEG, q = Math.floor(n), leg = legs[k], a = leg[q], b = leg[Math.min(q + 1, LEG)];
-        return { past, now: [...leg.slice(0, q + 1), a.map((c, m) => c + (b[m] - c) * (n - q))] };
+        return { past, car: byCar[k], now: [...leg.slice(0, q + 1), a.map((c, m) => c + (b[m] - c) * (n - q))] };
       },
     };
   },
@@ -115,8 +118,8 @@ export default function CareerJourney({ afterId }) {
     <ScrollStory
       steps={cards} labels={labels} scene={scene} afterId={afterId}
       title="The work, place by place"
-      intro="Scroll to follow my work across Nepal, from 2017 to today. Each district lights up as the plane arrives."
-      canvasLabel="Flat map of Nepal with a flight path between the places I have worked. Drag, or use the left and right arrow keys, to move it."
+      intro="Scroll to follow my work across Nepal, from 2017 to today. Short trips go by car, long ones by plane, and each district lights up on arrival."
+      canvasLabel="Flat map of Nepal with a route between the places I have worked. Drag, or use the left and right arrow keys, to move it."
       skip="Skip to the full list of roles"
       more="See every role in detail"
       note="Places are general locations, not project sites. District boundaries: BIPAD Portal, Government of Nepal. Rivers: Natural Earth."
