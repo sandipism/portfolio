@@ -320,6 +320,30 @@ p {
 .toc-mobile summary::after {
   content: " +";
 }
+.role-details summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.role-details summary::-webkit-details-marker {
+  display: none;
+}
+.role-details summary::after {
+  content: "+";
+  font-size: 1.125rem;
+}
+.role-details[open] summary::after {
+  content: "\2212";
+}
+.role-details:not([open]) .when-open,
+.role-details[open] .when-closed {
+  display: none;
+}
 .toc-mobile[open] summary::after {
   content: " −";
 }

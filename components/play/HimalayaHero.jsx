@@ -63,6 +63,7 @@ export default function HimalayaHero({ places, children }) {
         });
         gl.resize();
         const ro = new ResizeObserver(() => {
+          if (!el.isConnected) return; // page left, clean-up still to run
           gl.resize();
           const b = home(); goal.ox = b.ox; goal.oy = b.oy;
           if (!touched) goal.dist = b.dist;

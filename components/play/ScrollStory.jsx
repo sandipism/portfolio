@@ -64,6 +64,7 @@ export default function ScrollStory({ steps, labels, scene, afterId, title, intr
         const ro = new ResizeObserver(() => gl.resize());
         ro.observe(el);
         const halt = runLoop(el, (dt, now) => {
+          if (!el.isConnected) return; // page left, clean-up still to run
           const w = where(), i = Math.floor(w), j = Math.min(i + 1, steps.length - 1);
           if (i !== seen) { seen = i; turn.current = 0; }
           // Rest at each place while its card is read, then run on to the next.

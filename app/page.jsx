@@ -14,6 +14,7 @@ import {
   ExternalIcon,
 } from "@/components/ui/primitives";
 import { profile } from "@/data/profile";
+import { stories } from "@/data/stories";
 import { expertise } from "@/data/expertise";
 import { projects } from "@/data/projects";
 import { publications } from "@/data/publications";
@@ -249,6 +250,42 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* ───────────────────────── INTERACTIVE STORIES ───────────────────────── */}
+      <Section id="explore" tone="alt" labelledBy="explore-title">
+        <SectionHeader
+          label="Explore"
+          id="explore-title"
+          title="Two floods and a career, told on maps."
+          lead="Scroll through each one and the map moves with you."
+        />
+        <ul className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3 lg:mt-16">
+          {stories.map((s) => (
+            <li key={s.href}>
+              <Link href={s.href} className="group block">
+                <span className="block overflow-hidden bg-forest-900">
+                  <img
+                    src={s.image}
+                    alt={s.alt}
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </span>
+                <h3 className="mt-5 text-[1.375rem] font-semibold leading-snug text-forest-900 group-hover:text-teal-700">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-[1.0625rem] leading-relaxed text-forest-700">{s.text}</p>
+                <span className="mt-4 inline-block text-[0.9375rem] font-medium text-teal-600 underline decoration-teal-600/30 underline-offset-[0.22em] group-hover:decoration-teal-700">
+                  {s.action}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       {/* ───────────────────────── EXPERTISE ───────────────────────── */}
       <Section id="expertise" labelledBy="expertise-title">
         <SectionHeader
@@ -360,7 +397,7 @@ export default function HomePage() {
               <Figure
                 dark
                 number="02"
-                caption="TerraScope 2.0: pick a site on satellite imagery and get residential, commercial, industrial and agricultural suitability scores with reasons and confidence."
+                caption="TerraScope: pick a site on satellite imagery and get residential, commercial, industrial and agricultural suitability scores with reasons and confidence."
               >
                 <picture>
                   <source media="(max-width: 960px)" srcSet={terrascope.imageSmall} />

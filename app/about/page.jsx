@@ -1,6 +1,5 @@
 import Link from "next/link";
 import PageIntro from "@/components/layout/PageIntro";
-import CareerTimeline from "@/components/about/CareerTimeline";
 import CareerJourney from "@/components/play/CareerJourney";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, personId } from "@/lib/jsonld";
@@ -177,14 +176,11 @@ export default function AboutPage() {
 
       {/* Career */}
       <Section id="experience" labelledBy="exp-title" className="scroll-mt-16">
-        <SectionHeader label="Career" id="exp-title" title="Professional experience" lead="Roles listed with what I did and, where written up, a link to the case study." />
-        <div className="mt-10">
-          <CareerTimeline items={experience} />
-        </div>
-        <ol className="mt-14 border-b border-line">
+        <SectionHeader label="Career" id="exp-title" title="Professional experience" lead="Open a role to see what I did, or go straight to its case study." />
+        <ol className="mt-10 border-b border-line">
           {experience.map((r) => (
             <li key={r.title} id={`role-${r.start || r.caseStudy}`} className="scroll-mt-28 border-t border-line">
-              <article className="grid gap-5 py-9 lg:grid-cols-12 lg:gap-12">
+              <article className="grid gap-4 py-7 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-3">
                   <p className="label text-forest-900">{r.period}</p>
                   <p className="mt-1 text-[0.9375rem] text-forest-500">{r.location}</p>
@@ -195,16 +191,25 @@ export default function AboutPage() {
                     {r.employer}
                     {r.project && <span className="font-normal text-forest-700">, {r.project}</span>}
                   </p>
-                  <ul className={`max-w-[46rem] space-y-2.5 ${r.bullets.length ? "mt-5" : ""}`}>
-                    {r.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 leading-relaxed text-forest-700">
-                        <span className="mt-[0.75em] h-px w-4 shrink-0 bg-earth-500" aria-hidden="true" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {r.bullets.length > 0 && (
+                    <details className="role-details mt-2">
+                      <summary>
+                        <span className="when-closed">Show details</span>
+                        <span className="when-open">Hide details</span>
+                        <span className="sr-only">: {r.title}, {r.employer}</span>
+                      </summary>
+                      <ul className="mt-3 max-w-[46rem] space-y-2.5">
+                        {r.bullets.map((b) => (
+                          <li key={b} className="flex gap-3 leading-relaxed text-forest-700">
+                            <span className="mt-[0.75em] h-px w-4 shrink-0 bg-earth-500" aria-hidden="true" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                   {(r.caseStudies || (r.caseStudy ? [r.caseStudy] : [])).length > 0 && (
-                    <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                    <p className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
                       {(r.caseStudies || [r.caseStudy]).map((slug) => (
                         <ArrowLink key={slug} href={`/portfolio/${slug}`}>
                           {r.caseStudies?.length > 1 ? getProject(slug)?.title : "Case study"}
