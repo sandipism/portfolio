@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Kathmandu Hustle</title>
 <meta name="description" content="A private game. It opens with the link you were given.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -26,9 +28,9 @@
   let core = null;
   async function start(text) {
     el('gate-form').hidden = true; let k, files; try { const raw = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); if (raw.length !== 16) throw 0; k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); } catch (e) { return ask('That code is not right. Open the full link you were sent, or paste its code here.'); }
-    try { core = core || await load('core.bin?v=cf2f50ba67', true); } catch (e) { return ask('The game did not load. Check your connection and try again.'); }
+    try { core = core || await load('core.bin?v=0e83e46e94', true); } catch (e) { return ask('The game did not load. Check your connection and try again.'); }
     try { files = await unseal(core, k); } catch (e) { return ask(typeof DecompressionStream === 'undefined' ? 'This browser is too old for the game. Please update it.' : 'That code does not open the game. Ask for the link again.'); }
-    keep(text); core = null; let more = null; const tiles = () => more = more || load('tiles.bin?v=cf2f50ba67').then(b => unseal(b, k)).catch(e => { more = null; throw e; }); tiles().catch(() => {});
+    keep(text); core = null; let more = null; const tiles = () => more = more || load('tiles.bin?v=0e83e46e94').then(b => unseal(b, k)).catch(e => { more = null; throw e; }); tiles().catch(() => {});
     window.fetch = async (u, o) => { if (typeof u !== 'string' || /^[a-z]+:/i.test(u)) return get(u, o); const t = u in files ? files[u] : u.startsWith('tiles/') ? (await tiles())[u] : undefined; return t === undefined ? new Response('', { status: 404 }) : new Response(t, { headers: { 'content-type': 'application/json' } }); };
     const page = new DOMParser().parseFromString(files['index.html'], 'text/html'), scripts = [...page.querySelectorAll('script')].map(s => s.getAttribute('src')); page.querySelectorAll('script').forEach(s => s.remove());
     el('gate-style').remove(); page.head.querySelectorAll('style,link').forEach(e => document.head.append(document.adoptNode(e))); for (const a of page.body.attributes) document.body.setAttribute(a.name, a.value); document.body.replaceChildren(...page.body.childNodes);
